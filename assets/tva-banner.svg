@@ -40,29 +40,23 @@
     <path d="M 1174 235 L 1190 235 L 1190 219"/>
   </g>
 
-  <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
   <rect x="915" y="21" width="248" height="23" rx="4" fill="#221911" stroke="#2D9B6E" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="#34D399" class="blink"/>
   <text x="946" y="36.5" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
   <line x1="36" y1="52" x2="1164" y2="52" stroke="#543B24" stroke-width="1"/>
 
-  <!-- Sacred Timeline + Loki Emerald Variant Branch -->
   <line x1="36" y1="188" x2="1164" y2="188" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
   <text x="1042" y="181" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#F5B027" stroke-width="1.4" class="pulse"/>
-  <!-- Loki Emerald Variant Branch -->
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="#34D399" stroke-width="2" opacity="0.9" class="pulse"/>
   <circle cx="710" cy="112" r="3.5" fill="#34D399"/>
-  <!-- Redline Nexus Branch -->
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-  <!-- Main Identity -->
   <text x="38" y="106" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-  <!-- Footer Strip -->
   <text x="38" y="222" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="1162" y="222" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>

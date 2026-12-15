@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates TVA Employee Card, Loki & Miss Minutes SVG assets with live GitHub telemetry."""
+"""Generates TVA Employee Card, Loki, Miss Minutes & AYUSH Chrono-Pruner Snake SVGs."""
 
 import html
 import json
@@ -43,11 +43,11 @@ PROJECTS = [
     {
         "file": "project-briefready.svg",
         "case": "CASE FILE // TVA-02",
-        "status": "ACTIVE BRANCH",
+        "status": "COLLAB BUILD",
         "status_color": TVA_ORANGE,
         "title": "BRIEFREADY",
-        "line1": "Converts vague client messages into verified project briefs",
-        "line2": "via AI extraction & deterministic Trust Check pipelines.",
+        "line1": "Backend & Trust Check pipeline turning messy client",
+        "line2": "messages into verified briefs (Collab w/ @sayanm24).",
         "tags": ["Python", "AI Extraction", "PostgreSQL", "Redis"],
     },
     {
@@ -136,29 +136,23 @@ def build_banner() -> str:
   <rect x="2" y="2" width="{w - 4}" height="6" rx="3" fill="url(#bnr_stripe)"/>
   {corner_brackets(w, h, pad=10)}
 
-  <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
   <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_ALT}" stroke="{LOKI_GREEN}" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="{LOKI_GLOW}" class="blink"/>
   <text x="946" y="36.5" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
   <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{BORDER}" stroke-width="1"/>
 
-  <!-- Sacred Timeline + Loki Emerald Variant Branch -->
   <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{REDLINE}" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
   <text x="1042" y="181" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{TVA_GOLD}" stroke-width="1.4" class="pulse"/>
-  <!-- Loki Emerald Variant Branch -->
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{LOKI_GLOW}" stroke-width="2" opacity="0.9" class="pulse"/>
   <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
-  <!-- Redline Nexus Branch -->
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-  <!-- Main Identity -->
   <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-  <!-- Footer Strip -->
   <text x="38" y="222" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="{w - 38}" y="222" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>"""
@@ -198,14 +192,11 @@ def build_dossier() -> str:
   <rect width="{w}" height="{h}" rx="14" fill="url(#dos_bg)" stroke="{TVA_ORANGE}" stroke-width="2"/>
   <rect width="{w}" height="{h}" rx="14" fill="url(#dos_scan)"/>
 
-  <!-- Lanyard Punch-Hole Slot -->
   <rect x="148" y="12" width="84" height="12" rx="6" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
 
-  <!-- Official TVA ID Card Header Band -->
   <rect x="20" y="34" width="340" height="28" rx="4" fill="{TVA_ORANGE}"/>
   <text x="190" y="52" text-anchor="middle" fill="{BG}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
-  <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
   <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_ALT}" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
@@ -214,7 +205,6 @@ def build_dossier() -> str:
   <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.35" stroke="{TVA_ORANGE}" stroke-width="1"/>
   <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
 
-  <!-- Right Employee Credentials -->
   <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
   <text x="124" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
   <rect x="124" y="119" width="166" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}" stroke-width="1"/>
@@ -225,7 +215,6 @@ def build_dossier() -> str:
 
   {''.join(row_svg)}
 
-  <!-- Security Barcode + Official TVA Stamp -->
   {''.join(barcode_svg)}
   <g transform="translate(324, 314) rotate(-8)">
     <circle cx="0" cy="0" r="23" fill="none" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
@@ -293,26 +282,21 @@ def build_miss_minutes() -> str:
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
   </style>
 
-  <!-- Outer Dark CRT Frame -->
   <rect width="{w}" height="{h}" rx="12" fill="url(#mm_bg)" stroke="{BORDER}" stroke-width="2"/>
   <rect width="{w}" height="{h}" rx="12" fill="url(#mm_scan)"/>
   {corner_brackets(w, h, pad=8, length=14)}
 
-  <!-- Animated Miss Minutes Mascot (Left Panel) -->
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
 
-    <!-- Retro Boots & Legs -->
     <line x1="92" y1="116" x2="88" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
     <line x1="118" y1="116" x2="122" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
     <ellipse cx="83" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
     <ellipse cx="127" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
 
-    <!-- Left Arm on Hip + White Cartoon Glove -->
     <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
     <circle cx="59" cy="105" r="7.5" fill="{CREAM}" stroke="#18120C" stroke-width="1.5"/>
 
-    <!-- Right Arm Waving -->
     <g>
       <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
       <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
@@ -322,18 +306,15 @@ def build_miss_minutes() -> str:
       <line x1="171" y1="40" x2="171" y2="45" stroke="#18120C" stroke-width="1.1" stroke-linecap="round"/>
     </g>
 
-    <!-- Clock Outer Bezel & Dial -->
     <circle cx="105" cy="76" r="45" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="2.2"/>
     <circle cx="105" cy="76" r="40" fill="url(#mm_face)"/>
     <circle cx="105" cy="76" r="35" fill="none" stroke="{CREAM}" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
 
-    <!-- Retro Clock Numerals -->
     <text x="105" y="49" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
     <text x="135" y="80" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
     <text x="105" y="110" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
     <text x="75" y="80" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
 
-    <!-- Expressive Mid-Century Cartoon Eyes -->
     <ellipse cx="93" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#18120C" stroke-width="1.4"/>
     <ellipse cx="117" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#18120C" stroke-width="1.4"/>
     <circle cx="94.5" cy="65.5" r="3.2" fill="#18120C"/>
@@ -343,7 +324,6 @@ def build_miss_minutes() -> str:
     <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="#18120C" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="#18120C" stroke-width="1.5" stroke-linecap="round"/>
 
-    <!-- Animated Blinking Lids -->
     <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{TVA_ORANGE}">
       <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
     </ellipse>
@@ -351,11 +331,9 @@ def build_miss_minutes() -> str:
       <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
     </ellipse>
 
-    <!-- Cheerful Cartoon Smile -->
     <path d="M 90 85 Q 105 100 120 85 Z" fill="#2A1205" stroke="#18120C" stroke-width="1.4"/>
     <path d="M 97 91 Q 105 97 113 91" fill="{REDLINE}"/>
 
-    <!-- Sweeping Clock Hands -->
     <line x1="105" y1="76" x2="105" y2="55" stroke="#18120C" stroke-width="2.4" stroke-linecap="round">
       <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
     </line>
@@ -365,22 +343,192 @@ def build_miss_minutes() -> str:
     <circle cx="105" cy="76" r="3.4" fill="{TVA_GOLD}" stroke="#18120C" stroke-width="1.4"/>
   </g>
 
-  <!-- CRT Speech Dialogue Box (Right Panel) -->
   <polygon points="184,78 202,66 202,90" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
   <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
   <line x1="201" y1="78" x2="201" y2="67" stroke="{PANEL_ALT}" stroke-width="2.5"/>
   <line x1="201" y1="78" x2="201" y2="89" stroke="{PANEL_ALT}" stroke-width="2.5"/>
 
-  <!-- Dialogue Top Metadata Bar -->
   <text x="222" y="45" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
   <rect x="938" y="29" width="214" height="22" rx="4" fill="{BG}" stroke="{LOKI_GREEN}" stroke-width="1"/>
   <circle cx="954" cy="40" r="4" fill="{LOKI_GLOW}" class="mm-blink"/>
   <text x="966" y="44" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">ADVISORY FEED: ONLINE</text>
   <line x1="222" y1="56" x2="1152" y2="56" stroke="{BORDER}" stroke-width="1"/>
 
-  <!-- Miss Minutes Greeting Copy -->
   <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="20" font-weight="800" letter-spacing="0.6">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
   <text x="222" y="116" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
+</svg>"""
+
+
+def build_chrono_pruner_snake() -> str:
+    """Renders a TVA Chrono-Pruner snake pruning the contribution board to spell AYUSH."""
+    w, h = 1200, 240
+    cols, rows = 39, 7
+    cell, gap = 18, 5
+    pitch = cell + gap  # 23px
+    grid_w = cols * pitch - gap  # 892px
+    start_x = (w - grid_w) // 2  # 154px
+    start_y = 48
+
+    # 5x7 pixel-matrix bitmaps for A-Y-U-S-H
+    letters = {
+        "A": [
+            ".###.",
+            "#...#",
+            "#...#",
+            "#####",
+            "#...#",
+            "#...#",
+            "#...#",
+        ],
+        "Y": [
+            "#...#",
+            "#...#",
+            ".#.#.",
+            "..#..",
+            "..#..",
+            "..#..",
+            "..#..",
+        ],
+        "U": [
+            "#...#",
+            "#...#",
+            "#...#",
+            "#...#",
+            "#...#",
+            "#...#",
+            ".###.",
+        ],
+        "S": [
+            ".####",
+            "#....",
+            "#....",
+            ".###.",
+            "....#",
+            "....#",
+            "####.",
+        ],
+        "H": [
+            "#...#",
+            "#...#",
+            "#...#",
+            "#####",
+            "#...#",
+            "#...#",
+            "#...#",
+        ],
+    }
+
+    lit_cells = set()
+    word = "AYUSH"
+    col_offset = 3
+    for ch in word:
+        bitmap = letters[ch]
+        for r in range(7):
+            for dc in range(5):
+                if bitmap[r][dc] == "#":
+                    lit_cells.add((r, col_offset + dc))
+        col_offset += 7  # 5 cols + 2 spacer cols
+
+    # Serpentine traversal order across all 39x7 cells (every step is 23px)
+    path_coords = []
+    step_index = {}
+    for c in range(cols):
+        r_seq = range(rows) if c % 2 == 0 else range(rows - 1, -1, -1)
+        for r in r_seq:
+            step_index[(r, c)] = len(path_coords)
+            cx = start_x + c * pitch + cell / 2
+            cy = start_y + r * pitch + cell / 2
+            path_coords.append((cx, cy))
+
+    total_steps = len(path_coords) - 1  # 272
+    sweep_end = 0.72  # 72% of 12s cycle = 8.64s sweep, followed by 3.36s hold
+    dur = "12s"
+
+    # Initial varied contribution shades before snake prunes the board
+    unpruned_palette = ["#2A1F14", "#1F3327", "#3B2816", "#253D2E", "#4A2E14"]
+    cells_svg = []
+    for r in range(rows):
+        for c in range(cols):
+            x = start_x + c * pitch
+            y = start_y + r * pitch
+            idx = step_index[(r, c)]
+            t_hit = (idx / total_steps) * sweep_end
+            t_before = max(0.0, t_hit - 0.002)
+            t_after = min(0.93, t_hit + 0.018)
+            base_col = unpruned_palette[(r * 7 + c * 3) % len(unpruned_palette)]
+
+            if (r, c) in lit_cells:
+                # Ignites into Sacred Timeline Gold as the Chrono-Pruner passes
+                cells_svg.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="{BORDER}" stroke-width="0.8">'
+                    f'<animate attributeName="fill" values="{base_col};{base_col};#FFFBEB;{TVA_GOLD};{TVA_GOLD};{base_col}" '
+                    f'keyTimes="0;{t_before:.4f};{t_hit:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
+                    f'<animate attributeName="stroke" values="{BORDER};{BORDER};{TVA_ORANGE};{TVA_ORANGE};{BORDER}" '
+                    f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            else:
+                # Pruned down to dark CRT grid cell
+                cells_svg.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="#1E160F" stroke-width="0.6">'
+                    f'<animate attributeName="fill" values="{base_col};{base_col};#120D09;#120D09;{base_col}" '
+                    f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+
+    # Build exact serpentine SVG motion path for the Chrono-Pruner snake
+    d_parts = [f"M {path_coords[0][0]:.1f} {path_coords[0][1]:.1f}"]
+    for cx, cy in path_coords[1:]:
+        d_parts.append(f"L {cx:.1f} {cy:.1f}")
+    # Exit smoothly to the right edge at end of sweep
+    d_parts.append(f"L {w + 40} {path_coords[-1][1]:.1f}")
+    motion_path = " ".join(d_parts)
+
+    # Multi-segment snake (1 head + 5 trailing segments)
+    snake_segments = [
+        (0.0, 9.0, TVA_ORANGE, TVA_GOLD, 2.0),
+        (0.003, 7.8, TVA_GOLD, TVA_ORANGE, 1.4),
+        (0.006, 7.0, TVA_ORANGE, TVA_RUST, 1.0),
+        (0.009, 6.2, LOKI_GLOW, LOKI_GREEN, 1.0),
+        (0.012, 5.4, TVA_RUST, TVA_ORANGE, 0.8),
+        (0.015, 4.5, TVA_RUST, BORDER, 0.8),
+    ]
+    snake_svg = []
+    for offset, radius, fill_c, stroke_c, sw in snake_segments:
+        t1 = min(0.73, sweep_end + offset)
+        snake_svg.append(
+            f'<circle r="{radius}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw}">'
+            f'<animateMotion path="{motion_path}" keyPoints="0;1;1" keyTimes="0;{t1:.4f};1" calcMode="linear" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{sweep_end:.4f};{t1 + 0.01:.4f};1" dur="{dur}" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+  {common_defs("snk")}
+  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_bg)" stroke="{BORDER}" stroke-width="2"/>
+  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_scan)"/>
+  {corner_brackets(w, h, pad=8, length=14)}
+
+  <!-- Top Telemetry Strip -->
+  <text x="30" y="30" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
+  <text x="{w - 30}" y="30" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
+
+  <!-- 39x7 Contribution Matrix -->
+  {''.join(cells_svg)}
+
+  <!-- Animated TVA Chrono-Pruner Snake -->
+  <g filter="url(#snk_glow)">
+    {''.join(snake_svg)}
+  </g>
+
+  <!-- Bottom Legend -->
+  <text x="30" y="224" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
+  <rect x="130" y="214" width="12" height="12" rx="2" fill="#120D09" stroke="{BORDER}"/>
+  <rect x="148" y="214" width="12" height="12" rx="2" fill="#1F3327" stroke="{BORDER}"/>
+  <rect x="166" y="214" width="12" height="12" rx="2" fill="{TVA_ORANGE}"/>
+  <rect x="184" y="214" width="12" height="12" rx="2" fill="{TVA_GOLD}"/>
+  <text x="204" y="224" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
+  <text x="{w - 30}" y="224" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">AYUSH.EXE // TVA TEMPORAL GRAPH</text>
 </svg>"""
 
 
@@ -403,13 +551,11 @@ def build_project_card(proj: dict, idx: int) -> str:
   <rect width="{w}" height="{h}" rx="12" fill="url(#{prefix}_scan)"/>
   {corner_brackets(w, h)}
 
-  <!-- Top Case Metadata -->
   <text x="26" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
   <rect x="{w - 158}" y="18" width="132" height="22" rx="3" fill="{proj['status_color']}" fill-opacity="0.18" stroke="{proj['status_color']}" stroke-width="1"/>
   <text x="{w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
   <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER}" stroke-width="1"/>
 
-  <!-- Title & Description -->
   <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
   <text x="26" y="118" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
   <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
@@ -605,6 +751,7 @@ def main() -> None:
     write_svg("tva-dossier.svg", build_dossier())
     write_svg("tempad-stack.svg", build_tech_stack())
     write_svg("miss-minutes.svg", build_miss_minutes())
+    write_svg("tva-snake.svg", build_chrono_pruner_snake())
     for idx, proj in enumerate(PROJECTS, start=1):
         write_svg(proj["file"], build_project_card(proj, idx))
 

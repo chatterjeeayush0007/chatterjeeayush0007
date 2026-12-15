@@ -32,13 +32,11 @@
     <path d="M 556 212 L 572 212 L 572 196"/>
   </g>
 
-  <!-- Top Case Metadata -->
   <text x="26" y="34" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-04</text>
   <rect x="422" y="18" width="132" height="22" rx="3" fill="#EF4444" fill-opacity="0.18" stroke="#EF4444" stroke-width="1"/>
   <text x="488" y="33" text-anchor="middle" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">DEPLOYED</text>
   <line x1="26" y1="48" x2="554" y2="48" stroke="#543B24" stroke-width="1"/>
 
-  <!-- Title & Description -->
   <text x="26" y="88" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">PEHRA</text>
   <text x="26" y="118" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Autonomous zero-touch transit distress web app using</text>
   <text x="26" y="140" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Web Audio frequency detection &amp; ERSS 112 decoy screens.</text>
