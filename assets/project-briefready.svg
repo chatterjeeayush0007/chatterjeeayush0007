@@ -2,52 +2,52 @@
   
   <defs>
     <pattern id="p2_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.24"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
     </pattern>
     <linearGradient id="p2_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#18120C"/>
-      <stop offset="100%" stop-color="#0D0A07"/>
+      <stop offset="0%" stop-color="#C84B11"/>
+      <stop offset="100%" stop-color="#5E1D05"/>
     </linearGradient>
     <linearGradient id="p2_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#B84A14"/>
-      <stop offset="35%" stop-color="#E86A17"/>
-      <stop offset="70%" stop-color="#F5B027"/>
-      <stop offset="100%" stop-color="#2D9B6E"/>
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="45%" stop-color="#FDE047"/>
+      <stop offset="80%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
     <filter id="p2_glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect width="580" height="220" rx="12" fill="url(#p2_bg)" stroke="#543B24" stroke-width="2"/>
+  <rect width="580" height="220" rx="12" fill="url(#p2_bg)" stroke="#FB923C" stroke-width="2"/>
   <rect width="580" height="220" rx="12" fill="url(#p2_scan)"/>
   
-  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
+  <g stroke="#FDE047" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 8 24 L 8 8 L 24 8"/>
     <path d="M 556 8 L 572 8 L 572 24"/>
     <path d="M 8 196 L 8 212 L 24 212"/>
     <path d="M 556 212 L 572 212 L 572 196"/>
   </g>
 
-  <text x="26" y="34" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-02</text>
-  <rect x="422" y="18" width="132" height="22" rx="3" fill="#E86A17" fill-opacity="0.18" stroke="#E86A17" stroke-width="1"/>
-  <text x="488" y="33" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">COLLAB BUILD</text>
-  <line x1="26" y1="48" x2="554" y2="48" stroke="#543B24" stroke-width="1"/>
+  <text x="26" y="34" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">CASE FILE // TVA-02</text>
+  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1F0A03" fill-opacity="0.88" stroke="#FDBA74" stroke-width="1.1"/>
+  <text x="488" y="33" text-anchor="middle" fill="#FDBA74" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">COLLAB BUILD</text>
+  <line x1="26" y1="48" x2="554" y2="48" stroke="#FB923C" stroke-width="1" opacity="0.7"/>
 
-  <!-- Right-Hand Case Spec Box (Fills Right Card Space Cleanly) -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="#221911" stroke="#543B24" stroke-width="1.1"/>
-  <text x="496" y="77" text-anchor="middle" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="9">PIPELINE</text>
-  <text x="496" y="93" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">LLM + RULES</text>
-  <line x1="448" y1="104" x2="544" y2="104" stroke="#543B24" stroke-width="1"/>
-  <text x="496" y="121" text-anchor="middle" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="9">STORAGE</text>
-  <text x="496" y="137" text-anchor="middle" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">PG + REDIS</text>
+  <!-- Right-Hand Case Spec Box -->
+  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C" stroke-width="1.1"/>
+  <text x="496" y="77" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="9">PIPELINE</text>
+  <text x="496" y="93" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">LLM + RULES</text>
+  <line x1="448" y1="104" x2="544" y2="104" stroke="#9A3412" stroke-width="1"/>
+  <text x="496" y="121" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="9">STORAGE</text>
+  <text x="496" y="137" text-anchor="middle" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">PG + REDIS</text>
 
-  <text x="26" y="88" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">BRIEFREADY</text>
-  <text x="26" y="118" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Backend &amp; Trust Check turning vague client</text>
-  <text x="26" y="140" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">messages into briefs (Collab w/ @sayanm24).</text>
+  <text x="26" y="88" fill="#FFF8EE" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">BRIEFREADY</text>
+  <text x="26" y="118" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Backend &amp; Trust Check turning vague client</text>
+  <text x="26" y="140" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">messages into briefs (Collab w/ @sayanm24).</text>
 
-  <rect x="26" y="166" width="72" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="62.0" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="168.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="289.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="384.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
+  <rect x="26" y="166" width="72" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="62.0" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="168.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="289.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="384.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
 </svg>
