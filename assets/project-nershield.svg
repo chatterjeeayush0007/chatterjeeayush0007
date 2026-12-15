@@ -18,6 +18,11 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="p1_tva_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
     <filter id="p1_tva_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -41,8 +46,13 @@
     <linearGradient id="p1_loki_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#064E3B"/>
       <stop offset="35%" stop-color="#059669"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#6EE7B7"/>
+      <stop offset="70%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="p1_loki_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5D76E"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8A6D14"/>
     </linearGradient>
     <filter id="p1_loki_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -228,6 +238,12 @@
     <path d="M 9 195 L 9 211 L 25 211"/>
     <path d="M 567 211 L 583 211 L 583 195"/>
   </g>
+  <g fill="#FF7A1A" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="211" r="2"/>
+    <circle cx="583" cy="211" r="2"/>
+  </g>
 
         <text x="26" y="34" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-01</text>
         <rect x="434" y="18" width="132" height="22" rx="3" fill="#110C08" fill-opacity="0.84" stroke="#F5B027" stroke-width="1"/>
@@ -260,15 +276,21 @@
     <path d="M 9 195 L 9 211 L 25 211"/>
     <path d="M 567 211 L 583 211 L 583 195"/>
   </g>
+  <g fill="#D4AF37" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="211" r="2"/>
+    <circle cx="583" cy="211" r="2"/>
+  </g>
 
-        <text x="26" y="34" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-01</text>
-        <rect x="434" y="18" width="132" height="22" rx="3" fill="#05140D" fill-opacity="0.84" stroke="#6EE7B7" stroke-width="1"/>
-        <text x="500" y="33" text-anchor="middle" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">SACRED BUILD</text>
+        <text x="26" y="34" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">BRANCH FILE // LOKI-01</text>
+        <rect x="434" y="18" width="132" height="22" rx="3" fill="#05140D" fill-opacity="0.84" stroke="#D4AF37" stroke-width="1"/>
+        <text x="500" y="33" text-anchor="middle" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">LIVING BRANCH</text>
         <line x1="26" y1="48" x2="566" y2="48" stroke="#145338" stroke-width="1"/>
 
         <rect x="448" y="60" width="118" height="92" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338" stroke-width="1.1"/>
         <text x="507" y="77" text-anchor="middle" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="9">ENGINE</text>
-        <text x="507" y="93" text-anchor="middle" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">RF + GRAPH</text>
+        <text x="507" y="93" text-anchor="middle" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">RF + GRAPH</text>
         <line x1="458" y1="104" x2="556" y2="104" stroke="#145338" stroke-width="1"/>
         <text x="507" y="121" text-anchor="middle" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="9">SECTOR</text>
         <text x="507" y="137" text-anchor="middle" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">NE-INDIA</text>
@@ -287,23 +309,21 @@
     </clipPath>
   </defs>
   <g clip-path="url(#p1_gclip_592_220)" pointer-events="none">
-    <!-- High-Impact Takeover Strobe & Blackout Frames -->
     <rect class="p1-strobe-o" x="0" y="0" width="592" height="220" fill="#FF7A1A"/>
     <rect class="p1-strobe-g" x="0" y="0" width="592" height="220" fill="#34D399"/>
     <rect class="p1-strobe-b" x="0" y="0" width="592" height="220" fill="#020604"/>
 
-    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
     <rect class="p1-g1" x="0" y="22" width="461" height="12" fill="#34D399"/>
-    <rect class="p1-g1" x="213" y="36" width="367" height="6" fill="#FF7A1A"/>
+    <rect class="p1-g1" x="213" y="36" width="367" height="4" fill="#D4AF37"/>
     <rect class="p1-g2" x="35" y="59" width="509" height="16" fill="#020805"/>
-    <rect class="p1-g2" x="82" y="63" width="402" height="7" fill="#EF4444"/>
-    <rect class="p1-g3" x="23" y="96" width="532" height="11" fill="#6EE7B7"/>
-    <rect class="p1-g3" x="130" y="109" width="331" height="5" fill="#F5B027"/>
-    <rect class="p1-g4" x="0" y="134" width="485" height="15" fill="#030A07"/>
-    <rect class="p1-g4" x="165" y="139" width="378" height="6" fill="#10B981"/>
-    <rect class="p1-g5" x="71" y="171" width="438" height="13" fill="#34D399"/>
-    <rect class="p1-g5" x="106" y="0" width="22" height="220" fill="#34D399" fill-opacity="0.42"/>
-    <rect class="p1-g5" x="426" y="0" width="34" height="220" fill="#020805" fill-opacity="0.65"/>
+    <rect class="p1-g2" x="82" y="62" width="402" height="8" fill="#EF4444"/>
+    <rect class="p1-g3" x="23" y="96" width="532" height="12" fill="#6EE7B7"/>
+    <rect class="p1-g3" x="130" y="109" width="331" height="4" fill="#D4AF37"/>
+    <rect class="p1-g4" x="0" y="134" width="485" height="16" fill="#030A07"/>
+    <rect class="p1-g4" x="165" y="137" width="378" height="5" fill="#10B981"/>
+    <rect class="p1-g5" x="71" y="171" width="438" height="12" fill="#34D399"/>
+    <rect class="p1-g5" x="106" y="0" width="11" height="220" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="p1-g5" x="426" y="0" width="17" height="220" fill="#020805" fill-opacity="0.65"/>
   </g>
       </g>
     </g>

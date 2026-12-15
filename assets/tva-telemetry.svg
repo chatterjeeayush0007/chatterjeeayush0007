@@ -18,6 +18,11 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="tl_tva_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
     <filter id="tl_tva_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -41,8 +46,13 @@
     <linearGradient id="tl_loki_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#064E3B"/>
       <stop offset="35%" stop-color="#059669"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#6EE7B7"/>
+      <stop offset="70%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="tl_loki_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5D76E"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8A6D14"/>
     </linearGradient>
     <filter id="tl_loki_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -71,6 +81,11 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="tr_tva_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
     <filter id="tr_tva_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -94,8 +109,13 @@
     <linearGradient id="tr_loki_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#064E3B"/>
       <stop offset="35%" stop-color="#059669"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#6EE7B7"/>
+      <stop offset="70%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="tr_loki_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5D76E"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8A6D14"/>
     </linearGradient>
     <filter id="tr_loki_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -439,6 +459,12 @@
     <path d="M 9 207 L 9 223 L 25 223"/>
     <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
+  <g fill="#FF7A1A" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="223" r="2"/>
+    <circle cx="583" cy="223" r="2"/>
+  </g>
 
         <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
         <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
@@ -459,14 +485,20 @@
     <path d="M 9 207 L 9 223 L 25 223"/>
     <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
+  <g fill="#D4AF37" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="223" r="2"/>
+    <circle cx="583" cy="223" r="2"/>
+  </g>
 
-        <text x="24" y="36" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+        <text x="24" y="36" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">VARIANT PERFORMANCE LOG</text>
         <text x="568" y="36" text-anchor="end" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
         <line x1="24" y1="48" x2="568" y2="48" stroke="#145338" stroke-width="1"/>
 
-        <rect x="24" y="66" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="24" y="66" width="4" height="54" rx="2" fill="#34D399"/><text x="40" y="88" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="104" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="66" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="304" y="66" width="4" height="54" rx="2" fill="#34D399"/><text x="320" y="88" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="104" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="134" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="24" y="134" width="4" height="54" rx="2" fill="#34D399"/><text x="40" y="156" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="172" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="134" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="304" y="134" width="4" height="54" rx="2" fill="#34D399"/><text x="320" y="156" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="172" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
+        <rect x="24" y="66" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="24" y="66" width="4" height="54" rx="2" fill="#D4AF37"/><text x="40" y="88" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="104" text-anchor="end" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="66" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="304" y="66" width="4" height="54" rx="2" fill="#34D399"/><text x="320" y="88" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="104" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="134" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="24" y="134" width="4" height="54" rx="2" fill="#34D399"/><text x="40" y="156" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="172" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="134" width="264" height="54" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="304" y="134" width="4" height="54" rx="2" fill="#D4AF37"/><text x="320" y="156" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="172" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
 
-        <text x="24" y="213" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text></g>
+        <text x="24" y="213" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: FREE WILL  //  HELD BY LOKI</text></g>
         
   <defs>
     <clipPath id="tl_gclip_592_232">
@@ -474,23 +506,21 @@
     </clipPath>
   </defs>
   <g clip-path="url(#tl_gclip_592_232)" pointer-events="none">
-    <!-- High-Impact Takeover Strobe & Blackout Frames -->
     <rect class="tl-strobe-o" x="0" y="0" width="592" height="232" fill="#FF7A1A"/>
     <rect class="tl-strobe-g" x="0" y="0" width="592" height="232" fill="#34D399"/>
     <rect class="tl-strobe-b" x="0" y="0" width="592" height="232" fill="#020604"/>
 
-    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
     <rect class="tl-g1" x="0" y="23" width="461" height="12" fill="#34D399"/>
-    <rect class="tl-g1" x="213" y="37" width="367" height="6" fill="#FF7A1A"/>
+    <rect class="tl-g1" x="213" y="37" width="367" height="4" fill="#D4AF37"/>
     <rect class="tl-g2" x="35" y="62" width="509" height="16" fill="#020805"/>
-    <rect class="tl-g2" x="82" y="66" width="402" height="7" fill="#EF4444"/>
-    <rect class="tl-g3" x="23" y="102" width="532" height="11" fill="#6EE7B7"/>
-    <rect class="tl-g3" x="130" y="115" width="331" height="5" fill="#F5B027"/>
-    <rect class="tl-g4" x="0" y="141" width="485" height="15" fill="#030A07"/>
-    <rect class="tl-g4" x="165" y="146" width="378" height="6" fill="#10B981"/>
-    <rect class="tl-g5" x="71" y="180" width="438" height="13" fill="#34D399"/>
-    <rect class="tl-g5" x="106" y="0" width="22" height="232" fill="#34D399" fill-opacity="0.42"/>
-    <rect class="tl-g5" x="426" y="0" width="34" height="232" fill="#020805" fill-opacity="0.65"/>
+    <rect class="tl-g2" x="82" y="65" width="402" height="8" fill="#EF4444"/>
+    <rect class="tl-g3" x="23" y="102" width="532" height="12" fill="#6EE7B7"/>
+    <rect class="tl-g3" x="130" y="115" width="331" height="4" fill="#D4AF37"/>
+    <rect class="tl-g4" x="0" y="141" width="485" height="16" fill="#030A07"/>
+    <rect class="tl-g4" x="165" y="144" width="378" height="5" fill="#10B981"/>
+    <rect class="tl-g5" x="71" y="180" width="438" height="12" fill="#34D399"/>
+    <rect class="tl-g5" x="106" y="0" width="11" height="232" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="tl-g5" x="426" y="0" width="17" height="232" fill="#020805" fill-opacity="0.65"/>
   </g>
       </g>
     </g>
@@ -510,6 +540,12 @@
     <path d="M 567 9 L 583 9 L 583 25"/>
     <path d="M 9 207 L 9 223 L 25 223"/>
     <path d="M 567 223 L 583 223 L 583 207"/>
+  </g>
+  <g fill="#FF7A1A" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="223" r="2"/>
+    <circle cx="583" cy="223" r="2"/>
   </g>
 
         <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
@@ -531,14 +567,20 @@
     <path d="M 9 207 L 9 223 L 25 223"/>
     <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
+  <g fill="#D4AF37" opacity="0.9">
+    <circle cx="9" cy="9" r="2"/>
+    <circle cx="583" cy="9" r="2"/>
+    <circle cx="9" cy="223" r="2"/>
+    <circle cx="583" cy="223" r="2"/>
+  </g>
 
-        <text x="24" y="36" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+        <text x="24" y="36" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">FORGED LANGUAGES</text>
         <text x="568" y="36" text-anchor="end" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
         <line x1="24" y1="48" x2="568" y2="48" stroke="#145338" stroke-width="1"/>
 
-        <text x="24" y="81" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text><rect x="154" y="70" width="340" height="13" rx="3" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="154" y="70" width="204.0" height="13" rx="3" fill="#34D399"/><text x="568" y="81" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">60.0%</text><text x="24" y="139" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">Python</text><rect x="154" y="128" width="340" height="13" rx="3" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="154" y="128" width="136.0" height="13" rx="3" fill="#6EE7B7"/><text x="568" y="139" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">40.0%</text>
+        <text x="24" y="81" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text><rect x="154" y="70" width="340" height="13" rx="3" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="154" y="70" width="204.0" height="13" rx="3" fill="#10B981"/><text x="568" y="81" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">60.0%</text><text x="24" y="139" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">Python</text><rect x="154" y="128" width="340" height="13" rx="3" fill="#05140D" fill-opacity="0.8" stroke="#145338"/><rect x="154" y="128" width="136.0" height="13" rx="3" fill="#34D399"/><text x="568" y="139" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">40.0%</text>
 
-        <text x="24" y="213" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text></g>
+        <text x="24" y="213" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">ASGARDIAN CLEARANCE: VERIFIED  //  BRANCH SCAN</text></g>
         
   <defs>
     <clipPath id="tr_gclip_592_232">
@@ -546,23 +588,21 @@
     </clipPath>
   </defs>
   <g clip-path="url(#tr_gclip_592_232)" pointer-events="none">
-    <!-- High-Impact Takeover Strobe & Blackout Frames -->
     <rect class="tr-strobe-o" x="0" y="0" width="592" height="232" fill="#FF7A1A"/>
     <rect class="tr-strobe-g" x="0" y="0" width="592" height="232" fill="#34D399"/>
     <rect class="tr-strobe-b" x="0" y="0" width="592" height="232" fill="#020604"/>
 
-    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
     <rect class="tr-g1" x="0" y="23" width="461" height="12" fill="#34D399"/>
-    <rect class="tr-g1" x="213" y="37" width="367" height="6" fill="#FF7A1A"/>
+    <rect class="tr-g1" x="213" y="37" width="367" height="4" fill="#D4AF37"/>
     <rect class="tr-g2" x="35" y="62" width="509" height="16" fill="#020805"/>
-    <rect class="tr-g2" x="82" y="66" width="402" height="7" fill="#EF4444"/>
-    <rect class="tr-g3" x="23" y="102" width="532" height="11" fill="#6EE7B7"/>
-    <rect class="tr-g3" x="130" y="115" width="331" height="5" fill="#F5B027"/>
-    <rect class="tr-g4" x="0" y="141" width="485" height="15" fill="#030A07"/>
-    <rect class="tr-g4" x="165" y="146" width="378" height="6" fill="#10B981"/>
-    <rect class="tr-g5" x="71" y="180" width="438" height="13" fill="#34D399"/>
-    <rect class="tr-g5" x="106" y="0" width="22" height="232" fill="#34D399" fill-opacity="0.42"/>
-    <rect class="tr-g5" x="426" y="0" width="34" height="232" fill="#020805" fill-opacity="0.65"/>
+    <rect class="tr-g2" x="82" y="65" width="402" height="8" fill="#EF4444"/>
+    <rect class="tr-g3" x="23" y="102" width="532" height="12" fill="#6EE7B7"/>
+    <rect class="tr-g3" x="130" y="115" width="331" height="4" fill="#D4AF37"/>
+    <rect class="tr-g4" x="0" y="141" width="485" height="16" fill="#030A07"/>
+    <rect class="tr-g4" x="165" y="144" width="378" height="5" fill="#10B981"/>
+    <rect class="tr-g5" x="71" y="180" width="438" height="12" fill="#34D399"/>
+    <rect class="tr-g5" x="106" y="0" width="11" height="232" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="tr-g5" x="426" y="0" width="17" height="232" fill="#020805" fill-opacity="0.65"/>
   </g>
       </g>
     </g>

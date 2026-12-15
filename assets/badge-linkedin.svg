@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 38" width="184" height="38">
+  <style>
+    .bli-unfold { opacity: 1; }
+    .bli-jolt {
+      transform-origin: 92.0px 19.0px;
+      animation: bliHyperJolt 4.20s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bliHyperJolt {
+      0%, 65.0%, 98.8%, 100% { transform: translate(0px, 0px) skewX(0deg) scale(1, 1); }
+      65.5% { transform: translate(-24px, 4px) skewX(-9deg) scale(1.03, 0.96); }
+      67.5% { transform: translate(28px, -5px) skewX(10deg) scale(0.97, 1.04); }
+      69.5% { transform: translate(-18px, -3px) skewX(-6deg) scale(1.04, 0.93); }
+      71.5% { transform: translate(22px, 6px) skewX(11deg) scale(0.98, 1.03); }
+      73.5% { transform: translate(-30px, -2px) skewX(-12deg) scale(1.05, 0.92); }
+      76.0% { transform: translate(16px, 4px) skewX(7deg) scale(1.02, 0.98); }
+      78.5% { transform: translate(-26px, -6px) skewX(-10deg) scale(0.96, 1.05); }
+      81.0% { transform: translate(32px, 3px) skewX(12deg) scale(1.04, 0.94); }
+      83.5% { transform: translate(-20px, 5px) skewX(-8deg) scale(0.98, 1.03); }
+      86.0% { transform: translate(24px, -4px) skewX(9deg) scale(1.03, 0.96); }
+      88.5% { transform: translate(-15px, 2px) skewX(-6deg) scale(1.01, 0.98); }
+      91.0% { transform: translate(18px, -3px) skewX(7deg) scale(0.99, 1.02); }
+      93.5% { transform: translate(-10px, 2px) skewX(-4deg) scale(1.01, 0.99); }
+      96.0% { transform: translate(6px, -1px) skewX(2deg) scale(1, 1); }
+    }
+    .bli-tva {
+      opacity: 1;
+      animation: bliTvaDie 4.20s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bliTvaDie {
+      0%, 65.5% { opacity: 1; }
+      66.5% { opacity: 0; }
+      68.8% { opacity: 1; }
+      71.2% { opacity: 0; }
+      74.0% { opacity: 0.9; }
+      76.5% { opacity: 0; }
+      79.5% { opacity: 0.75; }
+      82.0% { opacity: 0; }
+      85.5% { opacity: 0.5; }
+      88.0%, 100% { opacity: 0; }
+    }
+    .bli-loki {
+      opacity: 0;
+      animation: bliLokiRise 4.20s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bliLokiRise {
+      0%, 66.4% { opacity: 0; }
+      66.5% { opacity: 1; }
+      68.8% { opacity: 0; }
+      71.2% { opacity: 1; }
+      73.5% { opacity: 0; }
+      76.5% { opacity: 1; }
+      79.5% { opacity: 0.25; }
+      82.0% { opacity: 1; }
+      84.5% { opacity: 0; }
+      87.2% { opacity: 1; }
+      90.2% { opacity: 0.35; }
+      92.5%, 100% { opacity: 1; }
+    }
+    .bli-g1 { opacity: 0; animation: bliTear1 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-g2 { opacity: 0; animation: bliTear2 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-g3 { opacity: 0; animation: bliTear3 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-g4 { opacity: 0; animation: bliTear4 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-g5 { opacity: 0; animation: bliTear5 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-strobe-g { opacity: 0; animation: bliStrobeG 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-strobe-o { opacity: 0; animation: bliStrobeO 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-strobe-b { opacity: 0; animation: bliStrobeB 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-tg-green { opacity: 0; animation: bliTextG 4.20s steps(1, end) 0.00s 1 forwards; }
+    .bli-tg-red { opacity: 0; animation: bliTextR 4.20s steps(1, end) 0.00s 1 forwards; }
+    @keyframes bliTear1 {
+      0%, 65.2%, 98.4%, 100% { opacity: 0; transform: translateX(0px); }
+      66.0% { opacity: 1; transform: translateX(-95px); }
+      69.0% { opacity: 0.95; transform: translateX(110px); }
+      72.5% { opacity: 1; transform: translateX(-75px); }
+      76.0% { opacity: 0.9; transform: translateX(125px); }
+      80.0% { opacity: 1; transform: translateX(-105px); }
+      84.5% { opacity: 0.95; transform: translateX(85px); }
+      89.5% { opacity: 0.85; transform: translateX(-60px); }
+      94.5% { opacity: 0.6; transform: translateX(40px); }
+    }
+    @keyframes bliTear2 {
+      0%, 65.8%, 98.6%, 100% { opacity: 0; transform: translateX(0px); }
+      66.8% { opacity: 1; transform: translateX(105px); }
+      70.5% { opacity: 0.92; transform: translateX(-120px); }
+      74.5% { opacity: 1; transform: translateX(90px); }
+      78.5% { opacity: 0.95; transform: translateX(-85px); }
+      83.0% { opacity: 1; transform: translateX(115px); }
+      88.0% { opacity: 0.88; transform: translateX(-70px); }
+      93.5% { opacity: 0.65; transform: translateX(35px); }
+    }
+    @keyframes bliTear3 {
+      0%, 66.2%, 98.2%, 100% { opacity: 0; transform: translateX(0px); }
+      67.5% { opacity: 0.98; transform: translateX(-115px); }
+      71.8% { opacity: 1; transform: translateX(95px); }
+      76.8% { opacity: 0.94; transform: translateX(-130px); }
+      81.5% { opacity: 1; transform: translateX(80px); }
+      86.5% { opacity: 0.9; transform: translateX(-90px); }
+      92.0% { opacity: 0.7; transform: translateX(50px); }
+    }
+    @keyframes bliTear4 {
+      0%, 66.0%, 98.5%, 100% { opacity: 0; transform: translateX(0px); }
+      68.0% { opacity: 0.96; transform: translateX(88px); }
+      73.0% { opacity: 1; transform: translateX(-98px); }
+      77.8% { opacity: 0.9; transform: translateX(112px); }
+      82.8% { opacity: 0.98; transform: translateX(-76px); }
+      88.8% { opacity: 0.82; transform: translateX(64px); }
+    }
+    @keyframes bliTear5 {
+      0%, 67.0%, 97.5%, 100% { opacity: 0; transform: translateX(0px); }
+      69.5% { opacity: 0.92; transform: translateX(-65px); }
+      75.0% { opacity: 0.96; transform: translateX(75px); }
+      80.5% { opacity: 0.90; transform: translateX(-85px); }
+      86.0% { opacity: 0.94; transform: translateX(55px); }
+      91.5% { opacity: 0.72; transform: translateX(-35px); }
+    }
+    @keyframes bliStrobeG {
+      0%, 66.4%, 69.2%, 75.8%, 78.2%, 82.0%, 84.8%, 90.0%, 93.2%, 100% { opacity: 0; }
+      66.6% { opacity: 0.42; }
+      76.2% { opacity: 0.52; }
+      82.4% { opacity: 0.48; }
+      90.4% { opacity: 0.36; }
+    }
+    @keyframes bliStrobeO {
+      0%, 65.4%, 67.8%, 73.2%, 75.2%, 100% { opacity: 0; }
+      65.6% { opacity: 0.38; }
+      73.6% { opacity: 0.32; }
+    }
+    @keyframes bliStrobeB {
+      0%, 70.6%, 72.2%, 84.4%, 86.2%, 100% { opacity: 0; }
+      70.8% { opacity: 0.82; }
+      84.6% { opacity: 0.76; }
+    }
+    @keyframes bliTextG {
+      0%, 65.2%, 98.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      66.0% { opacity: 1; transform: translate(-30px, -5px); }
+      69.5% { opacity: 0.95; transform: translate(34px, 5px); }
+      73.5% { opacity: 1; transform: translate(-26px, 4px); }
+      78.0% { opacity: 0.95; transform: translate(32px, -6px); }
+      83.0% { opacity: 1; transform: translate(-22px, 3px); }
+      88.0% { opacity: 0.9; transform: translate(18px, -3px); }
+      93.0% { opacity: 0.75; transform: translate(-10px, 2px); }
+    }
+    @keyframes bliTextR {
+      0%, 65.2%, 98.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      66.0% { opacity: 0.95; transform: translate(30px, 5px); }
+      69.5% { opacity: 0.9; transform: translate(-34px, -5px); }
+      73.5% { opacity: 0.95; transform: translate(26px, -4px); }
+      78.0% { opacity: 0.9; transform: translate(-32px, 6px); }
+      83.0% { opacity: 0.92; transform: translate(22px, -3px); }
+      88.0% { opacity: 0.82; transform: translate(-18px, 3px); }
+      93.0% { opacity: 0.65; transform: translate(10px, -2px); }
+    }
+  </style>
+  <g class="bli-jolt">
+    <g class="bli-tva">
+        <rect x="1" y="1" width="182" height="36" rx="6" fill="#110C08" stroke="#E86A17" stroke-width="1.6"/>
+        <rect x="1" y="1" width="42" height="36" rx="6" fill="#140F0B" stroke="#543B24" stroke-width="1"/>
+        <rect x="179" y="6" width="3" height="26" rx="1.5" fill="#FF7A1A"/>
+        <rect x="13" y="10" width="18" height="18" rx="3" fill="none" stroke="#FF7A1A" stroke-width="1.8"/><text x="22" y="23.5" text-anchor="middle" fill="#FF7A1A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="900">in</text>
+        <text x="111.0" y="23.5" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="800" letter-spacing="1.6">LINKEDIN</text></g>
+    <g class="bli-loki">
+        <rect x="1" y="1" width="182" height="36" rx="6" fill="#05140D" stroke="#22C55E" stroke-width="1.6"/>
+        <rect x="1" y="1" width="42" height="36" rx="6" fill="#071C13" stroke="#145338" stroke-width="1"/>
+        <rect x="179" y="6" width="3" height="26" rx="1.5" fill="#D4AF37"/>
+        <rect x="13" y="10" width="18" height="18" rx="3" fill="none" stroke="#D4AF37" stroke-width="1.8"/><text x="22" y="23.5" text-anchor="middle" fill="#D4AF37" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="900">in</text>
+        <text x="111.0" y="23.5" text-anchor="middle" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="800" letter-spacing="1.6">LINKEDIN</text></g>
+    
+  <defs>
+    <clipPath id="bli_gclip_184_38">
+      <rect x="2" y="2" width="180" height="34" rx="6"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bli_gclip_184_38)" pointer-events="none">
+    <rect class="bli-strobe-o" x="0" y="0" width="184" height="38" fill="#FF7A1A"/>
+    <rect class="bli-strobe-g" x="0" y="0" width="184" height="38" fill="#34D399"/>
+    <rect class="bli-strobe-b" x="0" y="0" width="184" height="38" fill="#020604"/>
+
+    <rect class="bli-g1" x="0" y="3" width="143" height="4" fill="#34D399"/>
+    <rect class="bli-g1" x="66" y="9" width="114" height="4" fill="#D4AF37"/>
+    <rect class="bli-g2" x="11" y="10" width="158" height="5" fill="#020805"/>
+    <rect class="bli-g2" x="25" y="13" width="125" height="3" fill="#EF4444"/>
+    <rect class="bli-g3" x="7" y="16" width="165" height="4" fill="#6EE7B7"/>
+    <rect class="bli-g3" x="40" y="21" width="103" height="4" fill="#D4AF37"/>
+    <rect class="bli-g4" x="0" y="23" width="150" height="5" fill="#030A07"/>
+    <rect class="bli-g4" x="51" y="26" width="117" height="5" fill="#10B981"/>
+    <rect class="bli-g5" x="22" y="29" width="136" height="4" fill="#34D399"/>
+    <rect class="bli-g5" x="33" y="0" width="8" height="38" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="bli-g5" x="132" y="0" width="12" height="38" fill="#020805" fill-opacity="0.65"/>
+  </g>
+  </g>
+</svg>

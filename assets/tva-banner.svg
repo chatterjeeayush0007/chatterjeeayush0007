@@ -18,6 +18,11 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="bnr_tva_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
     <filter id="bnr_tva_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -41,8 +46,13 @@
     <linearGradient id="bnr_loki_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#064E3B"/>
       <stop offset="35%" stop-color="#059669"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#6EE7B7"/>
+      <stop offset="70%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="bnr_loki_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5D76E"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8A6D14"/>
     </linearGradient>
     <filter id="bnr_loki_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -232,20 +242,26 @@
     <path d="M 10 219 L 10 235 L 26 235"/>
     <path d="M 1174 235 L 1190 235 L 1190 219"/>
   </g>
+  <g fill="#FF7A1A" opacity="0.9">
+    <circle cx="10" cy="10" r="2"/>
+    <circle cx="1190" cy="10" r="2"/>
+    <circle cx="10" cy="235" r="2"/>
+    <circle cx="1190" cy="235" r="2"/>
+  </g>
 
       <text x="36" y="38" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-      <rect x="915" y="21" width="248" height="23" rx="4" fill="#110C08" fill-opacity="0.8" stroke="#10B981" stroke-width="1"/>
+      <rect x="915" y="21" width="248" height="23" rx="4" fill="#110C08" fill-opacity="0.82" stroke="#10B981" stroke-width="1"/>
       <circle cx="933" cy="32.5" r="4.5" fill="#34D399" class="blink"/>
       <text x="946" y="36.5" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
       <line x1="36" y1="52" x2="1164" y2="52" stroke="#543B24" stroke-width="1"/>
 
-      <rect x="812" y="64" width="351" height="74" rx="6" fill="#110C08" fill-opacity="0.8" stroke="#543B24" stroke-width="1.2"/>
+      <rect x="812" y="64" width="351" height="74" rx="6" fill="#110C08" fill-opacity="0.82" stroke="#543B24" stroke-width="1.2"/>
       <line x1="1028" y1="72" x2="1028" y2="130" stroke="#543B24" stroke-width="1"/>
       <text x="826" y="83" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">BRANCH STABILITY</text>
       <text x="1014" y="83" text-anchor="end" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">99.98%</text>
       <text x="826" y="104" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">NEXUS EVENTS</text>
-      <text x="1014" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">0 DETECTED</text>
-      <text x="826" y="125" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">TEMPAD UNIT</text>
+      <text x="1014" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">INFINITE</text>
+      <text x="826" y="125" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">REALM UNIT</text>
       <text x="1014" y="125" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">MK-IV // 616</text>
       <text x="1044" y="83" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">AURA SIGNAL</text>
       <rect x="1044" y="112" width="6" height="14" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1054" y="102" width="6" height="24" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1064" y="108" width="6" height="18" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1074" y="98" width="6" height="28" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1084" y="104" width="6" height="22" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1094" y="114" width="6" height="12" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1104" y="100" width="6" height="26" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1114" y="106" width="6" height="20" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1124" y="110" width="6" height="16" rx="1.5" fill="#FF7A1A" opacity="0.92"/><rect x="1134" y="101" width="6" height="25" rx="1.5" fill="#FF7A1A" opacity="0.92"/>
@@ -255,7 +271,7 @@
       <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_tva_stripe)" stroke-width="3.2" filter="url(#bnr_tva_glow)"/>
       <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#F5B027" stroke-width="1.4" class="pulse"/>
       <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="#34D399" stroke-width="2" opacity="0.92" class="pulse"/>
-      <circle cx="710" cy="112" r="3.5" fill="#34D399"/>
+      <circle cx="710" cy="112" r="3.5" fill="#F5B027"/>
       <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.88" class="pulse"/>
 
       <text class="bnr-tg-green" x="38" y="106" fill="#34D399" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
@@ -278,30 +294,36 @@
     <path d="M 10 219 L 10 235 L 26 235"/>
     <path d="M 1174 235 L 1190 235 L 1190 219"/>
   </g>
+  <g fill="#D4AF37" opacity="0.9">
+    <circle cx="10" cy="10" r="2"/>
+    <circle cx="1190" cy="10" r="2"/>
+    <circle cx="10" cy="235" r="2"/>
+    <circle cx="1190" cy="235" r="2"/>
+  </g>
 
-      <text x="36" y="38" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-      <rect x="915" y="21" width="248" height="23" rx="4" fill="#05140D" fill-opacity="0.8" stroke="#10B981" stroke-width="1"/>
+      <text x="36" y="38" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">THRONE AT THE END OF TIME  //  LOKI VARIANT DOMAIN</text>
+      <rect x="915" y="21" width="248" height="23" rx="4" fill="#05140D" fill-opacity="0.82" stroke="#D4AF37" stroke-width="1"/>
       <circle cx="933" cy="32.5" r="4.5" fill="#A7F3D0" class="blink"/>
-      <text x="946" y="36.5" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">LOKI PROTOCOL: ACTIVE</text>
+      <text x="946" y="36.5" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">GLORIOUS PURPOSE: ACTIVE</text>
       <line x1="36" y1="52" x2="1164" y2="52" stroke="#145338" stroke-width="1"/>
 
-      <rect x="812" y="64" width="351" height="74" rx="6" fill="#05140D" fill-opacity="0.8" stroke="#145338" stroke-width="1.2"/>
+      <rect x="812" y="64" width="351" height="74" rx="6" fill="#05140D" fill-opacity="0.82" stroke="#145338" stroke-width="1.2"/>
       <line x1="1028" y1="72" x2="1028" y2="130" stroke="#145338" stroke-width="1"/>
       <text x="826" y="83" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10">BRANCH STABILITY</text>
       <text x="1014" y="83" text-anchor="end" fill="#A7F3D0" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">99.98%</text>
       <text x="826" y="104" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10">NEXUS EVENTS</text>
-      <text x="1014" y="104" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">0 DETECTED</text>
-      <text x="826" y="125" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10">TEMPAD UNIT</text>
+      <text x="1014" y="104" text-anchor="end" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">INFINITE</text>
+      <text x="826" y="125" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="10">REALM UNIT</text>
       <text x="1014" y="125" text-anchor="end" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">MK-IV // 616</text>
       <text x="1044" y="83" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">AURA SIGNAL</text>
-      <rect x="1044" y="112" width="6" height="14" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1054" y="102" width="6" height="24" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1064" y="108" width="6" height="18" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1074" y="98" width="6" height="28" rx="1.5" fill="#A7F3D0" opacity="0.92"/><rect x="1084" y="104" width="6" height="22" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1094" y="114" width="6" height="12" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1104" y="100" width="6" height="26" rx="1.5" fill="#A7F3D0" opacity="0.92"/><rect x="1114" y="106" width="6" height="20" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1124" y="110" width="6" height="16" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1134" y="101" width="6" height="25" rx="1.5" fill="#34D399" opacity="0.92"/>
+      <rect x="1044" y="112" width="6" height="14" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1054" y="102" width="6" height="24" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1064" y="108" width="6" height="18" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1074" y="98" width="6" height="28" rx="1.5" fill="#D4AF37" opacity="0.92"/><rect x="1084" y="104" width="6" height="22" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1094" y="114" width="6" height="12" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1104" y="100" width="6" height="26" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1114" y="106" width="6" height="20" rx="1.5" fill="#D4AF37" opacity="0.92"/><rect x="1124" y="110" width="6" height="16" rx="1.5" fill="#34D399" opacity="0.92"/><rect x="1134" y="101" width="6" height="25" rx="1.5" fill="#34D399" opacity="0.92"/>
 
       <line x1="36" y1="188" x2="1164" y2="188" stroke="#4ADE80" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
       <text x="1164" y="181" text-anchor="end" fill="#4ADE80" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.9">YGGDRASIL BRANCH LOCK</text>
       <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_loki_stripe)" stroke-width="3.2" filter="url(#bnr_loki_glow)"/>
-      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#6EE7B7" stroke-width="1.4" class="pulse"/>
+      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#D4AF37" stroke-width="1.4" class="pulse"/>
       <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="#A7F3D0" stroke-width="2" opacity="0.92" class="pulse"/>
-      <circle cx="710" cy="112" r="3.5" fill="#A7F3D0"/>
+      <circle cx="710" cy="112" r="3.5" fill="#D4AF37"/>
       <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#4ADE80" stroke-width="1.8" opacity="0.88" class="pulse"/>
 
       <text class="bnr-tg-green" x="38" y="106" fill="#34D399" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
@@ -309,8 +331,8 @@
       <text x="38" y="106" fill="#ECFDF5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text x="40" y="136" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-      <text x="38" y="222" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
-      <text x="1162" y="222" text-anchor="end" fill="#6EE7B7" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text></g>
+      <text x="38" y="222" fill="#82B89F" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">REALM: YGGDRASIL NEXUS  //  KOLKATA-616</text>
+      <text x="1162" y="222" text-anchor="end" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">BURDENED WITH GLORIOUS PURPOSE.</text></g>
       
   <defs>
     <clipPath id="bnr_gclip_1200_245">
@@ -318,23 +340,21 @@
     </clipPath>
   </defs>
   <g clip-path="url(#bnr_gclip_1200_245)" pointer-events="none">
-    <!-- High-Impact Takeover Strobe & Blackout Frames -->
     <rect class="bnr-strobe-o" x="0" y="0" width="1200" height="245" fill="#FF7A1A"/>
     <rect class="bnr-strobe-g" x="0" y="0" width="1200" height="245" fill="#34D399"/>
     <rect class="bnr-strobe-b" x="0" y="0" width="1200" height="245" fill="#020604"/>
 
-    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
     <rect class="bnr-g1" x="0" y="24" width="936" height="12" fill="#34D399"/>
-    <rect class="bnr-g1" x="432" y="38" width="744" height="6" fill="#FF7A1A"/>
+    <rect class="bnr-g1" x="432" y="38" width="744" height="4" fill="#D4AF37"/>
     <rect class="bnr-g2" x="72" y="66" width="1032" height="16" fill="#020805"/>
-    <rect class="bnr-g2" x="168" y="70" width="816" height="7" fill="#EF4444"/>
-    <rect class="bnr-g3" x="48" y="107" width="1080" height="11" fill="#6EE7B7"/>
-    <rect class="bnr-g3" x="264" y="120" width="672" height="5" fill="#F5B027"/>
-    <rect class="bnr-g4" x="0" y="149" width="983" height="15" fill="#030A07"/>
-    <rect class="bnr-g4" x="336" y="154" width="768" height="6" fill="#10B981"/>
-    <rect class="bnr-g5" x="144" y="191" width="888" height="13" fill="#34D399"/>
-    <rect class="bnr-g5" x="216" y="0" width="22" height="245" fill="#34D399" fill-opacity="0.42"/>
-    <rect class="bnr-g5" x="864" y="0" width="34" height="245" fill="#020805" fill-opacity="0.65"/>
+    <rect class="bnr-g2" x="168" y="69" width="816" height="8" fill="#EF4444"/>
+    <rect class="bnr-g3" x="48" y="107" width="1080" height="12" fill="#6EE7B7"/>
+    <rect class="bnr-g3" x="264" y="120" width="672" height="4" fill="#D4AF37"/>
+    <rect class="bnr-g4" x="0" y="149" width="983" height="16" fill="#030A07"/>
+    <rect class="bnr-g4" x="336" y="152" width="768" height="5" fill="#10B981"/>
+    <rect class="bnr-g5" x="144" y="191" width="888" height="12" fill="#34D399"/>
+    <rect class="bnr-g5" x="216" y="0" width="24" height="245" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="bnr-g5" x="864" y="0" width="36" height="245" fill="#020805" fill-opacity="0.65"/>
   </g>
     </g>
   </g>

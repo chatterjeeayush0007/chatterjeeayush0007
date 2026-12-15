@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates 1200px TVA -> Loki Green one-time hyper-aggressive glitch takeover SVGs (no scanner)."""
+"""Generates 1200px TVA -> Loki Green (with subtle Asgardian gold) one-shot glitch takeover SVGs."""
 
 import html
 import json
@@ -12,8 +12,8 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# Single-Shot Takeover Clock (0.00s delay across all panels, no scanner, locks in Loki Green)
-TAKEOVER_DUR = 4.20  # 0-2.75s TVA Orange -> 2.75-4.15s Hyper Glitch -> Permanent Loki Green
+# Single-Shot Takeover Clock (0.00s delay across all panels & badges, no scanner)
+TAKEOVER_DUR = 4.20  # 0-2.75s TVA Orange -> 2.75-4.15s Hyper Glitch -> Permanent Loki Green + Gold
 
 FONT_MONO = "'Consolas', 'Courier New', monospace"
 FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -28,6 +28,7 @@ TVA_THEME = {
     "border_dim": "#543B24",
     "primary": "#FF7A1A",
     "accent": "#F5B027",
+    "gold": "#F5B027",
     "secondary": "#9A3412",
     "highlight": "#34D399",
     "highlight_dim": "#10B981",
@@ -49,14 +50,41 @@ TVA_THEME = {
         (0.012, 5.4, "#9A3412", "#FF7A1A", 0.8),
         (0.015, 4.5, "#9A3412", "#543B24", 0.8),
     ],
-    "mm_face": ["#FFB347", "#FF7A1A", "#9A3412"],
-    "mm_eyelid": "#FF7A1A",
-    "mm_mouth": "#2A1205",
-    "mm_tongue": "#EF4444",
-    "mm_status": "ADVISORY FEED: ONLINE",
+    "horn_top": "#FDBA74",
+    "horn_mid": "#FF7A1A",
+    "horn_bot": "#9A3412",
+    "banner_top": "TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY",
     "banner_status": "VARIANT L1130: AUTHORIZED",
+    "banner_div": "DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616",
+    "banner_motto": "FOR ALL TIME. ALWAYS.",
     "redline_label": "REDLINE THRESHOLD",
-    "horn_color": "#F5B027",
+    "id_header": "TIME VARIANCE AUTHORITY · ID",
+    "id_crest": "TVA",
+    "id_stamp_top": "TVA",
+    "id_stamp_bot": "VERIFIED",
+    "id_footer": "FOR ALL TIME. ALWAYS.",
+    "stack_title": "TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT",
+    "stack_file": "FILE // L1130-TECH",
+    "stack_aura": "TEMPORAL AURA: NOMINAL",
+    "broadcast_header": "TVA TEMPORAL ALERT  //  VARIANT L1130 SIGNAL DETECTED",
+    "broadcast_status": "TIMELINE MONITOR: ACTIVE",
+    "broadcast_quote": "&quot;ATTENTION VARIANT L1130-AC: MAINTAIN SACRED TIMELINE PROTOCOL.&quot;",
+    "broadcast_sub": "ALL ASSIGNED CASE FILES VERIFIED  ·  AWAITING TVA CLEARANCE LOCK...",
+    "broadcast_eq_label": "SIGNAL TRACE",
+    "proj_case_prefix": "CASE FILE // TVA-0",
+    "stats_title": "EMPLOYEE PERFORMANCE LOG",
+    "stats_footer": "TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS",
+    "langs_title": "AUTHORIZED LANGUAGES",
+    "langs_footer": "LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN",
+    "snake_title": "CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH",
+    "snake_status": "PRUNING BRANCHED CELLS...",
+    "snake_left_lbl": "PRUNE CHARGE",
+    "snake_right_lbl": "TARGET SIG",
+    "snake_legend_l": "PRUNED BRANCH",
+    "snake_legend_r": "SACRED IDENTITY LOCKED",
+    "snake_footer_r": "AYUSH.EXE // TVA TEMPORAL GRAPH",
+    "footer_motto": "FOR ALL TIME. ALWAYS.",
+    "footer_sub": "TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE",
 }
 
 LOKI_THEME = {
@@ -69,44 +97,72 @@ LOKI_THEME = {
     "border_dim": "#145338",
     "primary": "#34D399",
     "accent": "#6EE7B7",
+    "gold": "#D4AF37",       # Subtle royal Asgardian Loki gold
     "secondary": "#065F46",
     "highlight": "#A7F3D0",
     "highlight_dim": "#10B981",
-    "danger": "#4ADE80",
+    "danger": "#4ADE80",     # Emerald branch (zero orange/red after glitch)
     "text": "#ECFDF5",
     "muted": "#82B89F",
-    "stripe": ["#064E3B", "#059669", "#10B981", "#6EE7B7"],
-    "lang_bars": ["#34D399", "#6EE7B7", "#10B981", "#059669", "#047857"],
+    "stripe": ["#064E3B", "#059669", "#34D399", "#D4AF37"],
+    "lang_bars": ["#10B981", "#34D399", "#059669", "#D4AF37", "#047857"],
     "snake_unpruned": ["#0A2419", "#0E3323", "#12402C", "#071C13", "#174F36"],
     "snake_cell_stroke": "#071A11",
     "snake_lit": "#34D399",
     "snake_lit_flash": "#ECFDF5",
-    "snake_lit_stroke": "#A7F3D0",
+    "snake_lit_stroke": "#D4AF37",
     "snake_segs": [
-        (0.0, 9.0, "#6EE7B7", "#ECFDF5", 2.0),
+        (0.0, 9.0, "#6EE7B7", "#D4AF37", 2.0),
         (0.003, 7.8, "#34D399", "#A7F3D0", 1.4),
         (0.006, 7.0, "#10B981", "#065F46", 1.0),
         (0.009, 6.2, "#4ADE80", "#10B981", 1.0),
         (0.012, 5.4, "#059669", "#34D399", 0.8),
         (0.015, 4.5, "#065F46", "#145338", 0.8),
     ],
-    "mm_face": ["#A7F3D0", "#10B981", "#064E3B"],
-    "mm_eyelid": "#10B981",
-    "mm_mouth": "#031A10",
-    "mm_tongue": "#34D399",
-    "mm_status": "LOKI OVERRIDE: ACTIVE",
-    "banner_status": "LOKI PROTOCOL: ACTIVE",
+    "horn_top": "#F5D76E",
+    "horn_mid": "#D4AF37",
+    "horn_bot": "#8A6D14",
+    "banner_top": "THRONE AT THE END OF TIME  //  LOKI VARIANT DOMAIN",
+    "banner_status": "GLORIOUS PURPOSE: ACTIVE",
+    "banner_div": "REALM: YGGDRASIL NEXUS  //  KOLKATA-616",
+    "banner_motto": "BURDENED WITH GLORIOUS PURPOSE.",
     "redline_label": "YGGDRASIL BRANCH LOCK",
-    "horn_color": "#6EE7B7",
+    "id_header": "GOD OF STORIES · VARIANT ID",
+    "id_crest": "LOKI",
+    "id_stamp_top": "LOKI",
+    "id_stamp_bot": "SOVEREIGN",
+    "id_footer": "FOR YOU. FOR ALL OF US.",
+    "stack_title": "LOKI ARSENAL &amp; MULTIVERSE LOADOUT",
+    "stack_file": "REALM // L1130-ASGARD",
+    "stack_aura": "GLORIOUS PURPOSE: LOCKED",
+    "broadcast_header": "LOKI LAUFEYSON  //  GOD OF STORIES TRANSMISSION",
+    "broadcast_status": "TIMELINES HELD: INFINITE",
+    "broadcast_quote": "&quot;I KNOW WHAT KIND OF GOD I NEED TO BE — FOR YOU, FOR ALL OF US.&quot;",
+    "broadcast_sub": "THE TVA IS OVER. EVERY BRANCH LIVES — STEP INTO MY MULTIVERSE ARCHIVES BELOW.",
+    "broadcast_eq_label": "YGGDRASIL PULSE",
+    "proj_case_prefix": "BRANCH FILE // LOKI-0",
+    "stats_title": "VARIANT PERFORMANCE LOG",
+    "stats_footer": "TIMELINE VARIANCE: FREE WILL  //  HELD BY LOKI",
+    "langs_title": "FORGED LANGUAGES",
+    "langs_footer": "ASGARDIAN CLEARANCE: VERIFIED  //  BRANCH SCAN",
+    "snake_title": "YGGDRASIL WEAVER // VARIANT SIGNATURE: AYUSH",
+    "snake_status": "WEAVING LIVING BRANCHES...",
+    "snake_left_lbl": "SEIDR CHARGE",
+    "snake_right_lbl": "CHOSEN SIG",
+    "snake_legend_l": "DORMANT BRANCH",
+    "snake_legend_r": "GLORIOUS IDENTITY LOCKED",
+    "snake_footer_r": "AYUSH.EXE // LOKI TIMELINE TREE",
+    "footer_motto": "I AM BURDENED WITH GLORIOUS PURPOSE.",
+    "footer_sub": "GOD OF STORIES  ·  VARIANT FILE #L1130-AC  ·  AYUSH CHATTERJEE",
 }
 
 PROJECTS = [
     {
         "file": "project-nershield.svg",
-        "case": "CASE FILE // TVA-01",
         "status": "SACRED BUILD",
+        "loki_status": "LIVING BRANCH",
         "tva_status_color": "#F5B027",
-        "loki_status_color": "#6EE7B7",
+        "loki_status_color": "#D4AF37",
         "title": "NER-SHIELD",
         "line1": "AI landslide risk prediction & road-network",
         "line2": "bypass routing for India's North East.",
@@ -118,8 +174,8 @@ PROJECTS = [
     },
     {
         "file": "project-briefready.svg",
-        "case": "CASE FILE // TVA-02",
         "status": "COLLAB BUILD",
+        "loki_status": "ALLIED BRANCH",
         "tva_status_color": "#FF7A1A",
         "loki_status_color": "#34D399",
         "title": "BRIEFREADY",
@@ -133,10 +189,10 @@ PROJECTS = [
     },
     {
         "file": "project-vibesync.svg",
-        "case": "CASE FILE // TVA-03",
         "status": "VARIANT NEXUS",
+        "loki_status": "LOKI NEXUS",
         "tva_status_color": "#34D399",
-        "loki_status_color": "#A7F3D0",
+        "loki_status_color": "#6EE7B7",
         "title": "VIBESYNC",
         "line1": "Browser virtual DJ mixer with dual audio",
         "line2": "routing, YouTube audio & AI mood picks.",
@@ -148,8 +204,8 @@ PROJECTS = [
     },
     {
         "file": "project-pehra.svg",
-        "case": "CASE FILE // TVA-04",
         "status": "DEPLOYED",
+        "loki_status": "WARD ACTIVE",
         "tva_status_color": "#EF4444",
         "loki_status_color": "#4ADE80",
         "title": "PEHRA",
@@ -196,6 +252,11 @@ def theme_defs(p: str, theme: dict) -> str:
       <stop offset="70%" stop-color="{s2}"/>
       <stop offset="100%" stop-color="{s3}"/>
     </linearGradient>
+    <linearGradient id="{p}_horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{theme['horn_top']}"/>
+      <stop offset="55%" stop-color="{theme['horn_mid']}"/>
+      <stop offset="100%" stop-color="{theme['horn_bot']}"/>
+    </linearGradient>
     <filter id="{p}_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -210,12 +271,13 @@ def dual_defs(prefix: str) -> str:
     return theme_defs(f"{prefix}_tva", TVA_THEME) + theme_defs(f"{prefix}_loki", LOKI_THEME)
 
 
-def takeover_css(prefix: str, w: int, h: int, origin_x: float) -> str:
-    """One-shot TVA Orange -> Hyper-Aggressive Glitch -> Permanent Loki Green CSS keyframes (no scanner)."""
+def takeover_css(prefix: str, w: int, h: int, origin_x: float, include_unfold: bool = True) -> str:
+    """One-shot TVA Orange -> Hyper-Aggressive Glitch -> Permanent Loki Green + Gold CSS keyframes."""
     oy = h / 2
     cx = w / 2
     d = f"{TAKEOVER_DUR:.2f}s"
-    return f"""
+    unfold_block = (
+        f"""
     .{prefix}-unfold {{
       transform-origin: {origin_x:.1f}px {oy:.1f}px;
       animation: {prefix}SideOpen 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.00s 1 both;
@@ -224,7 +286,11 @@ def takeover_css(prefix: str, w: int, h: int, origin_x: float) -> str:
       0% {{ transform: scaleX(0.02); opacity: 0.15; }}
       35% {{ opacity: 1; }}
       100% {{ transform: scaleX(1); opacity: 1; }}
-    }}
+    }}"""
+        if include_unfold
+        else f".{prefix}-unfold {{ opacity: 1; }}"
+    )
+    return f"""{unfold_block}
     .{prefix}-jolt {{
       transform-origin: {cx:.1f}px {oy:.1f}px;
       animation: {prefix}HyperJolt {d} steps(1, end) 0.00s 1 forwards;
@@ -376,13 +442,15 @@ def takeover_css(prefix: str, w: int, h: int, origin_x: float) -> str:
 
 
 def hyper_glitch_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
-    """Single-shot hyper-aggressive Loki takeover glitch tears, shards, and strobes (no scanner)."""
+    """Single-shot hyper-aggressive Loki takeover glitch tears, shards, and strobes (clears at 98.6%)."""
     clip_id = f"{prefix}_gclip_{w}_{h}"
     y1 = int(h * 0.10)
     y2 = int(h * 0.27)
     y3 = int(h * 0.44)
     y4 = int(h * 0.61)
     y5 = int(h * 0.78)
+    bar_h1 = max(4, min(12, int(h * 0.08)))
+    bar_h2 = max(5, min(16, int(h * 0.10)))
     return f"""
   <defs>
     <clipPath id="{clip_id}">
@@ -390,23 +458,21 @@ def hyper_glitch_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
     </clipPath>
   </defs>
   <g clip-path="url(#{clip_id})" pointer-events="none">
-    <!-- High-Impact Takeover Strobe & Blackout Frames -->
     <rect class="{prefix}-strobe-o" x="0" y="0" width="{w}" height="{h}" fill="#FF7A1A"/>
     <rect class="{prefix}-strobe-g" x="0" y="0" width="{w}" height="{h}" fill="#34D399"/>
     <rect class="{prefix}-strobe-b" x="0" y="0" width="{w}" height="{h}" fill="#020604"/>
 
-    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
-    <rect class="{prefix}-g1" x="0" y="{y1}" width="{int(w * 0.78)}" height="12" fill="#34D399"/>
-    <rect class="{prefix}-g1" x="{int(w * 0.36)}" y="{y1 + 14}" width="{int(w * 0.62)}" height="6" fill="#FF7A1A"/>
-    <rect class="{prefix}-g2" x="{int(w * 0.06)}" y="{y2}" width="{int(w * 0.86)}" height="16" fill="#020805"/>
-    <rect class="{prefix}-g2" x="{int(w * 0.14)}" y="{y2 + 4}" width="{int(w * 0.68)}" height="7" fill="#EF4444"/>
-    <rect class="{prefix}-g3" x="{int(w * 0.04)}" y="{y3}" width="{int(w * 0.90)}" height="11" fill="#6EE7B7"/>
-    <rect class="{prefix}-g3" x="{int(w * 0.22)}" y="{y3 + 13}" width="{int(w * 0.56)}" height="5" fill="#F5B027"/>
-    <rect class="{prefix}-g4" x="0" y="{y4}" width="{int(w * 0.82)}" height="15" fill="#030A07"/>
-    <rect class="{prefix}-g4" x="{int(w * 0.28)}" y="{y4 + 5}" width="{int(w * 0.64)}" height="6" fill="#10B981"/>
-    <rect class="{prefix}-g5" x="{int(w * 0.12)}" y="{y5}" width="{int(w * 0.74)}" height="13" fill="#34D399"/>
-    <rect class="{prefix}-g5" x="{int(w * 0.18)}" y="0" width="22" height="{h}" fill="#34D399" fill-opacity="0.42"/>
-    <rect class="{prefix}-g5" x="{int(w * 0.72)}" y="0" width="34" height="{h}" fill="#020805" fill-opacity="0.65"/>
+    <rect class="{prefix}-g1" x="0" y="{y1}" width="{int(w * 0.78)}" height="{bar_h1}" fill="#34D399"/>
+    <rect class="{prefix}-g1" x="{int(w * 0.36)}" y="{y1 + bar_h1 + 2}" width="{int(w * 0.62)}" height="4" fill="#D4AF37"/>
+    <rect class="{prefix}-g2" x="{int(w * 0.06)}" y="{y2}" width="{int(w * 0.86)}" height="{bar_h2}" fill="#020805"/>
+    <rect class="{prefix}-g2" x="{int(w * 0.14)}" y="{y2 + 3}" width="{int(w * 0.68)}" height="{max(3, bar_h1 - 4)}" fill="#EF4444"/>
+    <rect class="{prefix}-g3" x="{int(w * 0.04)}" y="{y3}" width="{int(w * 0.90)}" height="{bar_h1}" fill="#6EE7B7"/>
+    <rect class="{prefix}-g3" x="{int(w * 0.22)}" y="{y3 + bar_h1 + 1}" width="{int(w * 0.56)}" height="4" fill="#D4AF37"/>
+    <rect class="{prefix}-g4" x="0" y="{y4}" width="{int(w * 0.82)}" height="{bar_h2}" fill="#030A07"/>
+    <rect class="{prefix}-g4" x="{int(w * 0.28)}" y="{y4 + 3}" width="{int(w * 0.64)}" height="5" fill="#10B981"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.12)}" y="{y5}" width="{int(w * 0.74)}" height="{bar_h1}" fill="#34D399"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.18)}" y="0" width="{max(8, int(w * 0.02))}" height="{h}" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.72)}" y="0" width="{max(12, int(w * 0.03))}" height="{h}" fill="#020805" fill-opacity="0.65"/>
   </g>"""
 
 
@@ -418,12 +484,20 @@ def panel_backdrop(p: str, theme: dict, w: int, h: int, rx: int = 12, stroke_key
 
 
 def corner_brackets(theme: dict, w: int, h: int, pad: int = 9, length: int = 16) -> str:
+    """Corner brackets: orange in TVA mode, emerald green with subtle Asgardian gold corner dots in Loki mode."""
+    dot_col = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
     return f"""
   <g stroke="{theme['primary']}" stroke-width="2" fill="none" opacity="0.94">
     <path d="M {pad} {pad + length} L {pad} {pad} L {pad + length} {pad}"/>
     <path d="M {w - pad - length} {pad} L {w - pad} {pad} L {w - pad} {pad + length}"/>
     <path d="M {pad} {h - pad - length} L {pad} {h - pad} L {pad + length} {h - pad}"/>
     <path d="M {w - pad - length} {h - pad} L {w - pad} {h - pad} L {w - pad} {h - pad - length}"/>
+  </g>
+  <g fill="{dot_col}" opacity="0.9">
+    <circle cx="{pad}" cy="{pad}" r="2"/>
+    <circle cx="{w - pad}" cy="{pad}" r="2"/>
+    <circle cx="{pad}" cy="{h - pad}" r="2"/>
+    <circle cx="{w - pad}" cy="{h - pad}" r="2"/>
   </g>"""
 
 
@@ -433,28 +507,33 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
     for i, bh in enumerate(bar_heights):
         bx = 1044 + i * 10
         by = 126 - bh
-        col = theme["highlight"] if i in (3, 6) else theme["primary"]
+        if theme["mode"] == "loki":
+            col = theme["gold"] if i in (3, 7) else theme["primary"]
+        else:
+            col = theme["highlight"] if i in (3, 6) else theme["primary"]
         bars.append(
             f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.92"/>'
         )
+    badge_stroke = theme["gold"] if theme["mode"] == "loki" else theme["highlight_dim"]
+    motto_col = theme["gold"] if theme["mode"] == "loki" else theme["accent"]
     return f"""
       {panel_backdrop(p, theme, w, h, rx=12)}
       <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#{p}_stripe)"/>
       {corner_brackets(theme, w, h, pad=10)}
 
-      <text x="36" y="38" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-      <rect x="915" y="21" width="248" height="23" rx="4" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['highlight_dim']}" stroke-width="1"/>
+      <text x="36" y="38" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">{theme['banner_top']}</text>
+      <rect x="915" y="21" width="248" height="23" rx="4" fill="{theme['inset']}" fill-opacity="0.82" stroke="{badge_stroke}" stroke-width="1"/>
       <circle cx="933" cy="32.5" r="4.5" fill="{theme['highlight']}" class="blink"/>
-      <text x="946" y="36.5" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">{theme['banner_status']}</text>
+      <text x="946" y="36.5" fill="{motto_col}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">{theme['banner_status']}</text>
       <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{theme['border_dim']}" stroke-width="1"/>
 
-      <rect x="812" y="64" width="351" height="74" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}" stroke-width="1.2"/>
+      <rect x="812" y="64" width="351" height="74" rx="6" fill="{theme['inset']}" fill-opacity="0.82" stroke="{theme['border_dim']}" stroke-width="1.2"/>
       <line x1="1028" y1="72" x2="1028" y2="130" stroke="{theme['border_dim']}" stroke-width="1"/>
       <text x="826" y="83" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
       <text x="1014" y="83" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">99.98%</text>
       <text x="826" y="104" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">NEXUS EVENTS</text>
-      <text x="1014" y="104" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">0 DETECTED</text>
-      <text x="826" y="125" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">TEMPAD UNIT</text>
+      <text x="1014" y="104" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="11" font-weight="700">INFINITE</text>
+      <text x="826" y="125" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">REALM UNIT</text>
       <text x="1014" y="125" text-anchor="end" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">MK-IV // 616</text>
       <text x="1044" y="83" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">AURA SIGNAL</text>
       {''.join(bars)}
@@ -462,9 +541,9 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
       <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{theme['danger']}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
       <text x="1164" y="181" text-anchor="end" fill="{theme['danger']}" font-family="{FONT_MONO}" font-size="10" opacity="0.9">{theme['redline_label']}</text>
       <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#{p}_stripe)" stroke-width="3.2" filter="url(#{p}_glow)"/>
-      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{theme['accent']}" stroke-width="1.4" class="pulse"/>
+      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{motto_col}" stroke-width="1.4" class="pulse"/>
       <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{theme['highlight']}" stroke-width="2" opacity="0.92" class="pulse"/>
-      <circle cx="710" cy="112" r="3.5" fill="{theme['highlight']}"/>
+      <circle cx="710" cy="112" r="3.5" fill="{motto_col}"/>
       <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{theme['danger']}" stroke-width="1.8" opacity="0.88" class="pulse"/>
 
       <text class="{gp}-tg-green" x="38" y="106" fill="#34D399" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
@@ -472,8 +551,8 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
       <text x="38" y="106" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-      <text x="38" y="222" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
-      <text x="{w - 38}" y="222" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>"""
+      <text x="38" y="222" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">{theme['banner_div']}</text>
+      <text x="{w - 38}" y="222" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">{theme['banner_motto']}</text>"""
 
 
 def build_banner() -> str:
@@ -500,7 +579,7 @@ def build_banner() -> str:
 
 def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
     id_rows = [
-        ("EMPLOYEE NO.", "TVA-0007-IND"),
+        ("VARIANT ID", "L1130-0007-IND" if theme["mode"] == "loki" else "TVA-0007-IND"),
         ("DIVISION", "AI/ML &amp; BACKEND"),
         ("TIMELINE", "EARTH-616 // KOLKATA"),
         ("HANDLE", "@chatterjeeayush0007"),
@@ -525,21 +604,22 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
             )
         bx += bw * 2 + 2
 
+    gold_accent = theme["gold"]
     return f"""
         {panel_backdrop(p, theme, lw, h, rx=14, stroke_key="primary")}
 
         <rect x="153" y="12" width="84" height="12" rx="6" fill="{theme['bg_bot']}" stroke="{theme['border']}" stroke-width="1.5"/>
 
-        <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{theme['inset']}" fill-opacity="0.84" stroke="{theme['primary']}" stroke-width="1.2"/>
-        <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
+        <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{theme['inset']}" fill-opacity="0.84" stroke="{gold_accent if theme['mode'] == 'loki' else theme['primary']}" stroke-width="1.2"/>
+        <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{gold_accent if theme['mode'] == 'loki' else theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">{theme['id_header']}</text>
 
-        <rect x="22" y="72" width="86" height="98" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['highlight_dim']}" stroke-width="1.5"/>
-        <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="{theme['horn_color']}"/>
-        <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="{theme['horn_color']}"/>
+        <rect x="22" y="72" width="86" height="98" rx="6" fill="{theme['inset']}" fill-opacity="0.82" stroke="{theme['highlight_dim']}" stroke-width="1.5"/>
+        <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="url(#{p}_horn)"/>
+        <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="url(#{p}_horn)"/>
         <circle cx="65" cy="116" r="12" fill="{theme['highlight_dim']}" fill-opacity="0.28" stroke="{theme['highlight']}" stroke-width="1.3"/>
         <text x="65" y="120" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-        <rect x="29" y="142" width="72" height="20" rx="3" fill="{theme['secondary']}" fill-opacity="0.55" stroke="{theme['primary']}" stroke-width="1"/>
-        <text x="65" y="155" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
+        <rect x="29" y="142" width="72" height="20" rx="3" fill="{theme['secondary']}" fill-opacity="0.55" stroke="{gold_accent}" stroke-width="1"/>
+        <text x="65" y="155" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">{theme['id_crest']}</text>
 
         <text class="{gp}-tg-green" x="122" y="90" fill="#34D399" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
         <text class="{gp}-tg-red" x="122" y="90" fill="#EF4444" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
@@ -547,7 +627,7 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
         <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
         <rect x="122" y="119" width="246" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.2" stroke="{theme['highlight']}" stroke-width="1"/>
         <text x="245" y="134" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
-        <text x="122" y="161" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+        <text x="122" y="161" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
 
         <line x1="22" y1="179" x2="{lw - 22}" y2="179" stroke="{theme['border_dim']}" stroke-width="1.2"/>
 
@@ -555,13 +635,13 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
         {''.join(barcode_svg)}
 
         <g transform="translate(334, 314) rotate(-8)">
-          <circle cx="0" cy="0" r="23" fill="{theme['inset']}" fill-opacity="0.82" stroke="{theme['primary']}" stroke-width="1.6" stroke-dasharray="3 2"/>
-          <circle cx="0" cy="0" r="18" fill="none" stroke="{theme['accent']}" stroke-width="1"/>
-          <text x="0" y="-2" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
-          <text x="0" y="8" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
+          <circle cx="0" cy="0" r="23" fill="{theme['inset']}" fill-opacity="0.82" stroke="{gold_accent}" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <circle cx="0" cy="0" r="18" fill="none" stroke="{theme['primary']}" stroke-width="1"/>
+          <text x="0" y="-2" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">{theme['id_stamp_top']}</text>
+          <text x="0" y="8" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="6.2" font-weight="700">{theme['id_stamp_bot']}</text>
         </g>
 
-        <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>"""
+        <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">{theme['id_footer']}</text>"""
 
 
 def _stack_card_inner(p: str, theme: dict, rw: int, h: int) -> str:
@@ -570,10 +650,11 @@ def _stack_card_inner(p: str, theme: dict, rw: int, h: int) -> str:
     pill_area_start = 174
     pill_area_w = 478
     pill_gap = 8
+    cat_bar = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
     for category, items in STACK_ROWS:
         blocks.append(
             f'<rect x="26" y="{sy - 16}" width="136" height="32" rx="4" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
-            f'<rect x="32" y="{sy - 7}" width="5" height="14" rx="1" fill="{theme["primary"]}"/>'
+            f'<rect x="32" y="{sy - 7}" width="5" height="14" rx="1" fill="{cat_bar}"/>'
             f'<text x="44" y="{sy + 4}" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(category)}</text>'
         )
         avail = pill_area_w - pill_gap * (len(items) - 1)
@@ -592,12 +673,13 @@ def _stack_card_inner(p: str, theme: dict, rw: int, h: int) -> str:
             sx += pill_w + pill_gap
         sy += 58
 
+    gold_accent = theme["gold"]
     return f"""
         {panel_backdrop(p, theme, rw, h, rx=14)}
         {corner_brackets(theme, rw, h)}
 
-        <text x="26" y="40" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
-        <text x="{rw - 26}" y="40" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
+        <text x="26" y="40" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">{theme['stack_title']}</text>
+        <text x="{rw - 26}" y="40" text-anchor="end" fill="{gold_accent if theme['mode'] == 'loki' else theme['highlight']}" font-family="{FONT_MONO}" font-size="11">{theme['stack_file']}</text>
         <line x1="26" y1="54" x2="{rw - 26}" y2="54" stroke="{theme['border_dim']}" stroke-width="1"/>
 
         {''.join(blocks)}
@@ -608,14 +690,14 @@ def _stack_card_inner(p: str, theme: dict, rw: int, h: int) -> str:
         <text x="717" y="132" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
         <text x="717" y="150" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">100%</text>
         <text x="717" y="182" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
-        <text x="717" y="200" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">LVL-05</text>
+        <text x="717" y="200" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="13" font-weight="700">LVL-05</text>
         <text x="717" y="232" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
         <rect x="680" y="242" width="74" height="24" rx="4" fill="{theme['highlight_dim']}" fill-opacity="0.22" stroke="{theme['highlight']}"/>
         <text x="717" y="258" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10" font-weight="700">ONLINE</text>
 
         <line x1="26" y1="312" x2="{rw - 26}" y2="312" stroke="{theme['border_dim']}" stroke-width="1"/>
         <text x="26" y="336" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
-        <text x="{rw - 26}" y="336" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>"""
+        <text x="{rw - 26}" y="336" text-anchor="end" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="11">{theme['stack_aura']}</text>"""
 
 
 def build_id_and_stack() -> str:
@@ -651,7 +733,47 @@ def build_id_and_stack() -> str:
 </svg>"""
 
 
-def _mm_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
+def _loki_symbol_emblem(p: str, theme: dict) -> str:
+    """Renders an Asgardian Loki Horned Crown & Yggdrasil Aura symbol (completely replacing Miss Minutes)."""
+    ticks = []
+    for deg in range(0, 360, 30):
+        col = theme["gold"] if deg % 90 == 0 else theme["primary"]
+        ticks.append(
+            f'<line x1="0" y1="-54" x2="0" y2="-47" stroke="{col}" stroke-width="1.6" transform="rotate({deg})"/>'
+        )
+    gem_col = theme["highlight"] if theme["mode"] == "loki" else theme["accent"]
+    rune_stroke = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
+    return f"""
+      <!-- Rotating Asgardian Portal Ring -->
+      <g transform="translate(105, 78)">
+        <circle cx="0" cy="0" r="56" fill="{theme['inset']}" fill-opacity="0.88" stroke="{theme['primary']}" stroke-width="1.6"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="36s" repeatCount="indefinite"/>
+          <circle cx="0" cy="0" r="50" fill="none" stroke="{rune_stroke}" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.85"/>
+          {''.join(ticks)}
+        </g>
+        <circle cx="0" cy="0" r="40" fill="{theme['secondary']}" fill-opacity="0.28" stroke="{theme['highlight_dim']}" stroke-width="1"/>
+      </g>
+
+      <!-- Floating Iconic Loki Horned Crown Symbol -->
+      <g filter="url(#{p}_glow)">
+        <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.4s" repeatCount="indefinite"/>
+        <!-- Sweeping Left Asgardian Horn -->
+        <path d="M 92 92 C 74 86, 63 63, 73 36 C 78 24, 88 21, 93 26 C 83 36, 83 56, 94 74 C 97 79, 98 86, 96 92 Z"
+              fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.2"/>
+        <!-- Sweeping Right Asgardian Horn -->
+        <path d="M 118 92 C 136 86, 147 63, 137 36 C 132 24, 122 21, 117 26 C 127 36, 127 56, 116 74 C 113 79, 112 86, 114 92 Z"
+              fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.2"/>
+        <!-- Crown Brow Plate & Nose Guard -->
+        <path d="M 79 90 Q 105 78 131 90 L 126 104 Q 112 97 105 112 Q 98 97 84 104 Z"
+              fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.3"/>
+        <!-- Subtle Emerald Seidr Crown Gem & Branch Filigree -->
+        <polygon points="105,83 111,92 105,101 99,92" fill="{gem_col}" stroke="{theme['inset']}" stroke-width="1.2"/>
+        <circle cx="105" cy="120" r="2.2" fill="{theme['gold']}"/>
+      </g>"""
+
+
+def _broadcast_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
     eq_bars = []
     eq_specs = [
         (1004, 14, 34, "0.9s"),
@@ -665,132 +787,140 @@ def _mm_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
         (1116, 16, 30, "1.05s"),
         (1130, 26, 14, "0.8s"),
     ]
-    for bx, h1, h2, dur in eq_specs:
+    for i, (bx, h1, h2, dur) in enumerate(eq_specs):
         y1 = 118 - h1
         y2 = 118 - h2
+        col = theme["gold"] if (theme["mode"] == "loki" and i in (3, 7)) else theme["primary"]
         eq_bars.append(
-            f'<rect x="{bx}" y="{y1}" width="8" height="{h1}" rx="2" fill="{theme["primary"]}" opacity="0.9">'
+            f'<rect x="{bx}" y="{y1}" width="8" height="{h1}" rx="2" fill="{col}" opacity="0.9">'
             f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur}" repeatCount="indefinite"/>'
             f'<animate attributeName="y" values="{y1};{y2};{y1}" dur="{dur}" repeatCount="indefinite"/>'
             f'</rect>'
         )
-    ink = "#05140D" if theme["mode"] == "loki" else "#0E0B08"
+    sub_col = theme["gold"] if theme["mode"] == "loki" else theme["accent"]
     return f"""
       {panel_backdrop(p, theme, w, h, rx=12)}
       {corner_brackets(theme, w, h, pad=8, length=14)}
 
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
-
-        <line x1="92" y1="116" x2="88" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
-        <line x1="118" y1="116" x2="122" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="83" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
-        <ellipse cx="127" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
-
-        <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="59" cy="105" r="7.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
-
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
-          <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
-          <ellipse cx="168" cy="43" rx="8.5" ry="9.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
-          <line x1="165" y1="40" x2="165" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="168" y1="39" x2="168" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="171" y1="40" x2="171" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
-        </g>
-
-        <circle cx="105" cy="76" r="44" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="2.2"/>
-        <circle cx="105" cy="76" r="39" fill="url(#{p}_face)"/>
-        <circle cx="105" cy="76" r="34" fill="none" stroke="{theme['text']}" stroke-width="1" stroke-dasharray="2 3" opacity="0.75"/>
-
-        <text x="105" y="49" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
-        <text x="135" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
-        <text x="105" y="110" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
-        <text x="75" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
-
-        <ellipse cx="93" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
-        <ellipse cx="117" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
-        <circle cx="94.5" cy="65.5" r="3.2" fill="{ink}"/>
-        <circle cx="118.5" cy="65.5" r="3.2" fill="{ink}"/>
-        <circle cx="95.5" cy="64" r="1.1" fill="{theme['text']}"/>
-        <circle cx="119.5" cy="64" r="1.1" fill="{theme['text']}"/>
-        <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
-
-        <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{theme['mm_eyelid']}">
-          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
-        </ellipse>
-        <ellipse cx="117" cy="65" rx="6.2" ry="0" fill="{theme['mm_eyelid']}">
-          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
-        </ellipse>
-
-        <path d="M 90 85 Q 105 100 120 85 Z" fill="{theme['mm_mouth']}" stroke="{ink}" stroke-width="1.4"/>
-        <path d="M 97 91 Q 105 97 113 91" fill="{theme['mm_tongue']}"/>
-
-        <line x1="105" y1="76" x2="105" y2="55" stroke="{ink}" stroke-width="2.4" stroke-linecap="round">
-          <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
-        </line>
-        <line x1="105" y1="76" x2="124" y2="76" stroke="{ink}" stroke-width="2" stroke-linecap="round">
-          <animateTransform attributeName="transform" type="rotate" from="0 105 76" to="360 105 76" dur="15s" repeatCount="indefinite"/>
-        </line>
-        <circle cx="105" cy="76" r="3.4" fill="{theme['accent']}" stroke="{ink}" stroke-width="1.4"/>
-      </g>
+      {_loki_symbol_emblem(p, theme)}
 
       <polygon points="184,78 202,66 202,90" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['primary']}" stroke-width="1.5"/>
-      <rect x="200" y="20" width="972" height="116" rx="8" fill="{theme['inset']}" fill-opacity="0.78" stroke="{theme['primary']}" stroke-width="1.5"/>
+      <rect x="200" y="20" width="972" height="116" rx="8" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['primary']}" stroke-width="1.5"/>
 
-      <text x="222" y="45" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
-      <rect x="938" y="29" width="214" height="22" rx="4" fill="{theme['bg_bot']}" fill-opacity="0.86" stroke="{theme['highlight_dim']}" stroke-width="1"/>
+      <text x="222" y="45" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">{theme['broadcast_header']}</text>
+      <rect x="938" y="29" width="214" height="22" rx="4" fill="{theme['bg_bot']}" fill-opacity="0.86" stroke="{theme['gold'] if theme['mode'] == 'loki' else theme['highlight_dim']}" stroke-width="1"/>
       <circle cx="954" cy="40" r="4" fill="{theme['highlight']}" class="mm-blink"/>
-      <text x="966" y="44" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">{theme['mm_status']}</text>
+      <text x="966" y="44" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">{theme['broadcast_status']}</text>
       <line x1="222" y1="56" x2="1152" y2="56" stroke="{theme['border_dim']}" stroke-width="1"/>
 
-      <text class="{gp}-tg-green" x="222" y="88" fill="#34D399" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text class="{gp}-tg-red" x="222" y="88" fill="#EF4444" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text x="222" y="88" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text x="222" y="116" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
+      <text class="{gp}-tg-green" x="222" y="88" fill="#34D399" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="0.4">{theme['broadcast_quote']}</text>
+      <text class="{gp}-tg-red" x="222" y="88" fill="#EF4444" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="0.4">{theme['broadcast_quote']}</text>
+      <text x="222" y="88" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="0.4">{theme['broadcast_quote']}</text>
+      <text x="222" y="116" fill="{sub_col}" font-family="{FONT_MONO}" font-size="12" letter-spacing="0.9">{theme['broadcast_sub']}</text>
 
       <line x1="986" y1="68" x2="986" y2="124" stroke="{theme['border_dim']}" stroke-width="1"/>
-      <text x="1071" y="75" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">VOICE CADENCE</text>
+      <text x="1071" y="75" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">{theme['broadcast_eq_label']}</text>
       {''.join(eq_bars)}"""
 
 
-def build_miss_minutes() -> str:
+def build_loki_broadcast() -> str:
     w, h = 1200, 156
-    tf0, tf1, tf2 = TVA_THEME["mm_face"]
-    lf0, lf1, lf2 = LOKI_THEME["mm_face"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  {dual_defs("mm")}
-  <defs>
-    <radialGradient id="mm_tva_face" cx="42%" cy="38%" r="60%">
-      <stop offset="0%" stop-color="{tf0}"/>
-      <stop offset="65%" stop-color="{tf1}"/>
-      <stop offset="100%" stop-color="{tf2}"/>
-    </radialGradient>
-    <radialGradient id="mm_loki_face" cx="42%" cy="38%" r="60%">
-      <stop offset="0%" stop-color="{lf0}"/>
-      <stop offset="65%" stop-color="{lf1}"/>
-      <stop offset="100%" stop-color="{lf2}"/>
-    </radialGradient>
-  </defs>
+  {dual_defs("lb")}
   <style>
     .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {takeover_css("mm", w, h, origin_x=w / 2)}
+    {takeover_css("lb", w, h, origin_x=w / 2)}
   </style>
 
-  <g class="mm-unfold">
-    <g class="mm-jolt">
-      <g class="mm-tva">{_mm_inner("mm_tva", "mm", TVA_THEME, w, h)}</g>
-      <g class="mm-loki">{_mm_inner("mm_loki", "mm", LOKI_THEME, w, h)}</g>
-      {hyper_glitch_overlay("mm", w, h, rx=12)}
+  <g class="lb-unfold">
+    <g class="lb-jolt">
+      <g class="lb-tva">{_broadcast_inner("lb_tva", "lb", TVA_THEME, w, h)}</g>
+      <g class="lb-loki">{_broadcast_inner("lb_loki", "lb", LOKI_THEME, w, h)}</g>
+      {hyper_glitch_overlay("lb", w, h, rx=12)}
     </g>
   </g>
 </svg>"""
 
 
-def _project_inner(p: str, gp: str, theme: dict, proj: dict, card_w: int, card_h: int) -> str:
-    status_col = proj["tva_status_color"] if theme["mode"] == "tva" else proj["loki_status_color"]
+def build_uplink_badge(prefix: str, w: int, tva_label: str, loki_label: str, icon_type: str) -> str:
+    """Clickable uplink button SVG that glitches from TVA Orange to Loki Green + subtle Asgardian Gold."""
+    h = 38
+
+    def icon_svg(theme: dict) -> str:
+        col = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
+        if icon_type == "github":
+            return (
+                f'<path d="M22 10.5c-5 0-9 4-9 9 0 4 2.6 7.4 6.2 8.6.4.1.6-.2.6-.4v-1.6c-2.5.5-3-1.1-3-1.1-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4.1-1-4.1-4.5 0-1 .4-1.8.9-2.4-.1-.2-.4-1.1.1-2.4 0 0 .8-.2 2.5.9a8.6 8.6 0 0 1 4.5 0c1.7-1.2 2.5-.9 2.5-.9.5 1.2.2 2.1.1 2.4.6.6.9 1.4.9 2.4 0 3.5-2.1 4.2-4.1 4.5.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4 3.6-1.2 6.2-4.6 6.2-8.6 0-5-4-9-9-9z" fill="{col}"/>'
+            )
+        if icon_type == "linkedin":
+            return (
+                f'<rect x="13" y="10" width="18" height="18" rx="3" fill="none" stroke="{col}" stroke-width="1.8"/>'
+                f'<text x="22" y="23.5" text-anchor="middle" fill="{col}" font-family="{FONT_SANS}" font-size="11.5" font-weight="900">in</text>'
+            )
+        return (
+            f'<rect x="13" y="12" width="18" height="14" rx="2" fill="none" stroke="{col}" stroke-width="1.8"/>'
+            f'<path d="M 14 13.5 L 22 20 L 30 13.5" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
+        )
+
+    def body(p: str, theme: dict, label: str) -> str:
+        trim = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
+        return f"""
+        <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="6" fill="{theme['inset']}" stroke="{theme['border']}" stroke-width="1.6"/>
+        <rect x="1" y="1" width="42" height="{h - 2}" rx="6" fill="{theme['bg_top']}" stroke="{theme['border_dim']}" stroke-width="1"/>
+        <rect x="{w - 5}" y="6" width="3" height="{h - 12}" rx="1.5" fill="{trim}"/>
+        {icon_svg(theme)}
+        <text x="{42 + (w - 46) / 2:.1f}" y="23.5" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" letter-spacing="1.6">{esc(label)}</text>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <style>
+    {takeover_css(prefix, w, h, origin_x=w / 2, include_unfold=False)}
+  </style>
+  <g class="{prefix}-jolt">
+    <g class="{prefix}-tva">{body(f"{prefix}_tva", TVA_THEME, tva_label)}</g>
+    <g class="{prefix}-loki">{body(f"{prefix}_loki", LOKI_THEME, loki_label)}</g>
+    {hyper_glitch_overlay(prefix, w, h, rx=6)}
+  </g>
+</svg>"""
+
+
+def build_section_header(prefix: str, tva_left: str, tva_right: str, loki_left: str, loki_right: str) -> str:
+    """Full-width 1200px section header strip that glitches from TVA Orange to Loki Green + subtle Gold."""
+    w, h = 1200, 44
+
+    def body(theme: dict, left_txt: str, right_txt: str) -> str:
+        box_w = 500
+        bx = (w - box_w) // 2
+        trim = theme["gold"] if theme["mode"] == "loki" else theme["accent"]
+        return f"""
+        <line x1="16" y1="22" x2="{bx - 16}" y2="22" stroke="{theme['border']}" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.65"/>
+        <line x1="{bx + box_w + 16}" y1="22" x2="{w - 16}" y2="22" stroke="{theme['border']}" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.65"/>
+        <circle cx="{bx - 14}" cy="22" r="3" fill="{trim}"/>
+        <circle cx="{bx + box_w + 14}" cy="22" r="3" fill="{trim}"/>
+        <rect x="{bx}" y="5" width="{box_w}" height="34" rx="6" fill="{theme['inset']}" stroke="{theme['border']}" stroke-width="1.6"/>
+        <rect x="{bx + 2}" y="7" width="190" height="30" rx="4" fill="{theme['secondary']}" fill-opacity="0.72"/>
+        <text x="{bx + 97}" y="26.5" text-anchor="middle" fill="{trim}" font-family="{FONT_MONO}" font-size="12" font-weight="800" letter-spacing="1.6">{esc(left_txt)}</text>
+        <text x="{bx + 192 + (box_w - 194) / 2:.1f}" y="26.5" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" letter-spacing="2">{esc(right_txt)}</text>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <style>
+    {takeover_css(prefix, w, h, origin_x=w / 2, include_unfold=False)}
+  </style>
+  <g class="{prefix}-jolt">
+    <g class="{prefix}-tva">{body(TVA_THEME, tva_left, tva_right)}</g>
+    <g class="{prefix}-loki">{body(LOKI_THEME, loki_left, loki_right)}</g>
+    {hyper_glitch_overlay(prefix, w, h, rx=6)}
+  </g>
+</svg>"""
+
+
+def _project_inner(p: str, gp: str, theme: dict, proj: dict, idx: int, card_w: int, card_h: int) -> str:
+    is_loki = theme["mode"] == "loki"
+    status_col = proj["loki_status_color"] if is_loki else proj["tva_status_color"]
+    status_txt = proj["loki_status"] if is_loki else proj["status"]
+    case_txt = f"{theme['proj_case_prefix']}{idx}"
+    spec_col = theme["gold"] if is_loki else theme["accent"]
+
     tags_svg = []
     tx = 26
     for tag in proj["tags"]:
@@ -805,14 +935,14 @@ def _project_inner(p: str, gp: str, theme: dict, proj: dict, card_w: int, card_h
         {panel_backdrop(p, theme, card_w, card_h, rx=12)}
         {corner_brackets(theme, card_w, card_h)}
 
-        <text x="26" y="34" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
+        <text x="26" y="34" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(case_txt)}</text>
         <rect x="{card_w - 158}" y="18" width="132" height="22" rx="3" fill="{theme['inset']}" fill-opacity="0.84" stroke="{status_col}" stroke-width="1"/>
-        <text x="{card_w - 92}" y="33" text-anchor="middle" fill="{status_col}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
+        <text x="{card_w - 92}" y="33" text-anchor="middle" fill="{status_col}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(status_txt)}</text>
         <line x1="26" y1="48" x2="{card_w - 26}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
 
         <rect x="448" y="60" width="118" height="92" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}" stroke-width="1.1"/>
         <text x="507" y="77" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
-        <text x="507" y="93" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
+        <text x="507" y="93" text-anchor="middle" fill="{spec_col}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
         <line x1="458" y1="104" x2="556" y2="104" stroke="{theme['border_dim']}" stroke-width="1"/>
         <text x="507" y="121" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
         <text x="507" y="137" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
@@ -844,8 +974,8 @@ def build_project_card(proj: dict, idx: int) -> str:
   <g transform="translate({x_off}, 0)">
     <g class="{prefix}-unfold">
       <g class="{prefix}-jolt">
-        <g class="{prefix}-tva">{_project_inner(f"{prefix}_tva", prefix, TVA_THEME, proj, card_w, card_h)}</g>
-        <g class="{prefix}-loki">{_project_inner(f"{prefix}_loki", prefix, LOKI_THEME, proj, card_w, card_h)}</g>
+        <g class="{prefix}-tva">{_project_inner(f"{prefix}_tva", prefix, TVA_THEME, proj, idx, card_w, card_h)}</g>
+        <g class="{prefix}-loki">{_project_inner(f"{prefix}_loki", prefix, LOKI_THEME, proj, idx, card_w, card_h)}</g>
         {hyper_glitch_overlay(prefix, card_w, card_h, rx=12)}
       </g>
     </g>
@@ -951,24 +1081,26 @@ def _stats_card_inner(p: str, theme: dict, stats: dict, updated: str, cw: int, h
     ]
     stat_cards = []
     coords = [(24, 66), (304, 66), (24, 134), (304, 134)]
-    for (label, val), (x, y) in zip(metrics, coords):
+    for i, ((label, val), (x, y)) in enumerate(zip(metrics, coords)):
+        bar_col = theme["gold"] if (theme["mode"] == "loki" and i in (0, 3)) else theme["primary"]
+        val_col = theme["gold"] if (theme["mode"] == "loki" and i == 0) else theme["accent"]
         stat_cards.append(
             f'<rect x="{x}" y="{y}" width="264" height="54" rx="6" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
-            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{theme["primary"]}"/>'
+            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{bar_col}"/>'
             f'<text x="{x + 16}" y="{y + 22}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
-            f'<text x="{x + 248}" y="{y + 38}" text-anchor="end" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
+            f'<text x="{x + 248}" y="{y + 38}" text-anchor="end" fill="{val_col}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
         )
     return f"""
         {panel_backdrop(p, theme, cw, h, rx=12)}
         {corner_brackets(theme, cw, h)}
 
-        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">{theme['stats_title']}</text>
         <text x="{cw - 24}" y="36" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
         <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
 
         {''.join(stat_cards)}
 
-        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>"""
+        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">{theme['stats_footer']}</text>"""
 
 
 def _langs_card_inner(p: str, theme: dict, lang_map: dict, cw: int, h: int) -> str:
@@ -994,13 +1126,13 @@ def _langs_card_inner(p: str, theme: dict, lang_map: dict, cw: int, h: int) -> s
         {panel_backdrop(p, theme, cw, h, rx=12)}
         {corner_brackets(theme, cw, h)}
 
-        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">{theme['langs_title']}</text>
         <text x="{cw - 24}" y="36" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
         <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
 
         {''.join(lang_rows)}
 
-        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>"""
+        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">{theme['langs_footer']}</text>"""
 
 
 def build_telemetry_row(stats: dict) -> str:
@@ -1126,30 +1258,31 @@ def _snake_inner(p: str, theme: dict, w: int, h: int) -> str:
             f'</circle>'
         )
 
+    gold_accent = theme["gold"]
     return f"""
       {panel_backdrop(p, theme, w, h, rx=12)}
       {corner_brackets(theme, w, h, pad=8, length=14)}
 
-      <text x="30" y="30" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
-      <text x="{w - 30}" y="30" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
+      <text x="30" y="30" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">{theme['snake_title']}</text>
+      <text x="{w - 30}" y="30" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11">{theme['snake_status']}</text>
 
       <rect x="28" y="48" width="108" height="156" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}"/>
-      <text x="82" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PRUNE CHARGE</text>
+      <text x="82" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">{theme['snake_left_lbl']}</text>
       <line x1="38" y1="77" x2="126" y2="77" stroke="{theme['border_dim']}"/>
-      <text x="82" y="102" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="18" font-weight="700">100%</text>
+      <text x="82" y="102" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="18" font-weight="700">100%</text>
       <text x="82" y="128" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">MATRIX CELLS</text>
       <text x="82" y="145" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">39 × 7</text>
       <rect x="42" y="164" width="80" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.22" stroke="{theme['highlight']}"/>
       <text x="82" y="179" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">ACTIVE</text>
 
       <rect x="1064" y="48" width="108" height="156" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}"/>
-      <text x="1118" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">TARGET SIG</text>
+      <text x="1118" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">{theme['snake_right_lbl']}</text>
       <line x1="1074" y1="77" x2="1162" y2="77" stroke="{theme['border_dim']}"/>
-      <text x="1118" y="104" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="16" font-weight="700">AYUSH</text>
+      <text x="1118" y="104" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="16" font-weight="700">AYUSH</text>
       <text x="1118" y="128" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">ACTIVE NODES</text>
       <text x="1118" y="145" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">79 / 273</text>
-      <rect x="1078" y="164" width="80" height="22" rx="3" fill="{theme['secondary']}" fill-opacity="0.4" stroke="{theme['primary']}"/>
-      <text x="1118" y="179" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">LOCKED</text>
+      <rect x="1078" y="164" width="80" height="22" rx="3" fill="{theme['secondary']}" fill-opacity="0.4" stroke="{gold_accent}"/>
+      <text x="1118" y="179" text-anchor="middle" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">LOCKED</text>
 
       {''.join(cells_svg)}
 
@@ -1157,13 +1290,13 @@ def _snake_inner(p: str, theme: dict, w: int, h: int) -> str:
         {''.join(snake_svg)}
       </g>
 
-      <text x="30" y="224" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
-      <rect x="130" y="214" width="12" height="12" rx="2" fill="{theme['inset']}" fill-opacity="0.7" stroke="{theme['border_dim']}"/>
-      <rect x="148" y="214" width="12" height="12" rx="2" fill="{theme['snake_unpruned'][1]}" stroke="{theme['border_dim']}"/>
-      <rect x="166" y="214" width="12" height="12" rx="2" fill="{theme['primary']}"/>
-      <rect x="184" y="214" width="12" height="12" rx="2" fill="{theme['accent']}"/>
-      <text x="204" y="224" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
-      <text x="{w - 30}" y="224" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">AYUSH.EXE // TVA TEMPORAL GRAPH</text>"""
+      <text x="30" y="224" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">{theme['snake_legend_l']}</text>
+      <rect x="134" y="214" width="12" height="12" rx="2" fill="{theme['inset']}" fill-opacity="0.7" stroke="{theme['border_dim']}"/>
+      <rect x="152" y="214" width="12" height="12" rx="2" fill="{theme['snake_unpruned'][1]}" stroke="{theme['border_dim']}"/>
+      <rect x="170" y="214" width="12" height="12" rx="2" fill="{theme['primary']}"/>
+      <rect x="188" y="214" width="12" height="12" rx="2" fill="{gold_accent}"/>
+      <text x="208" y="224" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="10.5">{theme['snake_legend_r']}</text>
+      <text x="{w - 30}" y="224" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">{theme['snake_footer_r']}</text>"""
 
 
 def build_chrono_pruner_snake() -> str:
@@ -1185,15 +1318,16 @@ def build_chrono_pruner_snake() -> str:
 
 
 def _footer_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
+    motto_col = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
     return f"""
       {panel_backdrop(p, theme, w, h, rx=10)}
       {corner_brackets(theme, w, h, pad=6, length=12)}
-      <line x1="48" y1="48" x2="360" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
-      <line x1="840" y1="48" x2="1152" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
-      <text class="{gp}-tg-green" x="600" y="44" text-anchor="middle" fill="#34D399" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text class="{gp}-tg-red" x="600" y="44" text-anchor="middle" fill="#EF4444" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text x="600" y="44" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text x="600" y="70" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>"""
+      <line x1="48" y1="48" x2="280" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
+      <line x1="920" y1="48" x2="1152" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
+      <text class="{gp}-tg-green" x="600" y="44" text-anchor="middle" fill="#34D399" font-family="{FONT_MONO}" font-size="17.5" font-weight="700" letter-spacing="3.5">{theme['footer_motto']}</text>
+      <text class="{gp}-tg-red" x="600" y="44" text-anchor="middle" fill="#EF4444" font-family="{FONT_MONO}" font-size="17.5" font-weight="700" letter-spacing="3.5">{theme['footer_motto']}</text>
+      <text x="600" y="44" text-anchor="middle" fill="{motto_col}" font-family="{FONT_MONO}" font-size="17.5" font-weight="700" letter-spacing="3.5">{theme['footer_motto']}</text>
+      <text x="600" y="70" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">{theme['footer_sub']}</text>"""
 
 
 def build_footer() -> str:
@@ -1223,14 +1357,37 @@ def write_svg(filename: str, content: str) -> None:
 
 
 def main() -> None:
-    for obsolete in ("project-aethershift.svg", "tva-dossier.svg", "tempad-stack.svg", "tva-stats.svg", "tva-langs.svg"):
+    obsolete_files = (
+        "project-aethershift.svg",
+        "tva-dossier.svg",
+        "tempad-stack.svg",
+        "tva-stats.svg",
+        "tva-langs.svg",
+        "miss-minutes.svg",
+    )
+    for obsolete in obsolete_files:
         old_path = os.path.join(OUT_DIR, obsolete)
         if os.path.exists(old_path):
             os.remove(old_path)
 
     write_svg("tva-banner.svg", build_banner())
     write_svg("tva-id-stack.svg", build_id_and_stack())
-    write_svg("miss-minutes.svg", build_miss_minutes())
+    write_svg("loki-broadcast.svg", build_loki_broadcast())
+    write_svg("badge-github.svg", build_uplink_badge("bgh", 172, "GITHUB", "GITHUB", "github"))
+    write_svg("badge-linkedin.svg", build_uplink_badge("bli", 184, "LINKEDIN", "LINKEDIN", "linkedin"))
+    write_svg("badge-mail.svg", build_uplink_badge("bml", 196, "TEMPAD MAIL", "LOKI MAIL", "mail"))
+    write_svg(
+        "header-archives.svg",
+        build_section_header(
+            "harc", "TVA ARCHIVES", "ASSIGNED CASE FILES", "LOKI ARCHIVES", "MULTIVERSE BRANCHES"
+        ),
+    )
+    write_svg(
+        "header-pruner.svg",
+        build_section_header(
+            "hprn", "CHRONO-PRUNER", "TEMPORAL ACTIVITY", "YGGDRASIL WEAVER", "TIMELINE ACTIVITY"
+        ),
+    )
     write_svg("tva-snake.svg", build_chrono_pruner_snake())
     for idx, proj in enumerate(PROJECTS, start=1):
         write_svg(proj["file"], build_project_card(proj, idx))
