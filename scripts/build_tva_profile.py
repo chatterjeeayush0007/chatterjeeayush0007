@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates 1200px TVA Prompt Engineer SVGs with 0.00s full-sync Scan -> Glitch -> Scan master loop."""
+"""Generates 1200px TVA -> Loki Green one-time hyper-aggressive glitch takeover SVGs (no scanner)."""
 
 import html
 import json
@@ -12,38 +12,101 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# Single Master Clock (0.00s delay across every panel: Scan 0-91% -> Glitch 91-98.2% -> Scan)
-MASTER_PERIOD = 16.0    # Full Scan -> Glitch -> Reset loop duration (seconds)
-MASTER_DELAY = 0.00     # Exact 0.00s start delay for both scanner and glitch on every panel
-SCAN_ACTIVE_END = 91.0  # Exact % when scanning finishes and glitch burst immediately fires
-BEAM_W = 165
-
-# Dark Translucent Glass + Sparse Orange Gridlines + Loki Glitch Palette
-BG_TOP = "#140F0B"
-BG_BOT = "#090706"
-PANEL_INSET = "#110C08"
-GRID_ORANGE = "#E86A17"
-BORDER = "#E86A17"
-BORDER_DIM = "#543B24"
-TVA_ORANGE = "#FF7A1A"
-TVA_GOLD = "#F5B027"
-TVA_AMBER = "#FDBA74"
-TVA_RUST = "#9A3412"
-LOKI_GREEN = "#10B981"
-LOKI_GLOW = "#34D399"
-REDLINE = "#EF4444"
-CREAM = "#F4E8D4"
-MUTED = "#B09C84"
+# Single-Shot Takeover Clock (0.00s delay across all panels, no scanner, locks in Loki Green)
+TAKEOVER_DUR = 4.20  # 0-2.75s TVA Orange -> 2.75-4.15s Hyper Glitch -> Permanent Loki Green
 
 FONT_MONO = "'Consolas', 'Courier New', monospace"
 FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+
+TVA_THEME = {
+    "mode": "tva",
+    "bg_top": "#140F0B",
+    "bg_bot": "#090706",
+    "inset": "#110C08",
+    "grid": "#E86A17",
+    "border": "#E86A17",
+    "border_dim": "#543B24",
+    "primary": "#FF7A1A",
+    "accent": "#F5B027",
+    "secondary": "#9A3412",
+    "highlight": "#34D399",
+    "highlight_dim": "#10B981",
+    "danger": "#EF4444",
+    "text": "#F4E8D4",
+    "muted": "#B09C84",
+    "stripe": ["#9A3412", "#FF7A1A", "#F5B027", "#34D399"],
+    "lang_bars": ["#FF7A1A", "#F5B027", "#10B981", "#9A3412", "#D97706"],
+    "snake_unpruned": ["#261B12", "#17291E", "#332215", "#1D3326", "#3D2714"],
+    "snake_cell_stroke": "#1C140D",
+    "snake_lit": "#F5B027",
+    "snake_lit_flash": "#FFFBEB",
+    "snake_lit_stroke": "#FF7A1A",
+    "snake_segs": [
+        (0.0, 9.0, "#FF7A1A", "#F5B027", 2.0),
+        (0.003, 7.8, "#F5B027", "#FF7A1A", 1.4),
+        (0.006, 7.0, "#FF7A1A", "#9A3412", 1.0),
+        (0.009, 6.2, "#34D399", "#10B981", 1.0),
+        (0.012, 5.4, "#9A3412", "#FF7A1A", 0.8),
+        (0.015, 4.5, "#9A3412", "#543B24", 0.8),
+    ],
+    "mm_face": ["#FFB347", "#FF7A1A", "#9A3412"],
+    "mm_eyelid": "#FF7A1A",
+    "mm_mouth": "#2A1205",
+    "mm_tongue": "#EF4444",
+    "mm_status": "ADVISORY FEED: ONLINE",
+    "banner_status": "VARIANT L1130: AUTHORIZED",
+    "redline_label": "REDLINE THRESHOLD",
+    "horn_color": "#F5B027",
+}
+
+LOKI_THEME = {
+    "mode": "loki",
+    "bg_top": "#071C13",
+    "bg_bot": "#020A07",
+    "inset": "#05140D",
+    "grid": "#10B981",
+    "border": "#22C55E",
+    "border_dim": "#145338",
+    "primary": "#34D399",
+    "accent": "#6EE7B7",
+    "secondary": "#065F46",
+    "highlight": "#A7F3D0",
+    "highlight_dim": "#10B981",
+    "danger": "#4ADE80",
+    "text": "#ECFDF5",
+    "muted": "#82B89F",
+    "stripe": ["#064E3B", "#059669", "#10B981", "#6EE7B7"],
+    "lang_bars": ["#34D399", "#6EE7B7", "#10B981", "#059669", "#047857"],
+    "snake_unpruned": ["#0A2419", "#0E3323", "#12402C", "#071C13", "#174F36"],
+    "snake_cell_stroke": "#071A11",
+    "snake_lit": "#34D399",
+    "snake_lit_flash": "#ECFDF5",
+    "snake_lit_stroke": "#A7F3D0",
+    "snake_segs": [
+        (0.0, 9.0, "#6EE7B7", "#ECFDF5", 2.0),
+        (0.003, 7.8, "#34D399", "#A7F3D0", 1.4),
+        (0.006, 7.0, "#10B981", "#065F46", 1.0),
+        (0.009, 6.2, "#4ADE80", "#10B981", 1.0),
+        (0.012, 5.4, "#059669", "#34D399", 0.8),
+        (0.015, 4.5, "#065F46", "#145338", 0.8),
+    ],
+    "mm_face": ["#A7F3D0", "#10B981", "#064E3B"],
+    "mm_eyelid": "#10B981",
+    "mm_mouth": "#031A10",
+    "mm_tongue": "#34D399",
+    "mm_status": "LOKI OVERRIDE: ACTIVE",
+    "banner_status": "LOKI PROTOCOL: ACTIVE",
+    "redline_label": "YGGDRASIL BRANCH LOCK",
+    "horn_color": "#6EE7B7",
+}
 
 PROJECTS = [
     {
         "file": "project-nershield.svg",
         "case": "CASE FILE // TVA-01",
         "status": "SACRED BUILD",
-        "status_color": TVA_GOLD,
+        "tva_status_color": "#F5B027",
+        "loki_status_color": "#6EE7B7",
         "title": "NER-SHIELD",
         "line1": "AI landslide risk prediction & road-network",
         "line2": "bypass routing for India's North East.",
@@ -57,7 +120,8 @@ PROJECTS = [
         "file": "project-briefready.svg",
         "case": "CASE FILE // TVA-02",
         "status": "COLLAB BUILD",
-        "status_color": TVA_ORANGE,
+        "tva_status_color": "#FF7A1A",
+        "loki_status_color": "#34D399",
         "title": "BRIEFREADY",
         "line1": "Backend & Trust Check turning vague client",
         "line2": "messages into briefs (Collab w/ @sayanm24).",
@@ -71,7 +135,8 @@ PROJECTS = [
         "file": "project-vibesync.svg",
         "case": "CASE FILE // TVA-03",
         "status": "VARIANT NEXUS",
-        "status_color": LOKI_GLOW,
+        "tva_status_color": "#34D399",
+        "loki_status_color": "#A7F3D0",
         "title": "VIBESYNC",
         "line1": "Browser virtual DJ mixer with dual audio",
         "line2": "routing, YouTube audio & AI mood picks.",
@@ -85,7 +150,8 @@ PROJECTS = [
         "file": "project-pehra.svg",
         "case": "CASE FILE // TVA-04",
         "status": "DEPLOYED",
-        "status_color": REDLINE,
+        "tva_status_color": "#EF4444",
+        "loki_status_color": "#4ADE80",
         "title": "PEHRA",
         "line1": "Zero-touch transit distress web app with",
         "line2": "Web Audio detection & ERSS 112 decoy UI.",
@@ -109,38 +175,28 @@ def esc(val: object) -> str:
     return html.escape(str(val), quote=True)
 
 
-def common_defs(prefix: str) -> str:
+def theme_defs(p: str, theme: dict) -> str:
+    s0, s1, s2, s3 = theme["stripe"]
     return f"""
   <defs>
-    <!-- Single Sparse 52px Orange Grid -->
-    <pattern id="{prefix}_grid" width="52" height="52" patternUnits="userSpaceOnUse">
-      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="{GRID_ORANGE}" stroke-width="0.85" stroke-opacity="0.34"/>
-      <circle cx="0" cy="0" r="1.2" fill="{TVA_ORANGE}" fill-opacity="0.52"/>
+    <pattern id="{p}_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="{theme['grid']}" stroke-width="0.85" stroke-opacity="0.34"/>
+      <circle cx="0" cy="0" r="1.2" fill="{theme['primary']}" fill-opacity="0.55"/>
     </pattern>
-    <!-- Subtle CRT Scanlines -->
-    <pattern id="{prefix}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="{p}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
     </pattern>
-    <!-- Dark Translucent Smoked-Glass Panel Fill -->
-    <linearGradient id="{prefix}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{BG_TOP}" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="{BG_BOT}" stop-opacity="0.88"/>
+    <linearGradient id="{p}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{theme['bg_top']}" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="{theme['bg_bot']}" stop-opacity="0.90"/>
     </linearGradient>
-    <linearGradient id="{prefix}_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{TVA_RUST}"/>
-      <stop offset="35%" stop-color="{TVA_ORANGE}"/>
-      <stop offset="70%" stop-color="{TVA_GOLD}"/>
-      <stop offset="100%" stop-color="{LOKI_GLOW}"/>
+    <linearGradient id="{p}_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{s0}"/>
+      <stop offset="35%" stop-color="{s1}"/>
+      <stop offset="70%" stop-color="{s2}"/>
+      <stop offset="100%" stop-color="{s3}"/>
     </linearGradient>
-    <!-- Slow Sideways TVA Holographic Scanner Sweep Gradient -->
-    <linearGradient id="{prefix}_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{TVA_ORANGE}" stop-opacity="0"/>
-      <stop offset="52%" stop-color="{TVA_ORANGE}" stop-opacity="0.12"/>
-      <stop offset="86%" stop-color="{TVA_GOLD}" stop-opacity="0.42"/>
-      <stop offset="96%" stop-color="{LOKI_GLOW}" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="{prefix}_glow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="{p}_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -150,37 +206,19 @@ def common_defs(prefix: str) -> str:
   </defs>"""
 
 
-def tva_anim_css(
-    prefix: str,
-    w: int,
-    h: int,
-    origin_x: float,
-    boot_delay: float = 0.00,
-    glitch_delay: float = 0.00,
-    scan_start_pct: float = 0.0,
-    scan_end_pct: float = SCAN_ACTIVE_END,
-) -> str:
-    """CSS animations locked to one 16.0s clock (0.00s delay): Scan (0-91%) -> Aggressive Glitch (91-98.2%) -> Scan."""
+def dual_defs(prefix: str) -> str:
+    return theme_defs(f"{prefix}_tva", TVA_THEME) + theme_defs(f"{prefix}_loki", LOKI_THEME)
+
+
+def takeover_css(prefix: str, w: int, h: int, origin_x: float) -> str:
+    """One-shot TVA Orange -> Hyper-Aggressive Glitch -> Permanent Loki Green CSS keyframes (no scanner)."""
     oy = h / 2
     cx = w / 2
-
-    if scan_start_pct <= 0.0:
-        scan_keyframes = f"""
-      0% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
-      0.30% {{ opacity: 0.92; }}
-      {scan_end_pct - 0.30:.2f}% {{ opacity: 0.92; }}
-      {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
-    else:
-        scan_keyframes = f"""
-      0%, {scan_start_pct:.2f}% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
-      {scan_start_pct + 0.30:.2f}% {{ opacity: 0.92; }}
-      {scan_end_pct - 0.30:.2f}% {{ opacity: 0.92; }}
-      {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
-
+    d = f"{TAKEOVER_DUR:.2f}s"
     return f"""
     .{prefix}-unfold {{
       transform-origin: {origin_x:.1f}px {oy:.1f}px;
-      animation: {prefix}SideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
+      animation: {prefix}SideOpen 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.00s 1 both;
     }}
     @keyframes {prefix}SideOpen {{
       0% {{ transform: scaleX(0.02); opacity: 0.15; }}
@@ -189,94 +227,162 @@ def tva_anim_css(
     }}
     .{prefix}-jolt {{
       transform-origin: {cx:.1f}px {oy:.1f}px;
-      animation: {prefix}PanelJolt {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite;
+      animation: {prefix}HyperJolt {d} steps(1, end) 0.00s 1 forwards;
     }}
-    @keyframes {prefix}PanelJolt {{
-      0%, 91.0%, 98.4%, 100% {{ transform: translate(0px, 0px) skewX(0deg); }}
-      91.3% {{ transform: translate(-11px, 2px) skewX(-4.5deg); }}
-      92.2% {{ transform: translate(13px, -2px) skewX(4.2deg); }}
-      93.1% {{ transform: translate(-8px, -1px) skewX(-2.8deg); }}
-      94.1% {{ transform: translate(10px, 2px) skewX(3.5deg); }}
-      95.1% {{ transform: translate(-14px, 0px) skewX(-5.0deg); }}
-      96.1% {{ transform: translate(7px, -2px) skewX(2.4deg); }}
-      97.2% {{ transform: translate(-4px, 1px) skewX(-1.5deg); }}
+    @keyframes {prefix}HyperJolt {{
+      0%, 65.0%, 98.8%, 100% {{ transform: translate(0px, 0px) skewX(0deg) scale(1, 1); }}
+      65.5% {{ transform: translate(-24px, 4px) skewX(-9deg) scale(1.03, 0.96); }}
+      67.5% {{ transform: translate(28px, -5px) skewX(10deg) scale(0.97, 1.04); }}
+      69.5% {{ transform: translate(-18px, -3px) skewX(-6deg) scale(1.04, 0.93); }}
+      71.5% {{ transform: translate(22px, 6px) skewX(11deg) scale(0.98, 1.03); }}
+      73.5% {{ transform: translate(-30px, -2px) skewX(-12deg) scale(1.05, 0.92); }}
+      76.0% {{ transform: translate(16px, 4px) skewX(7deg) scale(1.02, 0.98); }}
+      78.5% {{ transform: translate(-26px, -6px) skewX(-10deg) scale(0.96, 1.05); }}
+      81.0% {{ transform: translate(32px, 3px) skewX(12deg) scale(1.04, 0.94); }}
+      83.5% {{ transform: translate(-20px, 5px) skewX(-8deg) scale(0.98, 1.03); }}
+      86.0% {{ transform: translate(24px, -4px) skewX(9deg) scale(1.03, 0.96); }}
+      88.5% {{ transform: translate(-15px, 2px) skewX(-6deg) scale(1.01, 0.98); }}
+      91.0% {{ transform: translate(18px, -3px) skewX(7deg) scale(0.99, 1.02); }}
+      93.5% {{ transform: translate(-10px, 2px) skewX(-4deg) scale(1.01, 0.99); }}
+      96.0% {{ transform: translate(6px, -1px) skewX(2deg) scale(1, 1); }}
     }}
-    .{prefix}-scan {{
-      transform: translateX(-{BEAM_W}px);
+    .{prefix}-tva {{
+      opacity: 1;
+      animation: {prefix}TvaDie {d} steps(1, end) 0.00s 1 forwards;
+    }}
+    @keyframes {prefix}TvaDie {{
+      0%, 65.5% {{ opacity: 1; }}
+      66.5% {{ opacity: 0; }}
+      68.8% {{ opacity: 1; }}
+      71.2% {{ opacity: 0; }}
+      74.0% {{ opacity: 0.9; }}
+      76.5% {{ opacity: 0; }}
+      79.5% {{ opacity: 0.75; }}
+      82.0% {{ opacity: 0; }}
+      85.5% {{ opacity: 0.5; }}
+      88.0%, 100% {{ opacity: 0; }}
+    }}
+    .{prefix}-loki {{
       opacity: 0;
-      animation: {prefix}ScanSweep {MASTER_PERIOD:.1f}s linear {MASTER_DELAY:.2f}s infinite;
+      animation: {prefix}LokiRise {d} steps(1, end) 0.00s 1 forwards;
     }}
-    @keyframes {prefix}ScanSweep {{{scan_keyframes}
+    @keyframes {prefix}LokiRise {{
+      0%, 66.4% {{ opacity: 0; }}
+      66.5% {{ opacity: 1; }}
+      68.8% {{ opacity: 0; }}
+      71.2% {{ opacity: 1; }}
+      73.5% {{ opacity: 0; }}
+      76.5% {{ opacity: 1; }}
+      79.5% {{ opacity: 0.25; }}
+      82.0% {{ opacity: 1; }}
+      84.5% {{ opacity: 0; }}
+      87.2% {{ opacity: 1; }}
+      90.2% {{ opacity: 0.35; }}
+      92.5%, 100% {{ opacity: 1; }}
     }}
-    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g4 {{ opacity: 0; animation: {prefix}TearD {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-flash {{ opacity: 0; animation: {prefix}GlitchFlash {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    @keyframes {prefix}TearA {{
-      0%, 91.0%, 98.2%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      91.2% {{ opacity: 0.95; transform: translateX(-48px); }}
-      92.3% {{ opacity: 0.88; transform: translateX(54px); }}
-      93.4% {{ opacity: 0.98; transform: translateX(-32px); }}
-      94.6% {{ opacity: 0.78; transform: translateX(62px); }}
-      95.8% {{ opacity: 0.92; transform: translateX(-24px); }}
-      97.0% {{ opacity: 0.55; transform: translateX(18px); }}
+    .{prefix}-g1 {{ opacity: 0; animation: {prefix}Tear1 {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-g2 {{ opacity: 0; animation: {prefix}Tear2 {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-g3 {{ opacity: 0; animation: {prefix}Tear3 {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-g4 {{ opacity: 0; animation: {prefix}Tear4 {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-g5 {{ opacity: 0; animation: {prefix}Tear5 {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-strobe-g {{ opacity: 0; animation: {prefix}StrobeG {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-strobe-o {{ opacity: 0; animation: {prefix}StrobeO {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-strobe-b {{ opacity: 0; animation: {prefix}StrobeB {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {d} steps(1, end) 0.00s 1 forwards; }}
+    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {d} steps(1, end) 0.00s 1 forwards; }}
+    @keyframes {prefix}Tear1 {{
+      0%, 65.2%, 98.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      66.0% {{ opacity: 1; transform: translateX(-95px); }}
+      69.0% {{ opacity: 0.95; transform: translateX(110px); }}
+      72.5% {{ opacity: 1; transform: translateX(-75px); }}
+      76.0% {{ opacity: 0.9; transform: translateX(125px); }}
+      80.0% {{ opacity: 1; transform: translateX(-105px); }}
+      84.5% {{ opacity: 0.95; transform: translateX(85px); }}
+      89.5% {{ opacity: 0.85; transform: translateX(-60px); }}
+      94.5% {{ opacity: 0.6; transform: translateX(40px); }}
     }}
-    @keyframes {prefix}TearB {{
-      0%, 91.1%, 98.3%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      91.5% {{ opacity: 0.95; transform: translateX(52px); }}
-      92.7% {{ opacity: 0.85; transform: translateX(-58px); }}
-      94.0% {{ opacity: 0.96; transform: translateX(36px); }}
-      95.4% {{ opacity: 0.80; transform: translateX(-40px); }}
-      96.8% {{ opacity: 0.65; transform: translateX(22px); }}
+    @keyframes {prefix}Tear2 {{
+      0%, 65.8%, 98.6%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      66.8% {{ opacity: 1; transform: translateX(105px); }}
+      70.5% {{ opacity: 0.92; transform: translateX(-120px); }}
+      74.5% {{ opacity: 1; transform: translateX(90px); }}
+      78.5% {{ opacity: 0.95; transform: translateX(-85px); }}
+      83.0% {{ opacity: 1; transform: translateX(115px); }}
+      88.0% {{ opacity: 0.88; transform: translateX(-70px); }}
+      93.5% {{ opacity: 0.65; transform: translateX(35px); }}
     }}
-    @keyframes {prefix}TearC {{
-      0%, 91.0%, 98.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      91.8% {{ opacity: 0.92; transform: translateX(-64px); }}
-      93.2% {{ opacity: 0.98; transform: translateX(42px); }}
-      94.8% {{ opacity: 0.88; transform: translateX(-34px); }}
-      96.4% {{ opacity: 0.72; transform: translateX(48px); }}
+    @keyframes {prefix}Tear3 {{
+      0%, 66.2%, 98.2%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      67.5% {{ opacity: 0.98; transform: translateX(-115px); }}
+      71.8% {{ opacity: 1; transform: translateX(95px); }}
+      76.8% {{ opacity: 0.94; transform: translateX(-130px); }}
+      81.5% {{ opacity: 1; transform: translateX(80px); }}
+      86.5% {{ opacity: 0.9; transform: translateX(-90px); }}
+      92.0% {{ opacity: 0.7; transform: translateX(50px); }}
     }}
-    @keyframes {prefix}TearD {{
-      0%, 91.2%, 98.0%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      92.0% {{ opacity: 0.90; transform: translateX(40px); }}
-      93.7% {{ opacity: 0.94; transform: translateX(-50px); }}
-      95.6% {{ opacity: 0.84; transform: translateX(30px); }}
+    @keyframes {prefix}Tear4 {{
+      0%, 66.0%, 98.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      68.0% {{ opacity: 0.96; transform: translateX(88px); }}
+      73.0% {{ opacity: 1; transform: translateX(-98px); }}
+      77.8% {{ opacity: 0.9; transform: translateX(112px); }}
+      82.8% {{ opacity: 0.98; transform: translateX(-76px); }}
+      88.8% {{ opacity: 0.82; transform: translateX(64px); }}
     }}
-    @keyframes {prefix}GlitchFlash {{
-      0%, 91.1%, 92.8%, 94.6%, 96.0%, 100% {{ opacity: 0; }}
-      91.4% {{ opacity: 0.24; }}
-      94.9% {{ opacity: 0.18; }}
+    @keyframes {prefix}Tear5 {{
+      0%, 67.0%, 97.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      69.5% {{ opacity: 0.92; transform: translateX(-65px); }}
+      75.0% {{ opacity: 0.96; transform: translateX(75px); }}
+      80.5% {{ opacity: 0.90; transform: translateX(-85px); }}
+      86.0% {{ opacity: 0.94; transform: translateX(55px); }}
+      91.5% {{ opacity: 0.72; transform: translateX(-35px); }}
+    }}
+    @keyframes {prefix}StrobeG {{
+      0%, 66.4%, 69.2%, 75.8%, 78.2%, 82.0%, 84.8%, 90.0%, 93.2%, 100% {{ opacity: 0; }}
+      66.6% {{ opacity: 0.42; }}
+      76.2% {{ opacity: 0.52; }}
+      82.4% {{ opacity: 0.48; }}
+      90.4% {{ opacity: 0.36; }}
+    }}
+    @keyframes {prefix}StrobeO {{
+      0%, 65.4%, 67.8%, 73.2%, 75.2%, 100% {{ opacity: 0; }}
+      65.6% {{ opacity: 0.38; }}
+      73.6% {{ opacity: 0.32; }}
+    }}
+    @keyframes {prefix}StrobeB {{
+      0%, 70.6%, 72.2%, 84.4%, 86.2%, 100% {{ opacity: 0; }}
+      70.8% {{ opacity: 0.82; }}
+      84.6% {{ opacity: 0.76; }}
     }}
     @keyframes {prefix}TextG {{
-      0%, 91.0%, 98.3%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      91.2% {{ opacity: 0.96; transform: translate(-18px, -3px); }}
-      92.3% {{ opacity: 0.88; transform: translate(22px, 3px); }}
-      93.4% {{ opacity: 0.95; transform: translate(-14px, 2px); }}
-      94.7% {{ opacity: 0.92; transform: translate(16px, -3px); }}
-      96.0% {{ opacity: 0.82; transform: translate(-9px, 1px); }}
-      97.2% {{ opacity: 0.65; transform: translate(6px, 0px); }}
+      0%, 65.2%, 98.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      66.0% {{ opacity: 1; transform: translate(-30px, -5px); }}
+      69.5% {{ opacity: 0.95; transform: translate(34px, 5px); }}
+      73.5% {{ opacity: 1; transform: translate(-26px, 4px); }}
+      78.0% {{ opacity: 0.95; transform: translate(32px, -6px); }}
+      83.0% {{ opacity: 1; transform: translate(-22px, 3px); }}
+      88.0% {{ opacity: 0.9; transform: translate(18px, -3px); }}
+      93.0% {{ opacity: 0.75; transform: translate(-10px, 2px); }}
     }}
     @keyframes {prefix}TextR {{
-      0%, 91.0%, 98.3%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      91.2% {{ opacity: 0.92; transform: translate(18px, 3px); }}
-      92.3% {{ opacity: 0.84; transform: translate(-22px, -3px); }}
-      93.4% {{ opacity: 0.90; transform: translate(14px, -2px); }}
-      94.7% {{ opacity: 0.88; transform: translate(-16px, 3px); }}
-      96.0% {{ opacity: 0.78; transform: translate(9px, -1px); }}
-      97.2% {{ opacity: 0.60; transform: translate(-6px, 0px); }}
+      0%, 65.2%, 98.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      66.0% {{ opacity: 0.95; transform: translate(30px, 5px); }}
+      69.5% {{ opacity: 0.9; transform: translate(-34px, -5px); }}
+      73.5% {{ opacity: 0.95; transform: translate(26px, -4px); }}
+      78.0% {{ opacity: 0.9; transform: translate(-32px, 6px); }}
+      83.0% {{ opacity: 0.92; transform: translate(22px, -3px); }}
+      88.0% {{ opacity: 0.82; transform: translate(-18px, 3px); }}
+      93.0% {{ opacity: 0.65; transform: translate(10px, -2px); }}
     }}"""
 
 
-def panel_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
-    """Clipped slow sideways scanner sweep + heavy aggressive Loki/TVA glitch tear slices."""
-    y1 = int(h * 0.18)
-    y2 = int(h * 0.41)
-    y3 = int(h * 0.64)
-    y4 = int(h * 0.82)
-    clip_id = f"{prefix}_boxclip_{w}_{h}"
+def hyper_glitch_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
+    """Single-shot hyper-aggressive Loki takeover glitch tears, shards, and strobes (no scanner)."""
+    clip_id = f"{prefix}_gclip_{w}_{h}"
+    y1 = int(h * 0.10)
+    y2 = int(h * 0.27)
+    y3 = int(h * 0.44)
+    y4 = int(h * 0.61)
+    y5 = int(h * 0.78)
     return f"""
   <defs>
     <clipPath id="{clip_id}">
@@ -284,29 +390,36 @@ def panel_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
     </clipPath>
   </defs>
   <g clip-path="url(#{clip_id})" pointer-events="none">
-    <rect class="{prefix}-scan" x="0" y="0" width="{BEAM_W}" height="{h}" fill="url(#{prefix}_sweep)"/>
-    <rect class="{prefix}-flash" x="0" y="0" width="{w}" height="{h}" fill="{LOKI_GLOW}"/>
-    <rect class="{prefix}-g1" x="12" y="{y1}" width="{int(w * 0.58)}" height="7" fill="{LOKI_GLOW}"/>
-    <rect class="{prefix}-g1" x="{int(w * 0.46)}" y="{y1 + 10}" width="{int(w * 0.44)}" height="4" fill="{TVA_ORANGE}"/>
-    <rect class="{prefix}-g2" x="{int(w * 0.10)}" y="{y2}" width="{int(w * 0.72)}" height="9" fill="{REDLINE}"/>
-    <rect class="{prefix}-g2" x="20" y="{y2 + 12}" width="{int(w * 0.42)}" height="4" fill="#090706"/>
-    <rect class="{prefix}-g3" x="{int(w * 0.18)}" y="{y3}" width="{int(w * 0.66)}" height="6" fill="{TVA_GOLD}"/>
-    <rect class="{prefix}-g3" x="{int(w * 0.04)}" y="{y3 + 9}" width="{int(w * 0.52)}" height="3.5" fill="{LOKI_GLOW}"/>
-    <rect class="{prefix}-g4" x="{int(w * 0.24)}" y="{y4}" width="{int(w * 0.60)}" height="10" fill="#050403"/>
-    <rect class="{prefix}-g4" x="{int(w * 0.08)}" y="{y4 + 3}" width="{int(w * 0.48)}" height="4" fill="{TVA_ORANGE}"/>
+    <!-- High-Impact Takeover Strobe & Blackout Frames -->
+    <rect class="{prefix}-strobe-o" x="0" y="0" width="{w}" height="{h}" fill="#FF7A1A"/>
+    <rect class="{prefix}-strobe-g" x="0" y="0" width="{w}" height="{h}" fill="#34D399"/>
+    <rect class="{prefix}-strobe-b" x="0" y="0" width="{w}" height="{h}" fill="#020604"/>
+
+    <!-- Thick Horizontal Glitch Tear Bars & Vertical Corruption Shards -->
+    <rect class="{prefix}-g1" x="0" y="{y1}" width="{int(w * 0.78)}" height="12" fill="#34D399"/>
+    <rect class="{prefix}-g1" x="{int(w * 0.36)}" y="{y1 + 14}" width="{int(w * 0.62)}" height="6" fill="#FF7A1A"/>
+    <rect class="{prefix}-g2" x="{int(w * 0.06)}" y="{y2}" width="{int(w * 0.86)}" height="16" fill="#020805"/>
+    <rect class="{prefix}-g2" x="{int(w * 0.14)}" y="{y2 + 4}" width="{int(w * 0.68)}" height="7" fill="#EF4444"/>
+    <rect class="{prefix}-g3" x="{int(w * 0.04)}" y="{y3}" width="{int(w * 0.90)}" height="11" fill="#6EE7B7"/>
+    <rect class="{prefix}-g3" x="{int(w * 0.22)}" y="{y3 + 13}" width="{int(w * 0.56)}" height="5" fill="#F5B027"/>
+    <rect class="{prefix}-g4" x="0" y="{y4}" width="{int(w * 0.82)}" height="15" fill="#030A07"/>
+    <rect class="{prefix}-g4" x="{int(w * 0.28)}" y="{y4 + 5}" width="{int(w * 0.64)}" height="6" fill="#10B981"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.12)}" y="{y5}" width="{int(w * 0.74)}" height="13" fill="#34D399"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.18)}" y="0" width="22" height="{h}" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="{prefix}-g5" x="{int(w * 0.72)}" y="0" width="34" height="{h}" fill="#020805" fill-opacity="0.65"/>
   </g>"""
 
 
-def panel_backdrop(prefix: str, w: int, h: int, rx: int = 12, stroke: str = BORDER) -> str:
+def panel_backdrop(p: str, theme: dict, w: int, h: int, rx: int = 12, stroke_key: str = "border") -> str:
     return f"""
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_bg)" stroke="{stroke}" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_grid)"/>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_scan)"/>"""
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{p}_bg)" stroke="{theme[stroke_key]}" stroke-opacity="0.88" stroke-width="1.8"/>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{p}_grid)"/>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{p}_scan)"/>"""
 
 
-def corner_brackets(w: int, h: int, pad: int = 9, length: int = 16) -> str:
+def corner_brackets(theme: dict, w: int, h: int, pad: int = 9, length: int = 16) -> str:
     return f"""
-  <g stroke="{TVA_ORANGE}" stroke-width="2" fill="none" opacity="0.92">
+  <g stroke="{theme['primary']}" stroke-width="2" fill="none" opacity="0.94">
     <path d="M {pad} {pad + length} L {pad} {pad} L {pad + length} {pad}"/>
     <path d="M {w - pad - length} {pad} L {w - pad} {pad} L {w - pad} {pad + length}"/>
     <path d="M {pad} {h - pad - length} L {pad} {h - pad} L {pad + length} {h - pad}"/>
@@ -314,83 +427,78 @@ def corner_brackets(w: int, h: int, pad: int = 9, length: int = 16) -> str:
   </g>"""
 
 
-def build_banner() -> str:
-    w, h = 1200, 245
+def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
     bars = []
     bar_heights = [14, 24, 18, 28, 22, 12, 26, 20, 16, 25]
     for i, bh in enumerate(bar_heights):
         bx = 1044 + i * 10
         by = 126 - bh
-        col = LOKI_GLOW if i in (3, 6) else TVA_ORANGE
+        col = theme["highlight"] if i in (3, 6) else theme["primary"]
         bars.append(
-            f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.9"/>'
+            f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.92"/>'
         )
+    return f"""
+      {panel_backdrop(p, theme, w, h, rx=12)}
+      <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#{p}_stripe)"/>
+      {corner_brackets(theme, w, h, pad=10)}
 
+      <text x="36" y="38" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
+      <rect x="915" y="21" width="248" height="23" rx="4" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['highlight_dim']}" stroke-width="1"/>
+      <circle cx="933" cy="32.5" r="4.5" fill="{theme['highlight']}" class="blink"/>
+      <text x="946" y="36.5" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">{theme['banner_status']}</text>
+      <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+      <rect x="812" y="64" width="351" height="74" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}" stroke-width="1.2"/>
+      <line x1="1028" y1="72" x2="1028" y2="130" stroke="{theme['border_dim']}" stroke-width="1"/>
+      <text x="826" y="83" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
+      <text x="1014" y="83" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">99.98%</text>
+      <text x="826" y="104" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">NEXUS EVENTS</text>
+      <text x="1014" y="104" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">0 DETECTED</text>
+      <text x="826" y="125" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">TEMPAD UNIT</text>
+      <text x="1014" y="125" text-anchor="end" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">MK-IV // 616</text>
+      <text x="1044" y="83" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">AURA SIGNAL</text>
+      {''.join(bars)}
+
+      <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{theme['danger']}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+      <text x="1164" y="181" text-anchor="end" fill="{theme['danger']}" font-family="{FONT_MONO}" font-size="10" opacity="0.9">{theme['redline_label']}</text>
+      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#{p}_stripe)" stroke-width="3.2" filter="url(#{p}_glow)"/>
+      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{theme['accent']}" stroke-width="1.4" class="pulse"/>
+      <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{theme['highlight']}" stroke-width="2" opacity="0.92" class="pulse"/>
+      <circle cx="710" cy="112" r="3.5" fill="{theme['highlight']}"/>
+      <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{theme['danger']}" stroke-width="1.8" opacity="0.88" class="pulse"/>
+
+      <text class="{gp}-tg-green" x="38" y="106" fill="#34D399" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+      <text class="{gp}-tg-red" x="38" y="106" fill="#EF4444" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+      <text x="38" y="106" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+      <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
+
+      <text x="38" y="222" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
+      <text x="{w - 38}" y="222" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>"""
+
+
+def build_banner() -> str:
+    w, h = 1200, 245
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  {common_defs("bnr")}
+  {dual_defs("bnr")}
   <style>
     .pulse {{ stroke-dasharray: 14 8; animation: flow 10s linear infinite; }}
     .blink {{ animation: blinkAnim 2.0s steps(2, start) infinite; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -220; }} }}
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("bnr", w, h, origin_x=w / 2)}
   </style>
 
   <g class="bnr-unfold">
     <g class="bnr-jolt">
-      {panel_backdrop("bnr", w, h, rx=12)}
-      <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#bnr_stripe)"/>
-      {corner_brackets(w, h, pad=10)}
-
-      <text x="36" y="38" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-      <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1"/>
-      <circle cx="933" cy="32.5" r="4.5" fill="{LOKI_GLOW}" class="blink"/>
-      <text x="946" y="36.5" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
-      <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-      <rect x="812" y="64" width="351" height="74" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-      <line x1="1028" y1="72" x2="1028" y2="130" stroke="{BORDER_DIM}" stroke-width="1"/>
-      <text x="826" y="83" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
-      <text x="1014" y="83" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11" font-weight="700">99.98%</text>
-      <text x="826" y="104" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10">NEXUS EVENTS</text>
-      <text x="1014" y="104" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">0 DETECTED</text>
-      <text x="826" y="125" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10">TEMPAD UNIT</text>
-      <text x="1014" y="125" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">MK-IV // 616</text>
-      <text x="1044" y="83" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">AURA SIGNAL</text>
-      {''.join(bars)}
-
-      <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{REDLINE}" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
-      <text x="1042" y="181" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="10" opacity="0.88">REDLINE THRESHOLD</text>
-      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
-      <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{TVA_GOLD}" stroke-width="1.4" class="pulse"/>
-      <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{LOKI_GLOW}" stroke-width="2" opacity="0.92" class="pulse"/>
-      <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
-      <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
-
-      <text class="bnr-tg-green" x="38" y="106" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-      <text class="bnr-tg-red" x="38" y="106" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-      <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-      <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
-
-      <text x="38" y="222" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
-      <text x="{w - 38}" y="222" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
-
-      {panel_overlay("bnr", w, h, rx=12)}
+      <g class="bnr-tva">{_banner_inner("bnr_tva", "bnr", TVA_THEME, w, h)}</g>
+      <g class="bnr-loki">{_banner_inner("bnr_loki", "bnr", LOKI_THEME, w, h)}</g>
+      {hyper_glitch_overlay("bnr", w, h, rx=12)}
     </g>
   </g>
 </svg>"""
 
 
-def build_id_and_stack() -> str:
-    """Combines TVA ID Card (390px) + TemPad Loadout (794px) with chained left->right scanner ending at 91% before simultaneous glitch."""
-    total_w, h = 1200, 360
-    lw, rw, gap = 390, 794, 16
-
-    # Proportional scanner split: left finishes at 33.36%, right runs 33.36% -> 91.00%
-    d_left = lw + BEAM_W
-    d_right = rw + BEAM_W
-    split_pct = round(SCAN_ACTIVE_END * (d_left / (d_left + d_right)), 2)
-
+def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
     id_rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),
         ("DIVISION", "AI/ML &amp; BACKEND"),
@@ -401,9 +509,9 @@ def build_id_and_stack() -> str:
     y = 198
     for label, val in id_rows:
         row_svg.append(
-            f'<text x="22" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
-            f'<text x="{lw - 22}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
-            f'<line x1="22" y1="{y + 8}" x2="{lw - 22}" y2="{y + 8}" stroke="{BORDER_DIM}" stroke-width="1" opacity="0.65"/>'
+            f'<text x="22" y="{y}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
+            f'<text x="{lw - 22}" y="{y}" text-anchor="end" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
+            f'<line x1="22" y1="{y + 8}" x2="{lw - 22}" y2="{y + 8}" stroke="{theme["border_dim"]}" stroke-width="1" opacity="0.65"/>'
         )
         y += 25
 
@@ -413,10 +521,50 @@ def build_id_and_stack() -> str:
     for i, bw in enumerate(bar_widths):
         if i % 2 == 0:
             barcode_svg.append(
-                f'<rect x="{bx}" y="302" width="{bw * 2}" height="24" fill="{CREAM}" opacity="0.88"/>'
+                f'<rect x="{bx}" y="302" width="{bw * 2}" height="24" fill="{theme["text"]}" opacity="0.88"/>'
             )
         bx += bw * 2 + 2
 
+    return f"""
+        {panel_backdrop(p, theme, lw, h, rx=14, stroke_key="primary")}
+
+        <rect x="153" y="12" width="84" height="12" rx="6" fill="{theme['bg_bot']}" stroke="{theme['border']}" stroke-width="1.5"/>
+
+        <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{theme['inset']}" fill-opacity="0.84" stroke="{theme['primary']}" stroke-width="1.2"/>
+        <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
+
+        <rect x="22" y="72" width="86" height="98" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['highlight_dim']}" stroke-width="1.5"/>
+        <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="{theme['horn_color']}"/>
+        <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="{theme['horn_color']}"/>
+        <circle cx="65" cy="116" r="12" fill="{theme['highlight_dim']}" fill-opacity="0.28" stroke="{theme['highlight']}" stroke-width="1.3"/>
+        <text x="65" y="120" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
+        <rect x="29" y="142" width="72" height="20" rx="3" fill="{theme['secondary']}" fill-opacity="0.55" stroke="{theme['primary']}" stroke-width="1"/>
+        <text x="65" y="155" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
+
+        <text class="{gp}-tg-green" x="122" y="90" fill="#34D399" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+        <text class="{gp}-tg-red" x="122" y="90" fill="#EF4444" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+        <text x="122" y="90" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+        <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
+        <rect x="122" y="119" width="246" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.2" stroke="{theme['highlight']}" stroke-width="1"/>
+        <text x="245" y="134" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
+        <text x="122" y="161" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+
+        <line x1="22" y1="179" x2="{lw - 22}" y2="179" stroke="{theme['border_dim']}" stroke-width="1.2"/>
+
+        {''.join(row_svg)}
+        {''.join(barcode_svg)}
+
+        <g transform="translate(334, 314) rotate(-8)">
+          <circle cx="0" cy="0" r="23" fill="{theme['inset']}" fill-opacity="0.82" stroke="{theme['primary']}" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <circle cx="0" cy="0" r="18" fill="none" stroke="{theme['accent']}" stroke-width="1"/>
+          <text x="0" y="-2" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
+          <text x="0" y="8" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
+        </g>
+
+        <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>"""
+
+
+def _stack_card_inner(p: str, theme: dict, rw: int, h: int) -> str:
     blocks = []
     sy = 92
     pill_area_start = 174
@@ -424,9 +572,9 @@ def build_id_and_stack() -> str:
     pill_gap = 8
     for category, items in STACK_ROWS:
         blocks.append(
-            f'<rect x="26" y="{sy - 16}" width="136" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="32" y="{sy - 7}" width="5" height="14" rx="1" fill="{TVA_ORANGE}"/>'
-            f'<text x="44" y="{sy + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(category)}</text>'
+            f'<rect x="26" y="{sy - 16}" width="136" height="32" rx="4" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
+            f'<rect x="32" y="{sy - 7}" width="5" height="14" rx="1" fill="{theme["primary"]}"/>'
+            f'<text x="44" y="{sy + 4}" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(category)}</text>'
         )
         avail = pill_area_w - pill_gap * (len(items) - 1)
         weights = [len(item) + 3.5 for item in items]
@@ -438,102 +586,72 @@ def build_id_and_stack() -> str:
             else:
                 pill_w = round(avail * (wt / w_sum), 1)
             blocks.append(
-                f'<rect x="{sx:.1f}" y="{sy - 16}" width="{pill_w:.1f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
-                f'<text x="{sx + pill_w / 2:.1f}" y="{sy + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5">{esc(item)}</text>'
+                f'<rect x="{sx:.1f}" y="{sy - 16}" width="{pill_w:.1f}" height="32" rx="5" fill="{theme["inset"]}" fill-opacity="0.76" stroke="{theme["primary"]}" stroke-opacity="0.75" stroke-width="1.1"/>'
+                f'<text x="{sx + pill_w / 2:.1f}" y="{sy + 4}" text-anchor="middle" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="11.5">{esc(item)}</text>'
             )
             sx += pill_w + pill_gap
         sy += 58
 
+    return f"""
+        {panel_backdrop(p, theme, rw, h, rx=14)}
+        {corner_brackets(theme, rw, h)}
+
+        <text x="26" y="40" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
+        <text x="{rw - 26}" y="40" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
+        <line x1="26" y1="54" x2="{rw - 26}" y2="54" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+        {''.join(blocks)}
+
+        <rect x="666" y="76" width="102" height="206" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}" stroke-width="1.2"/>
+        <text x="717" y="98" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">SYS.CORE</text>
+        <line x1="676" y1="108" x2="758" y2="108" stroke="{theme['border_dim']}" stroke-width="1"/>
+        <text x="717" y="132" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
+        <text x="717" y="150" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">100%</text>
+        <text x="717" y="182" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
+        <text x="717" y="200" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">LVL-05</text>
+        <text x="717" y="232" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
+        <rect x="680" y="242" width="74" height="24" rx="4" fill="{theme['highlight_dim']}" fill-opacity="0.22" stroke="{theme['highlight']}"/>
+        <text x="717" y="258" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10" font-weight="700">ONLINE</text>
+
+        <line x1="26" y1="312" x2="{rw - 26}" y2="312" stroke="{theme['border_dim']}" stroke-width="1"/>
+        <text x="26" y="336" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
+        <text x="{rw - 26}" y="336" text-anchor="end" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>"""
+
+
+def build_id_and_stack() -> str:
+    total_w, h = 1200, 360
+    lw, rw, gap = 390, 794, 16
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
-  {common_defs("idl")}
-  {common_defs("idr")}
+  {dual_defs("idl")}
+  {dual_defs("idr")}
   <style>
-    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=split_pct)}
-    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=split_pct, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("idl", lw, h, origin_x=lw)}
+    {takeover_css("idr", rw, h, origin_x=0)}
   </style>
 
-  <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD -->
   <g transform="translate(0, 0)">
     <g class="idl-unfold">
       <g class="idl-jolt">
-        {panel_backdrop("idl", lw, h, rx=14, stroke=TVA_ORANGE)}
-
-        <rect x="153" y="12" width="84" height="12" rx="6" fill="#050505" stroke="{BORDER}" stroke-width="1.5"/>
-
-        <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{TVA_ORANGE}" stroke-width="1.2"/>
-        <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
-
-        <rect x="22" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
-        <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="{TVA_GOLD}"/>
-        <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="{TVA_GOLD}"/>
-        <circle cx="65" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
-        <text x="65" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-        <rect x="29" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
-        <text x="65" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
-
-        <text class="idl-tg-green" x="122" y="90" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-        <text class="idl-tg-red" x="122" y="90" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-        <text x="122" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-        <text x="122" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
-        <rect x="122" y="119" width="246" height="22" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.18" stroke="{LOKI_GLOW}" stroke-width="1"/>
-        <text x="245" y="134" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
-        <text x="122" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
-
-        <line x1="22" y1="179" x2="{lw - 22}" y2="179" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-
-        {''.join(row_svg)}
-        {''.join(barcode_svg)}
-
-        <g transform="translate(334, 314) rotate(-8)">
-          <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
-          <circle cx="0" cy="0" r="18" fill="none" stroke="{TVA_GOLD}" stroke-width="1"/>
-          <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
-          <text x="0" y="8" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
-        </g>
-
-        <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
-        {panel_overlay("idl", lw, h, rx=14)}
+        <g class="idl-tva">{_id_card_inner("idl_tva", "idl", TVA_THEME, lw, h)}</g>
+        <g class="idl-loki">{_id_card_inner("idl_loki", "idl", LOKI_THEME, lw, h)}</g>
+        {hyper_glitch_overlay("idl", lw, h, rx=14)}
       </g>
     </g>
   </g>
 
-  <!-- RIGHT PANEL: TEMPAD EQUIPMENT & CLEARANCE LOADOUT -->
   <g transform="translate({lw + gap}, 0)">
     <g class="idr-unfold">
       <g class="idr-jolt">
-        {panel_backdrop("idr", rw, h, rx=14)}
-        {corner_brackets(rw, h)}
-
-        <text x="26" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
-        <text x="{rw - 26}" y="40" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
-        <line x1="26" y1="54" x2="{rw - 26}" y2="54" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-        {''.join(blocks)}
-
-        <rect x="666" y="76" width="102" height="206" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-        <text x="717" y="98" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">SYS.CORE</text>
-        <line x1="676" y1="108" x2="758" y2="108" stroke="{BORDER_DIM}" stroke-width="1"/>
-        <text x="717" y="132" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
-        <text x="717" y="150" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="13" font-weight="700">100%</text>
-        <text x="717" y="182" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
-        <text x="717" y="200" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="13" font-weight="700">LVL-05</text>
-        <text x="717" y="232" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
-        <rect x="680" y="242" width="74" height="24" rx="4" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}"/>
-        <text x="717" y="258" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10" font-weight="700">ONLINE</text>
-
-        <line x1="26" y1="312" x2="{rw - 26}" y2="312" stroke="{BORDER_DIM}" stroke-width="1"/>
-        <text x="26" y="336" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
-        <text x="{rw - 26}" y="336" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
-        {panel_overlay("idr", rw, h, rx=14)}
+        <g class="idr-tva">{_stack_card_inner("idr_tva", TVA_THEME, rw, h)}</g>
+        <g class="idr-loki">{_stack_card_inner("idr_loki", LOKI_THEME, rw, h)}</g>
+        {hyper_glitch_overlay("idr", rw, h, rx=14)}
       </g>
     </g>
   </g>
 </svg>"""
 
 
-def build_miss_minutes() -> str:
-    """Renders an animated Miss Minutes TVA retro clock mascot locked to the 0.00s Scan -> Glitch -> Scan loop."""
-    w, h = 1200, 156
+def _mm_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
     eq_bars = []
     eq_specs = [
         (1004, 14, 34, "0.9s"),
@@ -551,168 +669,184 @@ def build_miss_minutes() -> str:
         y1 = 118 - h1
         y2 = 118 - h2
         eq_bars.append(
-            f'<rect x="{bx}" y="{y1}" width="8" height="{h1}" rx="2" fill="{TVA_ORANGE}" opacity="0.9">'
+            f'<rect x="{bx}" y="{y1}" width="8" height="{h1}" rx="2" fill="{theme["primary"]}" opacity="0.9">'
             f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur}" repeatCount="indefinite"/>'
             f'<animate attributeName="y" values="{y1};{y2};{y1}" dur="{dur}" repeatCount="indefinite"/>'
             f'</rect>'
         )
+    ink = "#05140D" if theme["mode"] == "loki" else "#0E0B08"
+    return f"""
+      {panel_backdrop(p, theme, w, h, rx=12)}
+      {corner_brackets(theme, w, h, pad=8, length=14)}
 
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
+
+        <line x1="92" y1="116" x2="88" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="118" y1="116" x2="122" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="83" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
+        <ellipse cx="127" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
+
+        <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="59" cy="105" r="7.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
+
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
+          <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="168" cy="43" rx="8.5" ry="9.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
+          <line x1="165" y1="40" x2="165" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="168" y1="39" x2="168" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="171" y1="40" x2="171" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+
+        <circle cx="105" cy="76" r="44" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="2.2"/>
+        <circle cx="105" cy="76" r="39" fill="url(#{p}_face)"/>
+        <circle cx="105" cy="76" r="34" fill="none" stroke="{theme['text']}" stroke-width="1" stroke-dasharray="2 3" opacity="0.75"/>
+
+        <text x="105" y="49" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
+        <text x="135" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
+        <text x="105" y="110" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
+        <text x="75" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
+
+        <ellipse cx="93" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
+        <ellipse cx="117" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
+        <circle cx="94.5" cy="65.5" r="3.2" fill="{ink}"/>
+        <circle cx="118.5" cy="65.5" r="3.2" fill="{ink}"/>
+        <circle cx="95.5" cy="64" r="1.1" fill="{theme['text']}"/>
+        <circle cx="119.5" cy="64" r="1.1" fill="{theme['text']}"/>
+        <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
+
+        <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{theme['mm_eyelid']}">
+          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="117" cy="65" rx="6.2" ry="0" fill="{theme['mm_eyelid']}">
+          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <path d="M 90 85 Q 105 100 120 85 Z" fill="{theme['mm_mouth']}" stroke="{ink}" stroke-width="1.4"/>
+        <path d="M 97 91 Q 105 97 113 91" fill="{theme['mm_tongue']}"/>
+
+        <line x1="105" y1="76" x2="105" y2="55" stroke="{ink}" stroke-width="2.4" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
+        </line>
+        <line x1="105" y1="76" x2="124" y2="76" stroke="{ink}" stroke-width="2" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0 105 76" to="360 105 76" dur="15s" repeatCount="indefinite"/>
+        </line>
+        <circle cx="105" cy="76" r="3.4" fill="{theme['accent']}" stroke="{ink}" stroke-width="1.4"/>
+      </g>
+
+      <polygon points="184,78 202,66 202,90" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['primary']}" stroke-width="1.5"/>
+      <rect x="200" y="20" width="972" height="116" rx="8" fill="{theme['inset']}" fill-opacity="0.78" stroke="{theme['primary']}" stroke-width="1.5"/>
+
+      <text x="222" y="45" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
+      <rect x="938" y="29" width="214" height="22" rx="4" fill="{theme['bg_bot']}" fill-opacity="0.86" stroke="{theme['highlight_dim']}" stroke-width="1"/>
+      <circle cx="954" cy="40" r="4" fill="{theme['highlight']}" class="mm-blink"/>
+      <text x="966" y="44" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">{theme['mm_status']}</text>
+      <line x1="222" y1="56" x2="1152" y2="56" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+      <text class="{gp}-tg-green" x="222" y="88" fill="#34D399" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
+      <text class="{gp}-tg-red" x="222" y="88" fill="#EF4444" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
+      <text x="222" y="88" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
+      <text x="222" y="116" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
+
+      <line x1="986" y1="68" x2="986" y2="124" stroke="{theme['border_dim']}" stroke-width="1"/>
+      <text x="1071" y="75" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">VOICE CADENCE</text>
+      {''.join(eq_bars)}"""
+
+
+def build_miss_minutes() -> str:
+    w, h = 1200, 156
+    tf0, tf1, tf2 = TVA_THEME["mm_face"]
+    lf0, lf1, lf2 = LOKI_THEME["mm_face"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  {common_defs("mm")}
+  {dual_defs("mm")}
   <defs>
-    <radialGradient id="mm_face" cx="42%" cy="38%" r="60%">
-      <stop offset="0%" stop-color="#FFB347"/>
-      <stop offset="65%" stop-color="{TVA_ORANGE}"/>
-      <stop offset="100%" stop-color="{TVA_RUST}"/>
+    <radialGradient id="mm_tva_face" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="{tf0}"/>
+      <stop offset="65%" stop-color="{tf1}"/>
+      <stop offset="100%" stop-color="{tf2}"/>
+    </radialGradient>
+    <radialGradient id="mm_loki_face" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="{lf0}"/>
+      <stop offset="65%" stop-color="{lf1}"/>
+      <stop offset="100%" stop-color="{lf2}"/>
     </radialGradient>
   </defs>
   <style>
     .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("mm", w, h, origin_x=w / 2)}
   </style>
 
   <g class="mm-unfold">
     <g class="mm-jolt">
-      {panel_backdrop("mm", w, h, rx=12)}
-      {corner_brackets(w, h, pad=8, length=14)}
-
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
-
-        <line x1="92" y1="116" x2="88" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
-        <line x1="118" y1="116" x2="122" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="83" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
-        <ellipse cx="127" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
-
-        <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="59" cy="105" r="7.5" fill="{CREAM}" stroke="#0E0B08" stroke-width="1.5"/>
-
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
-          <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
-          <ellipse cx="168" cy="43" rx="8.5" ry="9.5" fill="{CREAM}" stroke="#0E0B08" stroke-width="1.5"/>
-          <line x1="165" y1="40" x2="165" y2="45" stroke="#0E0B08" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="168" y1="39" x2="168" y2="45" stroke="#0E0B08" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="171" y1="40" x2="171" y2="45" stroke="#0E0B08" stroke-width="1.1" stroke-linecap="round"/>
-        </g>
-
-        <circle cx="105" cy="76" r="44" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="2.2"/>
-        <circle cx="105" cy="76" r="39" fill="url(#mm_face)"/>
-        <circle cx="105" cy="76" r="34" fill="none" stroke="{CREAM}" stroke-width="1" stroke-dasharray="2 3" opacity="0.75"/>
-
-        <text x="105" y="49" text-anchor="middle" fill="#0E0B08" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
-        <text x="135" y="80" text-anchor="middle" fill="#0E0B08" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
-        <text x="105" y="110" text-anchor="middle" fill="#0E0B08" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
-        <text x="75" y="80" text-anchor="middle" fill="#0E0B08" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
-
-        <ellipse cx="93" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#0E0B08" stroke-width="1.4"/>
-        <ellipse cx="117" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#0E0B08" stroke-width="1.4"/>
-        <circle cx="94.5" cy="65.5" r="3.2" fill="#0E0B08"/>
-        <circle cx="118.5" cy="65.5" r="3.2" fill="#0E0B08"/>
-        <circle cx="95.5" cy="64" r="1.1" fill="{CREAM}"/>
-        <circle cx="119.5" cy="64" r="1.1" fill="{CREAM}"/>
-        <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="#0E0B08" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="#0E0B08" stroke-width="1.5" stroke-linecap="round"/>
-
-        <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{TVA_ORANGE}">
-          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
-        </ellipse>
-        <ellipse cx="117" cy="65" rx="6.2" ry="0" fill="{TVA_ORANGE}">
-          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
-        </ellipse>
-
-        <path d="M 90 85 Q 105 100 120 85 Z" fill="#2A1205" stroke="#0E0B08" stroke-width="1.4"/>
-        <path d="M 97 91 Q 105 97 113 91" fill="{REDLINE}"/>
-
-        <line x1="105" y1="76" x2="105" y2="55" stroke="#0E0B08" stroke-width="2.4" stroke-linecap="round">
-          <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
-        </line>
-        <line x1="105" y1="76" x2="124" y2="76" stroke="#0E0B08" stroke-width="2" stroke-linecap="round">
-          <animateTransform attributeName="transform" type="rotate" from="0 105 76" to="360 105 76" dur="15s" repeatCount="indefinite"/>
-        </line>
-        <circle cx="105" cy="76" r="3.4" fill="{TVA_GOLD}" stroke="#0E0B08" stroke-width="1.4"/>
-      </g>
-
-      <polygon points="184,78 202,66 202,90" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
-      <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_INSET}" fill-opacity="0.76" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
-
-      <text x="222" y="45" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
-      <rect x="938" y="29" width="214" height="22" rx="4" fill="#090706" fill-opacity="0.82" stroke="{LOKI_GREEN}" stroke-width="1"/>
-      <circle cx="954" cy="40" r="4" fill="{LOKI_GLOW}" class="mm-blink"/>
-      <text x="966" y="44" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">ADVISORY FEED: ONLINE</text>
-      <line x1="222" y1="56" x2="1152" y2="56" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-      <text class="mm-tg-green" x="222" y="88" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text class="mm-tg-red" x="222" y="88" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
-      <text x="222" y="116" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
-
-      <line x1="986" y1="68" x2="986" y2="124" stroke="{BORDER_DIM}" stroke-width="1"/>
-      <text x="1071" y="75" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">VOICE CADENCE</text>
-      {''.join(eq_bars)}
-
-      {panel_overlay("mm", w, h, rx=12)}
+      <g class="mm-tva">{_mm_inner("mm_tva", "mm", TVA_THEME, w, h)}</g>
+      <g class="mm-loki">{_mm_inner("mm_loki", "mm", LOKI_THEME, w, h)}</g>
+      {hyper_glitch_overlay("mm", w, h, rx=12)}
     </g>
   </g>
 </svg>"""
 
 
+def _project_inner(p: str, gp: str, theme: dict, proj: dict, card_w: int, card_h: int) -> str:
+    status_col = proj["tva_status_color"] if theme["mode"] == "tva" else proj["loki_status_color"]
+    tags_svg = []
+    tx = 26
+    for tag in proj["tags"]:
+        tw = max(72, len(tag) * 7.8 + 22)
+        tags_svg.append(
+            f'<rect x="{tx}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
+            f'<text x="{tx + tw / 2:.1f}" y="183" text-anchor="middle" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
+        )
+        tx += tw + 9
+
+    return f"""
+        {panel_backdrop(p, theme, card_w, card_h, rx=12)}
+        {corner_brackets(theme, card_w, card_h)}
+
+        <text x="26" y="34" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
+        <rect x="{card_w - 158}" y="18" width="132" height="22" rx="3" fill="{theme['inset']}" fill-opacity="0.84" stroke="{status_col}" stroke-width="1"/>
+        <text x="{card_w - 92}" y="33" text-anchor="middle" fill="{status_col}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
+        <line x1="26" y1="48" x2="{card_w - 26}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+        <rect x="448" y="60" width="118" height="92" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}" stroke-width="1.1"/>
+        <text x="507" y="77" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
+        <text x="507" y="93" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
+        <line x1="458" y1="104" x2="556" y2="104" stroke="{theme['border_dim']}" stroke-width="1"/>
+        <text x="507" y="121" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
+        <text x="507" y="137" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
+
+        <text class="{gp}-tg-green" x="26" y="88" fill="#34D399" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
+        <text class="{gp}-tg-red" x="26" y="88" fill="#EF4444" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
+        <text x="26" y="88" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
+        <text x="26" y="118" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
+        <text x="26" y="140" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
+
+        {''.join(tags_svg)}"""
+
+
 def build_project_card(proj: dict, idx: int) -> str:
-    """Renders a 600px half-width project card; left cards hand off scanner at 45.5% to right cards, all glitching at 91.0%."""
     svg_w = 600
     card_w, card_h = 592, 220
     is_left = idx in (1, 3)
     x_off = 0 if is_left else 8
     svg_h = 228 if idx in (1, 2) else 220
     origin_x = card_w if is_left else 0
-    half_scan = SCAN_ACTIVE_END / 2.0  # 45.5%
-    scan_start = 0.0 if is_left else half_scan
-    scan_end = half_scan if is_left else SCAN_ACTIVE_END
     prefix = f"p{idx}"
 
-    tags_svg = []
-    tx = 26
-    for tag in proj["tags"]:
-        tw = max(72, len(tag) * 7.8 + 22)
-        tags_svg.append(
-            f'<rect x="{tx}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<text x="{tx + tw / 2:.1f}" y="183" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
-        )
-        tx += tw + 9
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">
-  {common_defs(prefix)}
+  {dual_defs(prefix)}
   <style>
-    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=scan_start, scan_end_pct=scan_end)}
+    {takeover_css(prefix, card_w, card_h, origin_x=origin_x)}
   </style>
 
   <g transform="translate({x_off}, 0)">
     <g class="{prefix}-unfold">
       <g class="{prefix}-jolt">
-        {panel_backdrop(prefix, card_w, card_h, rx=12)}
-        {corner_brackets(card_w, card_h)}
-
-        <text x="26" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
-        <rect x="{card_w - 158}" y="18" width="132" height="22" rx="3" fill="{PANEL_INSET}" fill-opacity="0.8" stroke="{proj['status_color']}" stroke-width="1"/>
-        <text x="{card_w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
-        <line x1="26" y1="48" x2="{card_w - 26}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-        <rect x="448" y="60" width="118" height="92" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.1"/>
-        <text x="507" y="77" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
-        <text x="507" y="93" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
-        <line x1="458" y1="104" x2="556" y2="104" stroke="{BORDER_DIM}" stroke-width="1"/>
-        <text x="507" y="121" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
-        <text x="507" y="137" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
-
-        <text class="{prefix}-tg-green" x="26" y="88" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
-        <text class="{prefix}-tg-red" x="26" y="88" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
-        <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
-        <text x="26" y="118" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
-        <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
-
-        {''.join(tags_svg)}
-        {panel_overlay(prefix, card_w, card_h, rx=12)}
+        <g class="{prefix}-tva">{_project_inner(f"{prefix}_tva", prefix, TVA_THEME, proj, card_w, card_h)}</g>
+        <g class="{prefix}-loki">{_project_inner(f"{prefix}_loki", prefix, LOKI_THEME, proj, card_w, card_h)}</g>
+        {hyper_glitch_overlay(prefix, card_w, card_h, rx=12)}
       </g>
     </g>
   </g>
@@ -808,13 +942,7 @@ def fetch_github_telemetry() -> dict:
         }
 
 
-def build_telemetry_row(stats: dict) -> str:
-    """Combines Performance Log (592px) + Languages (592px) with chained left->right scan ending at 91% before simultaneous glitch."""
-    total_w, h = 1200, 232
-    cw, gap = 592, 16
-    half_scan = SCAN_ACTIVE_END / 2.0  # 45.5%
-    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-
+def _stats_card_inner(p: str, theme: dict, stats: dict, updated: str, cw: int, h: int) -> str:
     metrics = [
         ("COMMITS (1Y)", stats["commits"]),
         ("OWN REPOS", stats["repos"]),
@@ -825,15 +953,28 @@ def build_telemetry_row(stats: dict) -> str:
     coords = [(24, 66), (304, 66), (24, 134), (304, 134)]
     for (label, val), (x, y) in zip(metrics, coords):
         stat_cards.append(
-            f'<rect x="{x}" y="{y}" width="264" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{TVA_ORANGE}"/>'
-            f'<text x="{x + 16}" y="{y + 22}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
-            f'<text x="{x + 248}" y="{y + 38}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
+            f'<rect x="{x}" y="{y}" width="264" height="54" rx="6" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
+            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{theme["primary"]}"/>'
+            f'<text x="{x + 16}" y="{y + 22}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
+            f'<text x="{x + 248}" y="{y + 38}" text-anchor="end" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
         )
+    return f"""
+        {panel_backdrop(p, theme, cw, h, rx=12)}
+        {corner_brackets(theme, cw, h)}
 
-    sorted_langs = sorted(stats["languages"].items(), key=lambda kv: kv[1], reverse=True)[:5]
+        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+        <text x="{cw - 24}" y="36" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
+        <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+        {''.join(stat_cards)}
+
+        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>"""
+
+
+def _langs_card_inner(p: str, theme: dict, lang_map: dict, cw: int, h: int) -> str:
+    sorted_langs = sorted(lang_map.items(), key=lambda kv: kv[1], reverse=True)[:5]
     total_lang = sum(v for _, v in sorted_langs) or 1
-    bar_colors = [TVA_ORANGE, TVA_GOLD, LOKI_GREEN, TVA_RUST, "#D97706"]
+    bar_colors = theme["lang_bars"]
     lang_rows = []
     n_langs = max(1, len(sorted_langs))
     row_step = 26 if n_langs >= 5 else int(116 / n_langs)
@@ -843,64 +984,60 @@ def build_telemetry_row(stats: dict) -> str:
         bar_w = max(8, (pct / 100) * 340)
         color = bar_colors[idx % len(bar_colors)]
         lang_rows.append(
-            f'<text x="24" y="{ly + 11}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(name[:14])}</text>'
-            f'<rect x="154" y="{ly}" width="340" height="13" rx="3" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<text x="24" y="{ly + 11}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(name[:14])}</text>'
+            f'<rect x="154" y="{ly}" width="340" height="13" rx="3" fill="{theme["inset"]}" fill-opacity="0.8" stroke="{theme["border_dim"]}"/>'
             f'<rect x="154" y="{ly}" width="{bar_w:.1f}" height="13" rx="3" fill="{color}"/>'
-            f'<text x="{cw - 24}" y="{ly + 11}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5">{pct:.1f}%</text>'
+            f'<text x="{cw - 24}" y="{ly + 11}" text-anchor="end" fill="{theme["accent"]}" font-family="{FONT_MONO}" font-size="11.5">{pct:.1f}%</text>'
         )
         ly += row_step
+    return f"""
+        {panel_backdrop(p, theme, cw, h, rx=12)}
+        {corner_brackets(theme, cw, h)}
 
+        <text x="24" y="36" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+        <text x="{cw - 24}" y="36" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
+        <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{theme['border_dim']}" stroke-width="1"/>
+
+        {''.join(lang_rows)}
+
+        <text x="24" y="213" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>"""
+
+
+def build_telemetry_row(stats: dict) -> str:
+    total_w, h = 1200, 232
+    cw, gap = 592, 16
+    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
-  {common_defs("tl")}
-  {common_defs("tr")}
+  {dual_defs("tl")}
+  {dual_defs("tr")}
   <style>
-    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=half_scan)}
-    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=half_scan, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("tl", cw, h, origin_x=cw)}
+    {takeover_css("tr", cw, h, origin_x=0)}
   </style>
 
-  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
   <g transform="translate(0, 0)">
     <g class="tl-unfold">
       <g class="tl-jolt">
-        {panel_backdrop("tl", cw, h, rx=12)}
-        {corner_brackets(cw, h)}
-
-        <text x="24" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
-        <text x="{cw - 24}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
-        <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-        {''.join(stat_cards)}
-
-        <text x="24" y="213" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
-        {panel_overlay("tl", cw, h, rx=12)}
+        <g class="tl-tva">{_stats_card_inner("tl_tva", TVA_THEME, stats, updated, cw, h)}</g>
+        <g class="tl-loki">{_stats_card_inner("tl_loki", LOKI_THEME, stats, updated, cw, h)}</g>
+        {hyper_glitch_overlay("tl", cw, h, rx=12)}
       </g>
     </g>
   </g>
 
-  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES -->
   <g transform="translate({cw + gap}, 0)">
     <g class="tr-unfold">
       <g class="tr-jolt">
-        {panel_backdrop("tr", cw, h, rx=12)}
-        {corner_brackets(cw, h)}
-
-        <text x="24" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
-        <text x="{cw - 24}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
-        <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-        {''.join(lang_rows)}
-
-        <text x="24" y="213" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>
-        {panel_overlay("tr", cw, h, rx=12)}
+        <g class="tr-tva">{_langs_card_inner("tr_tva", TVA_THEME, stats["languages"], cw, h)}</g>
+        <g class="tr-loki">{_langs_card_inner("tr_loki", LOKI_THEME, stats["languages"], cw, h)}</g>
+        {hyper_glitch_overlay("tr", cw, h, rx=12)}
       </g>
     </g>
   </g>
 </svg>"""
 
 
-def build_chrono_pruner_snake() -> str:
-    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, locked to the 0.00s master loop."""
-    w, h = 1200, 240
+def _snake_inner(p: str, theme: dict, w: int, h: int) -> str:
     cols, rows = 39, 7
     cell, gap = 18, 5
     pitch = cell + gap
@@ -940,7 +1077,7 @@ def build_chrono_pruner_snake() -> str:
     sweep_end = 0.72
     dur = "12s"
 
-    unpruned_palette = ["#261B12", "#17291E", "#332215", "#1D3326", "#3D2714"]
+    unpruned_palette = theme["snake_unpruned"]
     cells_svg = []
     for r in range(rows):
         for c in range(cols):
@@ -954,19 +1091,19 @@ def build_chrono_pruner_snake() -> str:
 
             if (r, c) in lit_cells:
                 cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.82" stroke="{BORDER_DIM}" stroke-width="0.8">'
-                    f'<animate attributeName="fill" values="{base_col};{base_col};#FFFBEB;{TVA_GOLD};{TVA_GOLD};{base_col}" '
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.82" stroke="{theme["border_dim"]}" stroke-width="0.8">'
+                    f'<animate attributeName="fill" values="{base_col};{base_col};{theme["snake_lit_flash"]};{theme["snake_lit"]};{theme["snake_lit"]};{base_col}" '
                     f'keyTimes="0;{t_before:.4f};{t_hit:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'<animate attributeName="fill-opacity" values="0.82;0.82;0.96;0.96;0.82" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
-                    f'<animate attributeName="stroke" values="{BORDER_DIM};{BORDER_DIM};{TVA_ORANGE};{TVA_ORANGE};{BORDER_DIM}" '
+                    f'<animate attributeName="stroke" values="{theme["border_dim"]};{theme["border_dim"]};{theme["snake_lit_stroke"]};{theme["snake_lit_stroke"]};{theme["border_dim"]}" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             else:
                 cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.76" stroke="#1C140D" stroke-width="0.6">'
-                    f'<animate attributeName="fill" values="{base_col};{base_col};{PANEL_INSET};{PANEL_INSET};{base_col}" '
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.76" stroke="{theme["snake_cell_stroke"]}" stroke-width="0.6">'
+                    f'<animate attributeName="fill" values="{base_col};{base_col};{theme["inset"]};{theme["inset"]};{base_col}" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'<animate attributeName="fill-opacity" values="0.76;0.76;0.34;0.34;0.76" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
@@ -979,16 +1116,8 @@ def build_chrono_pruner_snake() -> str:
     d_parts.append(f"L {w + 40} {path_coords[-1][1]:.1f}")
     motion_path = " ".join(d_parts)
 
-    snake_segments = [
-        (0.0, 9.0, TVA_ORANGE, TVA_GOLD, 2.0),
-        (0.003, 7.8, TVA_GOLD, TVA_ORANGE, 1.4),
-        (0.006, 7.0, TVA_ORANGE, TVA_RUST, 1.0),
-        (0.009, 6.2, LOKI_GLOW, LOKI_GREEN, 1.0),
-        (0.012, 5.4, TVA_RUST, TVA_ORANGE, 0.8),
-        (0.015, 4.5, TVA_RUST, BORDER_DIM, 0.8),
-    ]
     snake_svg = []
-    for offset, radius, fill_c, stroke_c, sw in snake_segments:
+    for offset, radius, fill_c, stroke_c, sw in theme["snake_segs"]:
         t1 = min(0.73, sweep_end + offset)
         snake_svg.append(
             f'<circle r="{radius}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw}">'
@@ -997,77 +1126,89 @@ def build_chrono_pruner_snake() -> str:
             f'</circle>'
         )
 
+    return f"""
+      {panel_backdrop(p, theme, w, h, rx=12)}
+      {corner_brackets(theme, w, h, pad=8, length=14)}
+
+      <text x="30" y="30" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
+      <text x="{w - 30}" y="30" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
+
+      <rect x="28" y="48" width="108" height="156" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}"/>
+      <text x="82" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PRUNE CHARGE</text>
+      <line x1="38" y1="77" x2="126" y2="77" stroke="{theme['border_dim']}"/>
+      <text x="82" y="102" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="18" font-weight="700">100%</text>
+      <text x="82" y="128" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">MATRIX CELLS</text>
+      <text x="82" y="145" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">39 × 7</text>
+      <rect x="42" y="164" width="80" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.22" stroke="{theme['highlight']}"/>
+      <text x="82" y="179" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">ACTIVE</text>
+
+      <rect x="1064" y="48" width="108" height="156" rx="6" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['border_dim']}"/>
+      <text x="1118" y="69" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">TARGET SIG</text>
+      <line x1="1074" y1="77" x2="1162" y2="77" stroke="{theme['border_dim']}"/>
+      <text x="1118" y="104" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="16" font-weight="700">AYUSH</text>
+      <text x="1118" y="128" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9">ACTIVE NODES</text>
+      <text x="1118" y="145" text-anchor="middle" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="13" font-weight="700">79 / 273</text>
+      <rect x="1078" y="164" width="80" height="22" rx="3" fill="{theme['secondary']}" fill-opacity="0.4" stroke="{theme['primary']}"/>
+      <text x="1118" y="179" text-anchor="middle" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">LOCKED</text>
+
+      {''.join(cells_svg)}
+
+      <g filter="url(#{p}_glow)">
+        {''.join(snake_svg)}
+      </g>
+
+      <text x="30" y="224" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
+      <rect x="130" y="214" width="12" height="12" rx="2" fill="{theme['inset']}" fill-opacity="0.7" stroke="{theme['border_dim']}"/>
+      <rect x="148" y="214" width="12" height="12" rx="2" fill="{theme['snake_unpruned'][1]}" stroke="{theme['border_dim']}"/>
+      <rect x="166" y="214" width="12" height="12" rx="2" fill="{theme['primary']}"/>
+      <rect x="184" y="214" width="12" height="12" rx="2" fill="{theme['accent']}"/>
+      <text x="204" y="224" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
+      <text x="{w - 30}" y="224" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5">AYUSH.EXE // TVA TEMPORAL GRAPH</text>"""
+
+
+def build_chrono_pruner_snake() -> str:
+    w, h = 1200, 240
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  {common_defs("snk")}
+  {dual_defs("snk")}
   <style>
-    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("snk", w, h, origin_x=w / 2)}
   </style>
 
   <g class="snk-unfold">
     <g class="snk-jolt">
-      {panel_backdrop("snk", w, h, rx=12)}
-      {corner_brackets(w, h, pad=8, length=14)}
-
-      <text x="30" y="30" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
-      <text x="{w - 30}" y="30" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
-
-      <rect x="28" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>
-      <text x="82" y="69" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PRUNE CHARGE</text>
-      <line x1="38" y1="77" x2="126" y2="77" stroke="{BORDER_DIM}"/>
-      <text x="82" y="102" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="18" font-weight="700">100%</text>
-      <text x="82" y="128" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">MATRIX CELLS</text>
-      <text x="82" y="145" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="13" font-weight="700">39 × 7</text>
-      <rect x="42" y="164" width="80" height="22" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}"/>
-      <text x="82" y="179" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">ACTIVE</text>
-
-      <rect x="1064" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>
-      <text x="1118" y="69" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">TARGET SIG</text>
-      <line x1="1074" y1="77" x2="1162" y2="77" stroke="{BORDER_DIM}"/>
-      <text x="1118" y="104" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="16" font-weight="700">AYUSH</text>
-      <text x="1118" y="128" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">ACTIVE NODES</text>
-      <text x="1118" y="145" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="13" font-weight="700">79 / 273</text>
-      <rect x="1078" y="164" width="80" height="22" rx="3" fill="{TVA_RUST}" fill-opacity="0.35" stroke="{TVA_ORANGE}"/>
-      <text x="1118" y="179" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">LOCKED</text>
-
-      {''.join(cells_svg)}
-
-      <g filter="url(#snk_glow)">
-        {''.join(snake_svg)}
-      </g>
-
-      <text x="30" y="224" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
-      <rect x="130" y="214" width="12" height="12" rx="2" fill="{PANEL_INSET}" fill-opacity="0.7" stroke="{BORDER_DIM}"/>
-      <rect x="148" y="214" width="12" height="12" rx="2" fill="#17291E" stroke="{BORDER_DIM}"/>
-      <rect x="166" y="214" width="12" height="12" rx="2" fill="{TVA_ORANGE}"/>
-      <rect x="184" y="214" width="12" height="12" rx="2" fill="{TVA_GOLD}"/>
-      <text x="204" y="224" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
-      <text x="{w - 30}" y="224" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">AYUSH.EXE // TVA TEMPORAL GRAPH</text>
-
-      {panel_overlay("snk", w, h, rx=12)}
+      <g class="snk-tva">{_snake_inner("snk_tva", TVA_THEME, w, h)}</g>
+      <g class="snk-loki">{_snake_inner("snk_loki", LOKI_THEME, w, h)}</g>
+      {hyper_glitch_overlay("snk", w, h, rx=12)}
     </g>
   </g>
 </svg>"""
 
 
+def _footer_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
+    return f"""
+      {panel_backdrop(p, theme, w, h, rx=10)}
+      {corner_brackets(theme, w, h, pad=6, length=12)}
+      <line x1="48" y1="48" x2="360" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
+      <line x1="840" y1="48" x2="1152" y2="48" stroke="{theme['border_dim']}" stroke-width="1" stroke-dasharray="6 4"/>
+      <text class="{gp}-tg-green" x="600" y="44" text-anchor="middle" fill="#34D399" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text class="{gp}-tg-red" x="600" y="44" text-anchor="middle" fill="#EF4444" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text x="600" y="44" text-anchor="middle" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text x="600" y="70" text-anchor="middle" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>"""
+
+
 def build_footer() -> str:
     w, h = 1200, 96
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  {common_defs("ftr")}
+  {dual_defs("ftr")}
   <style>
-    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {takeover_css("ftr", w, h, origin_x=w / 2)}
   </style>
 
   <g class="ftr-unfold">
     <g class="ftr-jolt">
-      {panel_backdrop("ftr", w, h, rx=10)}
-      {corner_brackets(w, h, pad=6, length=12)}
-      <line x1="48" y1="48" x2="360" y2="48" stroke="{BORDER_DIM}" stroke-width="1" stroke-dasharray="6 4"/>
-      <line x1="840" y1="48" x2="1152" y2="48" stroke="{BORDER_DIM}" stroke-width="1" stroke-dasharray="6 4"/>
-      <text class="ftr-tg-green" x="600" y="44" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text class="ftr-tg-red" x="600" y="44" text-anchor="middle" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text x="600" y="44" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-      <text x="600" y="70" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
-      {panel_overlay("ftr", w, h, rx=10)}
+      <g class="ftr-tva">{_footer_inner("ftr_tva", "ftr", TVA_THEME, w, h)}</g>
+      <g class="ftr-loki">{_footer_inner("ftr_loki", "ftr", LOKI_THEME, w, h)}</g>
+      {hyper_glitch_overlay("ftr", w, h, rx=10)}
     </g>
   </g>
 </svg>"""

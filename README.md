@@ -1,11 +1,11 @@
 <!-- ═══════════════════════ 1. TVA EMPLOYEE & VARIANT BANNER ═══════════════════════ -->
 <div align="center">
-  <img src="./assets/tva-banner.svg?v=19" width="100%" alt="Time Variance Authority — Employee & Variant Registry — Ayush Chatterjee">
+  <img src="./assets/tva-banner.svg?v=20" width="100%" alt="Time Variance Authority — Employee & Variant Registry — Ayush Chatterjee">
 </div>
 
 <!-- ═══════════════ 2. TVA EMPLOYEE ID CARD + TEMPAD EQUIPMENT (1200px UNIFIED) ═══════════════ -->
 <div align="center">
-  <img src="./assets/tva-id-stack.svg?v=19" width="100%" alt="Official TVA Employee Identification Card & TemPad Equipment Loadout — Ayush Chatterjee">
+  <img src="./assets/tva-id-stack.svg?v=20" width="100%" alt="Official TVA Employee Identification Card & TemPad Equipment Loadout — Ayush Chatterjee">
 </div>
 
 <!-- ═══════════════════════ 3. TEMPAD UPLINKS ═══════════════════════ -->
@@ -20,7 +20,7 @@
 <!-- ═══════════════════════ 4. MISS MINUTES TEMPORAL ADVISORY ═══════════════════════ -->
 <div align="center">
   <br>
-  <img src="./assets/miss-minutes.svg?v=19" width="100%" alt="Miss Minutes — TVA Temporal Advisory AI">
+  <img src="./assets/miss-minutes.svg?v=20" width="100%" alt="Miss Minutes — TVA Temporal Advisory AI">
 </div>
 
 <!-- ═══════════════════════ 5. ASSIGNED CASE FILES (2x2 EDGE-TO-EDGE GRID) ═══════════════════════ -->
@@ -30,16 +30,16 @@
   <br><br>
 </div>
 <div align="center">
-  <a href="https://github.com/chatterjeeayush0007/NER-SHIELD"><img src="./assets/project-nershield.svg?v=19" width="49.9%" alt="NER-SHIELD — AI Landslide Risk & Road-Network Bypass"></a><a href="https://github.com/sayanm24/BriefReady"><img src="./assets/project-briefready.svg?v=19" width="49.9%" alt="BriefReady — AI Client Brief Extractor & Trust Check (Collab)"></a>
+  <a href="https://github.com/chatterjeeayush0007/NER-SHIELD"><img src="./assets/project-nershield.svg?v=20" width="49.9%" alt="NER-SHIELD — AI Landslide Risk & Road-Network Bypass"></a><a href="https://github.com/sayanm24/BriefReady"><img src="./assets/project-briefready.svg?v=20" width="49.9%" alt="BriefReady — AI Client Brief Extractor & Trust Check (Collab)"></a>
 </div>
 <div align="center">
-  <a href="https://github.com/chatterjeeayush0007/VibeSync"><img src="./assets/project-vibesync.svg?v=19" width="49.9%" alt="VibeSync — Browser Virtual DJ Controller & Mixer"></a><a href="https://github.com/chatterjeeayush0007/Pehra"><img src="./assets/project-pehra.svg?v=19" width="49.9%" alt="Pehra — Autonomous Zero-Touch Transit Distress App"></a>
+  <a href="https://github.com/chatterjeeayush0007/VibeSync"><img src="./assets/project-vibesync.svg?v=20" width="49.9%" alt="VibeSync — Browser Virtual DJ Controller & Mixer"></a><a href="https://github.com/chatterjeeayush0007/Pehra"><img src="./assets/project-pehra.svg?v=20" width="49.9%" alt="Pehra — Autonomous Zero-Touch Transit Distress App"></a>
 </div>
 
 <!-- ═══════════ 6. EMPLOYEE PERFORMANCE & LANGUAGES (1200px UNIFIED) ═══════════ -->
 <div align="center">
   <br>
-  <img src="./assets/tva-telemetry.svg?v=19" width="100%" alt="TVA Employee Performance Log & Authorized Timeline Languages">
+  <img src="./assets/tva-telemetry.svg?v=20" width="100%" alt="TVA Employee Performance Log & Authorized Timeline Languages">
 </div>
 
 <!-- ═══════════ 7. CHRONO-PRUNER (AYUSH SNAKE ANIMATION) ═══════════ -->
@@ -47,11 +47,11 @@
   <br>
   <img src="https://img.shields.io/badge/CHRONO_PRUNER-TEMPORAL_ACTIVITY-E86A17?style=for-the-badge&labelColor=110C08" alt="Chrono-Pruner Temporal Activity">
   <br><br>
-  <img src="./assets/tva-snake.svg?v=19" width="100%" alt="TVA Chrono-Pruner snake pruning the board to spell AYUSH">
+  <img src="./assets/tva-snake.svg?v=20" width="100%" alt="TVA Chrono-Pruner snake pruning the board to spell AYUSH">
 </div>
 
 <!-- ═══════════════════════ 8. TVA EMPLOYEE DOSSIER FOOTER ═══════════════════════ -->
 <div align="center">
   <br>
-  <img src="./assets/tva-footer.svg?v=19" width="100%" alt="Time Variance Authority — For All Time. Always. — Ayush Chatterjee">
+  <img src="./assets/tva-footer.svg?v=20" width="100%" alt="Time Variance Authority — For All Time. Always. — Ayush Chatterjee">
 </div>
