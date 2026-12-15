@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates TVA Orange-Panel Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs."""
+"""Generates semi-transparent, orange-gridded TVA Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs."""
 
 import html
 import json
@@ -12,10 +12,11 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# TVA Vintage Orange Panel & Loki Emerald Palette
-PANEL_TOP = "#C84B11"
-PANEL_BOT = "#5E1D05"
-PANEL_INSET = "#1F0A03"
+# Translucent Tangerine-Orange Grid & Loki Emerald Palette
+PANEL_TOP = "#EA580C"
+PANEL_MID = "#B43E09"
+PANEL_BOT = "#451604"
+PANEL_INSET = "#1A0802"
 BORDER = "#FB923C"
 BORDER_DIM = "#9A3412"
 TVA_ORANGE = "#FF7A1A"
@@ -106,12 +107,25 @@ def esc(val: object) -> str:
 def common_defs(prefix: str) -> str:
     return f"""
   <defs>
-    <pattern id="{prefix}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <!-- Fine 20px Orange Blueprint Sub-Grid -->
+    <pattern id="{prefix}_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="{TVA_AMBER}" stroke-width="0.65" stroke-opacity="0.24"/>
     </pattern>
+    <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
+    <pattern id="{prefix}_grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#{prefix}_subgrid)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="{TVA_GOLD}" stroke-width="0.95" stroke-opacity="0.28"/>
+      <circle cx="0" cy="0" r="1.4" fill="{TVA_GOLD}" fill-opacity="0.42"/>
+    </pattern>
+    <!-- Subtle CRT Scanlines -->
+    <pattern id="{prefix}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="{prefix}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{PANEL_TOP}"/>
-      <stop offset="100%" stop-color="{PANEL_BOT}"/>
+      <stop offset="0%" stop-color="{PANEL_TOP}" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="{PANEL_MID}" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="{PANEL_BOT}" stop-opacity="0.78"/>
     </linearGradient>
     <linearGradient id="{prefix}_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{TVA_AMBER}"/>
@@ -127,6 +141,13 @@ def common_defs(prefix: str) -> str:
       </feMerge>
     </filter>
   </defs>"""
+
+
+def panel_backdrop(prefix: str, w: int, h: int, rx: int = 12, stroke: str = BORDER) -> str:
+    return f"""
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_bg)" stroke="{stroke}" stroke-width="2"/>
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_grid)"/>
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_scan)"/>"""
 
 
 def corner_brackets(w: int, h: int, pad: int = 8, length: int = 16) -> str:
@@ -148,7 +169,7 @@ def build_banner() -> str:
         by = 126 - bh
         col = LOKI_GLOW if i in (3, 6) else TVA_GOLD
         bars.append(
-            f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.9"/>'
+            f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.92"/>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
@@ -160,20 +181,19 @@ def build_banner() -> str:
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
   </style>
 
-  <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_scan)"/>
+  {panel_backdrop("bnr", w, h, rx=12)}
   <rect x="2" y="2" width="{w - 4}" height="6" rx="3" fill="url(#bnr_stripe)"/>
   {corner_brackets(w, h, pad=10)}
 
   <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-  <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_INSET}" fill-opacity="0.85" stroke="{LOKI_GLOW}" stroke-width="1"/>
+  <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_INSET}" fill-opacity="0.72" stroke="{LOKI_GLOW}" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="{LOKI_GLOW}" class="blink"/>
   <text x="946" y="36.5" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
   <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{BORDER}" stroke-width="1" opacity="0.7"/>
 
   <!-- Right-Side Temporal Telemetry Box -->
-  <rect x="812" y="64" width="351" height="74" rx="6" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="812" y="64" width="351" height="74" rx="6" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}" stroke-width="1.2"/>
   <line x1="1028" y1="72" x2="1028" y2="130" stroke="{BORDER_DIM}" stroke-width="1"/>
   <text x="826" y="83" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
   <text x="1014" y="83" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11" font-weight="700">99.98%</text>
@@ -187,7 +207,7 @@ def build_banner() -> str:
   <!-- Sacred Timeline + Loki Emerald Variant Branch -->
   <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{CREAM}" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"/>
   <text x="1042" y="181" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700" opacity="0.9">REDLINE THRESHOLD</text>
-  <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{PANEL_INSET}" stroke-width="5" opacity="0.55"/>
+  <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{PANEL_INSET}" stroke-width="5" opacity="0.5"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{CREAM}" stroke-width="1.4" class="pulse"/>
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{LOKI_GLOW}" stroke-width="2.2" class="pulse"/>
@@ -205,7 +225,7 @@ def build_banner() -> str:
 
 
 def build_dossier() -> str:
-    """Renders an orange TVA Employee Identification Card with Loki Variant crest."""
+    """Renders a translucent orange-gridded TVA Employee ID Card with Loki Variant crest."""
     w, h = 380, 360
     rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),
@@ -219,7 +239,7 @@ def build_dossier() -> str:
         row_svg.append(
             f'<text x="26" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
             f'<text x="{w - 26}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
-            f'<line x1="26" y1="{y + 8}" x2="{w - 26}" y2="{y + 8}" stroke="{BORDER}" stroke-width="1" opacity="0.45"/>'
+            f'<line x1="26" y1="{y + 8}" x2="{w - 26}" y2="{y + 8}" stroke="{BORDER}" stroke-width="1" opacity="0.55"/>'
         )
         y += 25
 
@@ -235,39 +255,38 @@ def build_dossier() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("dos")}
-  <rect width="{w}" height="{h}" rx="14" fill="url(#dos_bg)" stroke="{TVA_GOLD}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="14" fill="url(#dos_scan)"/>
+  {panel_backdrop("dos", w, h, rx=14, stroke=TVA_GOLD)}
 
   <!-- Lanyard Punch-Hole Slot -->
-  <rect x="148" y="12" width="84" height="12" rx="6" fill="#0D0A07" stroke="{BORDER}" stroke-width="1.5"/>
+  <rect x="148" y="12" width="84" height="12" rx="6" fill="#0D0A07" fill-opacity="0.85" stroke="{BORDER}" stroke-width="1.5"/>
 
   <!-- Official TVA ID Card Header Band -->
-  <rect x="20" y="34" width="340" height="28" rx="4" fill="{PANEL_INSET}"/>
+  <rect x="20" y="34" width="340" height="28" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78"/>
   <text x="190" y="52" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
   <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
-  <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" stroke="{LOKI_GLOW}" stroke-width="1.6"/>
+  <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.72" stroke="{LOKI_GLOW}" stroke-width="1.6"/>
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
   <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.3" stroke="{LOKI_GLOW}" stroke-width="1.4"/>
   <text x="67" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-  <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1"/>
+  <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.82" stroke="{TVA_GOLD}" stroke-width="1"/>
   <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
 
   <!-- Right Employee Credentials -->
   <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
   <text x="124" y="109" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-  <rect x="124" y="119" width="166" height="21" rx="3" fill="{PANEL_INSET}" stroke="{LOKI_GLOW}" stroke-width="1.1"/>
+  <rect x="124" y="119" width="166" height="21" rx="3" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{LOKI_GLOW}" stroke-width="1.1"/>
   <text x="207" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
   <text x="124" y="161" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
 
-  <line x1="24" y1="179" x2="{w - 24}" y2="179" stroke="{BORDER}" stroke-width="1.2"/>
+  <line x1="24" y1="179" x2="{w - 24}" y2="179" stroke="{BORDER}" stroke-width="1.2" opacity="0.75"/>
 
   {''.join(row_svg)}
 
   {''.join(barcode_svg)}
   <g transform="translate(324, 314) rotate(-8)">
-    <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" stroke="{TVA_GOLD}" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{TVA_GOLD}" stroke-width="1.6" stroke-dasharray="3 2"/>
     <circle cx="0" cy="0" r="18" fill="none" stroke="{BORDER}" stroke-width="1"/>
     <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
     <text x="0" y="8" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
@@ -283,7 +302,7 @@ def build_tech_stack() -> str:
     y = 90
     for category, items in STACK_ROWS:
         blocks.append(
-            f'<rect x="28" y="{y - 16}" width="146" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.86" stroke="{BORDER}"/>'
+            f'<rect x="28" y="{y - 16}" width="146" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.72" stroke="{BORDER}"/>'
             f'<rect x="34" y="{y - 7}" width="6" height="14" rx="1" fill="{TVA_GOLD}"/>'
             f'<text x="48" y="{y + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{esc(category)}</text>'
         )
@@ -291,7 +310,7 @@ def build_tech_stack() -> str:
         for item in items:
             pill_w = max(84, len(item) * 8.4 + 24)
             blocks.append(
-                f'<rect x="{x}" y="{y - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_AMBER}" stroke-opacity="0.8" stroke-width="1.1"/>'
+                f'<rect x="{x}" y="{y - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.66" stroke="{TVA_AMBER}" stroke-opacity="0.8" stroke-width="1.1"/>'
                 f'<text x="{x + pill_w / 2:.1f}" y="{y + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12">{esc(item)}</text>'
             )
             x += pill_w + 10
@@ -299,8 +318,7 @@ def build_tech_stack() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("stk")}
-  <rect width="{w}" height="{h}" rx="14" fill="url(#stk_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="14" fill="url(#stk_scan)"/>
+  {panel_backdrop("stk", w, h, rx=14)}
   {corner_brackets(w, h)}
 
   <text x="28" y="40" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
@@ -310,7 +328,7 @@ def build_tech_stack() -> str:
   {''.join(blocks)}
 
   <!-- Right-Side TemPad Subsystem Status Module -->
-  <rect x="656" y="74" width="96" height="154" rx="6" fill="{PANEL_INSET}" fill-opacity="0.85" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="656" y="74" width="96" height="154" rx="6" fill="{PANEL_INSET}" fill-opacity="0.7" stroke="{BORDER}" stroke-width="1.2"/>
   <text x="704" y="93" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1">SYS.CORE</text>
   <line x1="666" y1="101" x2="742" y2="101" stroke="{BORDER_DIM}" stroke-width="1"/>
   <text x="704" y="122" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
@@ -366,12 +384,11 @@ def build_miss_minutes() -> str:
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
   </style>
 
-  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_scan)"/>
+  {panel_backdrop("mm", w, h, rx=12)}
   {corner_brackets(w, h, pad=8, length=14)}
 
-  <!-- Dark Contrast Aura Behind Miss Minutes so she pops on the orange panel -->
-  <circle cx="105" cy="80" r="62" fill="{PANEL_INSET}" fill-opacity="0.85" stroke="{TVA_GOLD}" stroke-width="1.5"/>
+  <!-- Smoked-Glass Aura Behind Miss Minutes -->
+  <circle cx="105" cy="80" r="62" fill="{PANEL_INSET}" fill-opacity="0.72" stroke="{TVA_GOLD}" stroke-width="1.5"/>
 
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
@@ -430,13 +447,11 @@ def build_miss_minutes() -> str:
     <circle cx="105" cy="76" r="3.4" fill="{TVA_GOLD}" stroke="#18120C" stroke-width="1.4"/>
   </g>
 
-  <polygon points="184,78 202,66 202,90" fill="{PANEL_INSET}" stroke="{TVA_GOLD}" stroke-width="1.5"/>
-  <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_INSET}" fill-opacity="0.86" stroke="{TVA_GOLD}" stroke-width="1.5"/>
-  <line x1="201" y1="78" x2="201" y2="67" stroke="{PANEL_INSET}" stroke-width="2.5"/>
-  <line x1="201" y1="78" x2="201" y2="89" stroke="{PANEL_INSET}" stroke-width="2.5"/>
+  <polygon points="184,78 202,66 202,90" fill="{PANEL_INSET}" fill-opacity="0.72" stroke="{TVA_GOLD}" stroke-width="1.5"/>
+  <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_INSET}" fill-opacity="0.7" stroke="{TVA_GOLD}" stroke-width="1.5"/>
 
   <text x="222" y="45" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
-  <rect x="938" y="29" width="214" height="22" rx="4" fill="#120501" stroke="{LOKI_GLOW}" stroke-width="1"/>
+  <rect x="938" y="29" width="214" height="22" rx="4" fill="#120501" fill-opacity="0.82" stroke="{LOKI_GLOW}" stroke-width="1"/>
   <circle cx="954" cy="40" r="4" fill="{LOKI_GLOW}" class="mm-blink"/>
   <text x="966" y="44" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">ADVISORY FEED: ONLINE</text>
   <line x1="222" y1="56" x2="1152" y2="56" stroke="{BORDER_DIM}" stroke-width="1"/>
@@ -507,17 +522,21 @@ def build_chrono_pruner_snake() -> str:
 
             if (r, c) in lit_cells:
                 cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="{BORDER_DIM}" stroke-width="0.8">'
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.82" stroke="{BORDER_DIM}" stroke-width="0.8">'
                     f'<animate attributeName="fill" values="{base_col};{base_col};#FFFFFF;{TVA_GOLD};{TVA_GOLD};{base_col}" '
                     f'keyTimes="0;{t_before:.4f};{t_hit:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
+                    f'<animate attributeName="fill-opacity" values="0.82;0.82;0.96;0.96;0.82" '
+                    f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'<animate attributeName="stroke" values="{BORDER_DIM};{BORDER_DIM};{CREAM};{CREAM};{BORDER_DIM}" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             else:
                 cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="#2B0E04" stroke-width="0.6">'
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" fill-opacity="0.78" stroke="#2B0E04" stroke-width="0.6">'
                     f'<animate attributeName="fill" values="{base_col};{base_col};{PANEL_INSET};{PANEL_INSET};{base_col}" '
+                    f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
+                    f'<animate attributeName="fill-opacity" values="0.78;0.78;0.52;0.52;0.78" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
@@ -548,15 +567,14 @@ def build_chrono_pruner_snake() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("snk")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_scan)"/>
+  {panel_backdrop("snk", w, h, rx=12)}
   {corner_brackets(w, h, pad=8, length=14)}
 
   <text x="30" y="30" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
   <text x="{w - 30}" y="30" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">PRUNING BRANCHED CELLS...</text>
 
   <!-- Left Flanking Telemetry Sidebar -->
-  <rect x="28" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.85" stroke="{BORDER}"/>
+  <rect x="28" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}"/>
   <text x="82" y="69" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PRUNE CHARGE</text>
   <line x1="38" y1="77" x2="126" y2="77" stroke="{BORDER_DIM}"/>
   <text x="82" y="102" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="18" font-weight="700">100%</text>
@@ -566,7 +584,7 @@ def build_chrono_pruner_snake() -> str:
   <text x="82" y="179" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">ACTIVE</text>
 
   <!-- Right Flanking Telemetry Sidebar -->
-  <rect x="1064" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.85" stroke="{BORDER}"/>
+  <rect x="1064" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}"/>
   <text x="1118" y="69" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">TARGET SIG</text>
   <line x1="1074" y1="77" x2="1162" y2="77" stroke="{BORDER_DIM}"/>
   <text x="1118" y="104" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="16" font-weight="700">AYUSH</text>
@@ -582,7 +600,7 @@ def build_chrono_pruner_snake() -> str:
   </g>
 
   <text x="30" y="224" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
-  <rect x="130" y="214" width="12" height="12" rx="2" fill="{PANEL_INSET}" stroke="{BORDER}"/>
+  <rect x="130" y="214" width="12" height="12" rx="2" fill="{PANEL_INSET}" fill-opacity="0.7" stroke="{BORDER}"/>
   <rect x="148" y="214" width="12" height="12" rx="2" fill="#163B2C" stroke="{BORDER}"/>
   <rect x="166" y="214" width="12" height="12" rx="2" fill="{TVA_AMBER}"/>
   <rect x="184" y="214" width="12" height="12" rx="2" fill="{TVA_GOLD}"/>
@@ -599,24 +617,23 @@ def build_project_card(proj: dict, idx: int) -> str:
     for tag in proj["tags"]:
         tw = max(72, len(tag) * 7.8 + 22)
         tags_svg.append(
-            f'<rect x="{x}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{BORDER}"/>'
+            f'<rect x="{x}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}"/>'
             f'<text x="{x + tw / 2:.1f}" y="183" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
         )
         x += tw + 9
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs(prefix)}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#{prefix}_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#{prefix}_scan)"/>
+  {panel_backdrop(prefix, w, h, rx=12)}
   {corner_brackets(w, h)}
 
   <text x="26" y="34" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4">{esc(proj["case"])}</text>
-  <rect x="{w - 158}" y="18" width="132" height="22" rx="3" fill="{PANEL_INSET}" fill-opacity="0.88" stroke="{proj['status_color']}" stroke-width="1.1"/>
+  <rect x="{w - 158}" y="18" width="132" height="22" rx="3" fill="{PANEL_INSET}" fill-opacity="0.76" stroke="{proj['status_color']}" stroke-width="1.1"/>
   <text x="{w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
   <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER}" stroke-width="1" opacity="0.7"/>
 
   <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{BORDER}" stroke-width="1.1"/>
+  <rect x="438" y="60" width="116" height="92" rx="6" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}" stroke-width="1.1"/>
   <text x="496" y="77" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
   <text x="496" y="93" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
   <line x1="448" y1="104" x2="544" y2="104" stroke="{BORDER_DIM}" stroke-width="1"/>
@@ -733,7 +750,7 @@ def build_stats_svg(stats: dict) -> str:
     coords = [(26, 68), (300, 68), (26, 136), (300, 136)]
     for (label, val), (x, y) in zip(metrics, coords):
         cards.append(
-            f'<rect x="{x}" y="{y}" width="254" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{BORDER}"/>'
+            f'<rect x="{x}" y="{y}" width="254" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}"/>'
             f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{TVA_GOLD}"/>'
             f'<text x="{x + 16}" y="{y + 22}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
             f'<text x="{x + 238}" y="{y + 38}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
@@ -741,8 +758,7 @@ def build_stats_svg(stats: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("st")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#st_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#st_scan)"/>
+  {panel_backdrop("st", w, h, rx=12)}
   {corner_brackets(w, h)}
 
   <text x="26" y="36" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
@@ -769,7 +785,7 @@ def build_langs_svg(lang_map: dict) -> str:
         color = bar_colors[idx % len(bar_colors)]
         rows.append(
             f'<text x="26" y="{y + 12}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{esc(name[:14])}</text>'
-            f'<rect x="160" y="{y}" width="320" height="14" rx="3" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{BORDER}"/>'
+            f'<rect x="160" y="{y}" width="320" height="14" rx="3" fill="{PANEL_INSET}" fill-opacity="0.68" stroke="{BORDER}"/>'
             f'<rect x="160" y="{y}" width="{bar_w:.1f}" height="14" rx="3" fill="{color}"/>'
             f'<text x="{w - 26}" y="{y + 12}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12">{pct:.1f}%</text>'
         )
@@ -777,8 +793,7 @@ def build_langs_svg(lang_map: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("lg")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#lg_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#lg_scan)"/>
+  {panel_backdrop("lg", w, h, rx=12)}
   {corner_brackets(w, h)}
 
   <text x="26" y="36" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
@@ -793,8 +808,7 @@ def build_footer() -> str:
     w, h = 1200, 96
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("ftr")}
-  <rect width="{w}" height="{h}" rx="10" fill="url(#ftr_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="10" fill="url(#ftr_scan)"/>
+  {panel_backdrop("ftr", w, h, rx=10)}
   {corner_brackets(w, h, pad=6, length=12)}
   <line x1="48" y1="48" x2="360" y2="48" stroke="{BORDER}" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
   <line x1="840" y1="48" x2="1152" y2="48" stroke="{BORDER}" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>

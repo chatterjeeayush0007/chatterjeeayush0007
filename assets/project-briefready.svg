@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="100%">
   
   <defs>
-    <pattern id="p2_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <!-- Fine 20px Orange Blueprint Sub-Grid -->
+    <pattern id="p2_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.65" stroke-opacity="0.24"/>
     </pattern>
+    <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
+    <pattern id="p2_grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#p2_subgrid)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="0.95" stroke-opacity="0.28"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.42"/>
+    </pattern>
+    <!-- Subtle CRT Scanlines -->
+    <pattern id="p2_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="p2_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C84B11"/>
-      <stop offset="100%" stop-color="#5E1D05"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.78"/>
     </linearGradient>
     <linearGradient id="p2_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -22,7 +35,9 @@
       </feMerge>
     </filter>
   </defs>
+  
   <rect width="580" height="220" rx="12" fill="url(#p2_bg)" stroke="#FB923C" stroke-width="2"/>
+  <rect width="580" height="220" rx="12" fill="url(#p2_grid)"/>
   <rect width="580" height="220" rx="12" fill="url(#p2_scan)"/>
   
   <g stroke="#FDE047" stroke-width="2" fill="none" opacity="0.92">
@@ -33,12 +48,12 @@
   </g>
 
   <text x="26" y="34" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">CASE FILE // TVA-02</text>
-  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1F0A03" fill-opacity="0.88" stroke="#FDBA74" stroke-width="1.1"/>
+  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1A0802" fill-opacity="0.76" stroke="#FDBA74" stroke-width="1.1"/>
   <text x="488" y="33" text-anchor="middle" fill="#FDBA74" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">COLLAB BUILD</text>
   <line x1="26" y1="48" x2="554" y2="48" stroke="#FB923C" stroke-width="1" opacity="0.7"/>
 
   <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C" stroke-width="1.1"/>
+  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C" stroke-width="1.1"/>
   <text x="496" y="77" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="9">PIPELINE</text>
   <text x="496" y="93" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">LLM + RULES</text>
   <line x1="448" y1="104" x2="544" y2="104" stroke="#9A3412" stroke-width="1"/>
@@ -49,5 +64,5 @@
   <text x="26" y="118" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Backend &amp; Trust Check turning vague client</text>
   <text x="26" y="140" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">messages into briefs (Collab w/ @sayanm24).</text>
 
-  <rect x="26" y="166" width="72" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="62.0" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="168.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="289.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#1F0A03" fill-opacity="0.82" stroke="#FB923C"/><text x="384.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
+  <rect x="26" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="62.0" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="168.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="289.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="384.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
 </svg>

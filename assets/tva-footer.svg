@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="100%">
   
   <defs>
-    <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <!-- Fine 20px Orange Blueprint Sub-Grid -->
+    <pattern id="ftr_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.65" stroke-opacity="0.24"/>
     </pattern>
+    <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
+    <pattern id="ftr_grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#ftr_subgrid)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="0.95" stroke-opacity="0.28"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.42"/>
+    </pattern>
+    <!-- Subtle CRT Scanlines -->
+    <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="ftr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C84B11"/>
-      <stop offset="100%" stop-color="#5E1D05"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.78"/>
     </linearGradient>
     <linearGradient id="ftr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -22,7 +35,9 @@
       </feMerge>
     </filter>
   </defs>
+  
   <rect width="1200" height="96" rx="10" fill="url(#ftr_bg)" stroke="#FB923C" stroke-width="2"/>
+  <rect width="1200" height="96" rx="10" fill="url(#ftr_grid)"/>
   <rect width="1200" height="96" rx="10" fill="url(#ftr_scan)"/>
   
   <g stroke="#FDE047" stroke-width="2" fill="none" opacity="0.92">
