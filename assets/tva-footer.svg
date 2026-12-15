@@ -41,7 +41,7 @@
     
     .ftr-unfold {
       transform-origin: 600.0px 48.0px;
-      animation: ftrSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+      animation: ftrSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
     }
     @keyframes ftrSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -50,7 +50,7 @@
     }
     .ftr-jolt {
       transform-origin: 600.0px 48.0px;
-      animation: ftrPanelJolt 13.8s steps(1, end) 0.44s infinite;
+      animation: ftrPanelJolt 14.0s steps(1, end) 0.56s infinite;
     }
     @keyframes ftrPanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -63,21 +63,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .ftr-scan {
-      animation: ftrScanSweep 17.0s linear 1.04s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: ftrScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes ftrScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(1260px); opacity: 0.92; }
-      79%, 100% { transform: translateX(1260px); opacity: 0; }
+      0% { transform: translateX(-165px); opacity: 0; }
+      0.20% { opacity: 0.92; }
+      75.80% { opacity: 0.92; }
+      76.00%, 100% { transform: translateX(1200px); opacity: 0; }
     }
-    .ftr-g1 { opacity: 0; animation: ftrTearA 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-g2 { opacity: 0; animation: ftrTearB 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-g3 { opacity: 0; animation: ftrTearC 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-g4 { opacity: 0; animation: ftrTearD 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-flash { opacity: 0; animation: ftrGlitchFlash 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-tg-green { opacity: 0; animation: ftrTextG 13.8s steps(1, end) 0.44s infinite; }
-    .ftr-tg-red { opacity: 0; animation: ftrTextR 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-g1 { opacity: 0; animation: ftrTearA 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-g2 { opacity: 0; animation: ftrTearB 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-g3 { opacity: 0; animation: ftrTearC 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-g4 { opacity: 0; animation: ftrTearD 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-flash { opacity: 0; animation: ftrGlitchFlash 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-tg-green { opacity: 0; animation: ftrTextG 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-tg-red { opacity: 0; animation: ftrTextR 14.0s steps(1, end) 0.56s infinite; }
     @keyframes ftrTearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -159,9 +161,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#ftr_boxclip_1200_96)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="ftr-scan" x="0" y="0" width="165" height="96" fill="url(#ftr_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="ftr-flash" x="0" y="0" width="1200" height="96" fill="#34D399"/>
     <rect class="ftr-g1" x="12" y="17" width="696" height="7" fill="#34D399"/>
     <rect class="ftr-g1" x="552" y="27" width="528" height="4" fill="#FF7A1A"/>

@@ -41,7 +41,7 @@
     
     .p3-unfold {
       transform-origin: 592.0px 110.0px;
-      animation: p3SideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+      animation: p3SideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
     }
     @keyframes p3SideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -50,7 +50,7 @@
     }
     .p3-jolt {
       transform-origin: 296.0px 110.0px;
-      animation: p3PanelJolt 15.5s steps(1, end) 0.38s infinite;
+      animation: p3PanelJolt 14.0s steps(1, end) 0.32s infinite;
     }
     @keyframes p3PanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -63,21 +63,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .p3-scan {
-      animation: p3ScanSweep 18.3s linear 0.98s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: p3ScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes p3ScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(652px); opacity: 0.92; }
-      79%, 100% { transform: translateX(652px); opacity: 0; }
+      0% { transform: translateX(-165px); opacity: 0; }
+      0.20% { opacity: 0.92; }
+      37.80% { opacity: 0.92; }
+      38.00%, 100% { transform: translateX(592px); opacity: 0; }
     }
-    .p3-g1 { opacity: 0; animation: p3TearA 15.5s steps(1, end) 0.38s infinite; }
-    .p3-g2 { opacity: 0; animation: p3TearB 15.5s steps(1, end) 0.38s infinite; }
-    .p3-g3 { opacity: 0; animation: p3TearC 15.5s steps(1, end) 0.38s infinite; }
-    .p3-g4 { opacity: 0; animation: p3TearD 15.5s steps(1, end) 0.38s infinite; }
-    .p3-flash { opacity: 0; animation: p3GlitchFlash 15.5s steps(1, end) 0.38s infinite; }
-    .p3-tg-green { opacity: 0; animation: p3TextG 15.5s steps(1, end) 0.38s infinite; }
-    .p3-tg-red { opacity: 0; animation: p3TextR 15.5s steps(1, end) 0.38s infinite; }
+    .p3-g1 { opacity: 0; animation: p3TearA 14.0s steps(1, end) 0.32s infinite; }
+    .p3-g2 { opacity: 0; animation: p3TearB 14.0s steps(1, end) 0.32s infinite; }
+    .p3-g3 { opacity: 0; animation: p3TearC 14.0s steps(1, end) 0.32s infinite; }
+    .p3-g4 { opacity: 0; animation: p3TearD 14.0s steps(1, end) 0.32s infinite; }
+    .p3-flash { opacity: 0; animation: p3GlitchFlash 14.0s steps(1, end) 0.32s infinite; }
+    .p3-tg-green { opacity: 0; animation: p3TextG 14.0s steps(1, end) 0.32s infinite; }
+    .p3-tg-red { opacity: 0; animation: p3TextR 14.0s steps(1, end) 0.32s infinite; }
     @keyframes p3TearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -174,9 +176,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#p3_boxclip_592_220)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="p3-scan" x="0" y="0" width="165" height="220" fill="url(#p3_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="p3-flash" x="0" y="0" width="592" height="220" fill="#34D399"/>
     <rect class="p3-g1" x="12" y="39" width="343" height="7" fill="#34D399"/>
     <rect class="p3-g1" x="272" y="49" width="260" height="4" fill="#FF7A1A"/>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates pixel-aligned 1200px TVA Prompt Engineer SVGs with slow sideways scanner & aggressive low-frequency Loki glitches."""
+"""Generates 1200px TVA Prompt Engineer SVGs with synced top-to-bottom glitches and chained side-by-side scanners."""
 
 import html
 import json
@@ -11,6 +11,13 @@ from datetime import datetime, timezone
 USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+
+# Master Sync Clocks (identical periods keep all SVG panels permanently locked)
+SCAN_PERIOD = 16.0   # Slow sideways scanner loop (seconds)
+SCAN_DELAY = 1.50    # Shared start offset after initial boot unfold
+SCAN_ACTIVE_END = 76.0  # Active scan % of cycle (remaining 24% is quiet pause)
+BEAM_W = 165
+GLITCH_PERIOD = 14.0  # Low-frequency master clock for top-to-bottom surge
 
 # Dark Translucent Glass + Sparse Orange Gridlines + Loki Glitch Palette
 BG_TOP = "#140F0B"
@@ -150,16 +157,31 @@ def tva_anim_css(
     h: int,
     origin_x: float,
     boot_delay: float = 0.0,
-    scan_period: float = 16.0,
-    glitch_period: float = 13.0,
+    glitch_delay: float = 0.0,
+    scan_start_pct: float = 0.0,
+    scan_end_pct: float = SCAN_ACTIVE_END,
 ) -> str:
-    """CSS animations: sideways boot unfold, slow continuous scanner sweep, and rare aggressive Loki time-slip glitch."""
+    """CSS animations: sideways unfold, chained slow scanner handoff, and synced top-to-bottom aggressive glitch."""
     oy = h / 2
     cx = w / 2
+
+    if scan_start_pct <= 0.0:
+        scan_keyframes = f"""
+      0% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
+      0.20% {{ opacity: 0.92; }}
+      {scan_end_pct - 0.20:.2f}% {{ opacity: 0.92; }}
+      {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
+    else:
+        scan_keyframes = f"""
+      0%, {scan_start_pct:.2f}% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
+      {scan_start_pct + 0.20:.2f}% {{ opacity: 0.92; }}
+      {scan_end_pct - 0.20:.2f}% {{ opacity: 0.92; }}
+      {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
+
     return f"""
     .{prefix}-unfold {{
       transform-origin: {origin_x:.1f}px {oy:.1f}px;
-      animation: {prefix}SideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
+      animation: {prefix}SideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
     }}
     @keyframes {prefix}SideOpen {{
       0% {{ transform: scaleX(0.02); opacity: 0.15; }}
@@ -168,7 +190,7 @@ def tva_anim_css(
     }}
     .{prefix}-jolt {{
       transform-origin: {cx:.1f}px {oy:.1f}px;
-      animation: {prefix}PanelJolt {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite;
+      animation: {prefix}PanelJolt {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite;
     }}
     @keyframes {prefix}PanelJolt {{
       0%, 93.4%, 99.6%, 100% {{ transform: translate(0px, 0px) skewX(0deg); }}
@@ -181,21 +203,19 @@ def tva_anim_css(
       98.4% {{ transform: translate(-4px, 1px) skewX(-1.5deg); }}
     }}
     .{prefix}-scan {{
-      animation: {prefix}ScanSweep {scan_period:.1f}s linear {boot_delay + 0.6:.2f}s infinite;
+      transform: translateX(-{BEAM_W}px);
+      opacity: 0;
+      animation: {prefix}ScanSweep {SCAN_PERIOD:.1f}s linear {SCAN_DELAY:.2f}s infinite;
     }}
-    @keyframes {prefix}ScanSweep {{
-      0% {{ transform: translateX(-190px); opacity: 0; }}
-      5% {{ opacity: 0.92; }}
-      74% {{ transform: translateX({w + 60}px); opacity: 0.92; }}
-      79%, 100% {{ transform: translateX({w + 60}px); opacity: 0; }}
+    @keyframes {prefix}ScanSweep {{{scan_keyframes}
     }}
-    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-g4 {{ opacity: 0; animation: {prefix}TearD {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-flash {{ opacity: 0; animation: {prefix}GlitchFlash {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
-    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
+    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g4 {{ opacity: 0; animation: {prefix}TearD {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-flash {{ opacity: 0; animation: {prefix}GlitchFlash {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
     @keyframes {prefix}TearA {{
       0%, 93.4%, 99.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
       93.7% {{ opacity: 0.95; transform: translateX(-48px); }}
@@ -265,9 +285,7 @@ def panel_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
     </clipPath>
   </defs>
   <g clip-path="url(#{clip_id})" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
-    <rect class="{prefix}-scan" x="0" y="0" width="165" height="{h}" fill="url(#{prefix}_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
+    <rect class="{prefix}-scan" x="0" y="0" width="{BEAM_W}" height="{h}" fill="url(#{prefix}_sweep)"/>
     <rect class="{prefix}-flash" x="0" y="0" width="{w}" height="{h}" fill="{LOKI_GLOW}"/>
     <rect class="{prefix}-g1" x="12" y="{y1}" width="{int(w * 0.58)}" height="7" fill="{LOKI_GLOW}"/>
     <rect class="{prefix}-g1" x="{int(w * 0.46)}" y="{y1 + 10}" width="{int(w * 0.44)}" height="4" fill="{TVA_ORANGE}"/>
@@ -316,7 +334,7 @@ def build_banner() -> str:
     .blink {{ animation: blinkAnim 2.0s steps(2, start) infinite; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -220; }} }}
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.0, scan_period=15.0, glitch_period=12.0)}
+    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.0, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="bnr-unfold">
@@ -350,7 +368,6 @@ def build_banner() -> str:
       <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
       <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-      <!-- Main Identity with Aggressive Chromatic Glitch -->
       <text class="bnr-tg-green" x="38" y="106" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text class="bnr-tg-red" x="38" y="106" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
@@ -366,9 +383,14 @@ def build_banner() -> str:
 
 
 def build_id_and_stack() -> str:
-    """Combines TVA Employee ID Card (390px) + TemPad Equipment Loadout (794px) into one exact 1200px row."""
+    """Combines TVA ID Card (390px) + TemPad Loadout (794px) with chained left-to-right scanner handoff."""
     total_w, h = 1200, 360
     lw, rw, gap = 390, 794, 16
+
+    # Proportional scanner split so speed is identical across both cards (left ends -> right starts)
+    d_left = lw + BEAM_W
+    d_right = rw + BEAM_W
+    split_pct = round(SCAN_ACTIVE_END * (d_left / (d_left + d_right)), 2)
 
     id_rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),
@@ -427,8 +449,8 @@ def build_id_and_stack() -> str:
   {common_defs("idl")}
   {common_defs("idr")}
   <style>
-    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.12, scan_period=16.5, glitch_period=13.2)}
-    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.12, scan_period=17.5, glitch_period=14.4)}
+    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.12, glitch_delay=0.08, scan_start_pct=0.0, scan_end_pct=split_pct)}
+    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.12, glitch_delay=0.08, scan_start_pct=split_pct, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD -->
@@ -511,7 +533,7 @@ def build_id_and_stack() -> str:
 
 
 def build_miss_minutes() -> str:
-    """Renders an animated Miss Minutes TVA retro clock mascot with slow sideways scan & rare aggressive glitch."""
+    """Renders an animated Miss Minutes TVA retro clock mascot synced to the master glitch & scan clocks."""
     w, h = 1200, 156
     eq_bars = []
     eq_specs = [
@@ -548,7 +570,7 @@ def build_miss_minutes() -> str:
   <style>
     .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.20, scan_period=18.0, glitch_period=14.8)}
+    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.20, glitch_delay=0.16, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="mm-unfold">
@@ -638,14 +660,18 @@ def build_miss_minutes() -> str:
 
 
 def build_project_card(proj: dict, idx: int) -> str:
-    """Renders a 600px half-width project card unfolding outward from the center seam with slow scan & rare aggressive glitch."""
+    """Renders a 600px half-width project card; left cards hand off scanner directly to right cards at 38%."""
     svg_w = 600
     card_w, card_h = 592, 220
     is_left = idx in (1, 3)
     x_off = 0 if is_left else 8
     svg_h = 228 if idx in (1, 2) else 220
     origin_x = card_w if is_left else 0
-    delay = 0.25 if idx in (1, 2) else 0.38
+    boot_delay = 0.25 if idx in (1, 2) else 0.36
+    glitch_delay = 0.24 if idx in (1, 2) else 0.32
+    half_scan = SCAN_ACTIVE_END / 2.0  # 38.0%
+    scan_start = 0.0 if is_left else half_scan
+    scan_end = half_scan if is_left else SCAN_ACTIVE_END
     prefix = f"p{idx}"
 
     tags_svg = []
@@ -661,7 +687,7 @@ def build_project_card(proj: dict, idx: int) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">
   {common_defs(prefix)}
   <style>
-    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=delay, scan_period=15.0 + idx * 1.1, glitch_period=12.2 + idx * 1.1)}
+    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=boot_delay, glitch_delay=glitch_delay, scan_start_pct=scan_start, scan_end_pct=scan_end)}
   </style>
 
   <g transform="translate({x_off}, 0)">
@@ -786,9 +812,10 @@ def fetch_github_telemetry() -> dict:
 
 
 def build_telemetry_row(stats: dict) -> str:
-    """Combines Performance Log (592px) + Authorized Languages (592px) into one exact 1200px row."""
+    """Combines Performance Log (592px) + Languages (592px) with chained left-to-right scanner handoff."""
     total_w, h = 1200, 232
     cw, gap = 592, 16
+    half_scan = SCAN_ACTIVE_END / 2.0  # 38.0%
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
     metrics = [
@@ -830,8 +857,8 @@ def build_telemetry_row(stats: dict) -> str:
   {common_defs("tl")}
   {common_defs("tr")}
   <style>
-    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.32, scan_period=16.0, glitch_period=13.5)}
-    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.32, scan_period=17.4, glitch_period=14.6)}
+    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.32, glitch_delay=0.40, scan_start_pct=0.0, scan_end_pct=half_scan)}
+    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.32, glitch_delay=0.40, scan_start_pct=half_scan, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
@@ -875,7 +902,7 @@ def build_telemetry_row(stats: dict) -> str:
 
 
 def build_chrono_pruner_snake() -> str:
-    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, with slow sideways scan & rare aggressive glitch."""
+    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, synced to the master clocks."""
     w, h = 1200, 240
     cols, rows = 39, 7
     cell, gap = 18, 5
@@ -976,7 +1003,7 @@ def build_chrono_pruner_snake() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("snk")}
   <style>
-    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.38, scan_period=19.0, glitch_period=15.5)}
+    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.38, glitch_delay=0.48, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="snk-unfold">
@@ -1030,7 +1057,7 @@ def build_footer() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("ftr")}
   <style>
-    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.44, scan_period=17.0, glitch_period=13.8)}
+    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.44, glitch_delay=0.56, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="ftr-unfold">

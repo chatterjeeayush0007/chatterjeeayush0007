@@ -50,7 +50,7 @@
     
     .mm-unfold {
       transform-origin: 600.0px 78.0px;
-      animation: mmSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
+      animation: mmSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
     }
     @keyframes mmSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -59,7 +59,7 @@
     }
     .mm-jolt {
       transform-origin: 600.0px 78.0px;
-      animation: mmPanelJolt 14.8s steps(1, end) 0.20s infinite;
+      animation: mmPanelJolt 14.0s steps(1, end) 0.16s infinite;
     }
     @keyframes mmPanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -72,21 +72,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .mm-scan {
-      animation: mmScanSweep 18.0s linear 0.80s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: mmScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes mmScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(1260px); opacity: 0.92; }
-      79%, 100% { transform: translateX(1260px); opacity: 0; }
+      0% { transform: translateX(-165px); opacity: 0; }
+      0.20% { opacity: 0.92; }
+      75.80% { opacity: 0.92; }
+      76.00%, 100% { transform: translateX(1200px); opacity: 0; }
     }
-    .mm-g1 { opacity: 0; animation: mmTearA 14.8s steps(1, end) 0.20s infinite; }
-    .mm-g2 { opacity: 0; animation: mmTearB 14.8s steps(1, end) 0.20s infinite; }
-    .mm-g3 { opacity: 0; animation: mmTearC 14.8s steps(1, end) 0.20s infinite; }
-    .mm-g4 { opacity: 0; animation: mmTearD 14.8s steps(1, end) 0.20s infinite; }
-    .mm-flash { opacity: 0; animation: mmGlitchFlash 14.8s steps(1, end) 0.20s infinite; }
-    .mm-tg-green { opacity: 0; animation: mmTextG 14.8s steps(1, end) 0.20s infinite; }
-    .mm-tg-red { opacity: 0; animation: mmTextR 14.8s steps(1, end) 0.20s infinite; }
+    .mm-g1 { opacity: 0; animation: mmTearA 14.0s steps(1, end) 0.16s infinite; }
+    .mm-g2 { opacity: 0; animation: mmTearB 14.0s steps(1, end) 0.16s infinite; }
+    .mm-g3 { opacity: 0; animation: mmTearC 14.0s steps(1, end) 0.16s infinite; }
+    .mm-g4 { opacity: 0; animation: mmTearD 14.0s steps(1, end) 0.16s infinite; }
+    .mm-flash { opacity: 0; animation: mmGlitchFlash 14.0s steps(1, end) 0.16s infinite; }
+    .mm-tg-green { opacity: 0; animation: mmTextG 14.0s steps(1, end) 0.16s infinite; }
+    .mm-tg-red { opacity: 0; animation: mmTextR 14.0s steps(1, end) 0.16s infinite; }
     @keyframes mmTearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -238,9 +240,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#mm_boxclip_1200_156)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="mm-scan" x="0" y="0" width="165" height="156" fill="url(#mm_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="mm-flash" x="0" y="0" width="1200" height="156" fill="#34D399"/>
     <rect class="mm-g1" x="12" y="28" width="696" height="7" fill="#34D399"/>
     <rect class="mm-g1" x="552" y="38" width="528" height="4" fill="#FF7A1A"/>

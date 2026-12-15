@@ -79,7 +79,7 @@
     
     .tl-unfold {
       transform-origin: 592.0px 116.0px;
-      animation: tlSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+      animation: tlSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
     }
     @keyframes tlSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -88,7 +88,7 @@
     }
     .tl-jolt {
       transform-origin: 296.0px 116.0px;
-      animation: tlPanelJolt 13.5s steps(1, end) 0.32s infinite;
+      animation: tlPanelJolt 14.0s steps(1, end) 0.40s infinite;
     }
     @keyframes tlPanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -101,21 +101,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .tl-scan {
-      animation: tlScanSweep 16.0s linear 0.92s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: tlScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes tlScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(652px); opacity: 0.92; }
-      79%, 100% { transform: translateX(652px); opacity: 0; }
+      0% { transform: translateX(-165px); opacity: 0; }
+      0.20% { opacity: 0.92; }
+      37.80% { opacity: 0.92; }
+      38.00%, 100% { transform: translateX(592px); opacity: 0; }
     }
-    .tl-g1 { opacity: 0; animation: tlTearA 13.5s steps(1, end) 0.32s infinite; }
-    .tl-g2 { opacity: 0; animation: tlTearB 13.5s steps(1, end) 0.32s infinite; }
-    .tl-g3 { opacity: 0; animation: tlTearC 13.5s steps(1, end) 0.32s infinite; }
-    .tl-g4 { opacity: 0; animation: tlTearD 13.5s steps(1, end) 0.32s infinite; }
-    .tl-flash { opacity: 0; animation: tlGlitchFlash 13.5s steps(1, end) 0.32s infinite; }
-    .tl-tg-green { opacity: 0; animation: tlTextG 13.5s steps(1, end) 0.32s infinite; }
-    .tl-tg-red { opacity: 0; animation: tlTextR 13.5s steps(1, end) 0.32s infinite; }
+    .tl-g1 { opacity: 0; animation: tlTearA 14.0s steps(1, end) 0.40s infinite; }
+    .tl-g2 { opacity: 0; animation: tlTearB 14.0s steps(1, end) 0.40s infinite; }
+    .tl-g3 { opacity: 0; animation: tlTearC 14.0s steps(1, end) 0.40s infinite; }
+    .tl-g4 { opacity: 0; animation: tlTearD 14.0s steps(1, end) 0.40s infinite; }
+    .tl-flash { opacity: 0; animation: tlGlitchFlash 14.0s steps(1, end) 0.40s infinite; }
+    .tl-tg-green { opacity: 0; animation: tlTextG 14.0s steps(1, end) 0.40s infinite; }
+    .tl-tg-red { opacity: 0; animation: tlTextR 14.0s steps(1, end) 0.40s infinite; }
     @keyframes tlTearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -172,7 +174,7 @@
     
     .tr-unfold {
       transform-origin: 0.0px 116.0px;
-      animation: trSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+      animation: trSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
     }
     @keyframes trSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -181,7 +183,7 @@
     }
     .tr-jolt {
       transform-origin: 296.0px 116.0px;
-      animation: trPanelJolt 14.6s steps(1, end) 0.32s infinite;
+      animation: trPanelJolt 14.0s steps(1, end) 0.40s infinite;
     }
     @keyframes trPanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -194,21 +196,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .tr-scan {
-      animation: trScanSweep 17.4s linear 0.92s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: trScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes trScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(652px); opacity: 0.92; }
-      79%, 100% { transform: translateX(652px); opacity: 0; }
+      0%, 38.00% { transform: translateX(-165px); opacity: 0; }
+      38.20% { opacity: 0.92; }
+      75.80% { opacity: 0.92; }
+      76.00%, 100% { transform: translateX(592px); opacity: 0; }
     }
-    .tr-g1 { opacity: 0; animation: trTearA 14.6s steps(1, end) 0.32s infinite; }
-    .tr-g2 { opacity: 0; animation: trTearB 14.6s steps(1, end) 0.32s infinite; }
-    .tr-g3 { opacity: 0; animation: trTearC 14.6s steps(1, end) 0.32s infinite; }
-    .tr-g4 { opacity: 0; animation: trTearD 14.6s steps(1, end) 0.32s infinite; }
-    .tr-flash { opacity: 0; animation: trGlitchFlash 14.6s steps(1, end) 0.32s infinite; }
-    .tr-tg-green { opacity: 0; animation: trTextG 14.6s steps(1, end) 0.32s infinite; }
-    .tr-tg-red { opacity: 0; animation: trTextR 14.6s steps(1, end) 0.32s infinite; }
+    .tr-g1 { opacity: 0; animation: trTearA 14.0s steps(1, end) 0.40s infinite; }
+    .tr-g2 { opacity: 0; animation: trTearB 14.0s steps(1, end) 0.40s infinite; }
+    .tr-g3 { opacity: 0; animation: trTearC 14.0s steps(1, end) 0.40s infinite; }
+    .tr-g4 { opacity: 0; animation: trTearD 14.0s steps(1, end) 0.40s infinite; }
+    .tr-flash { opacity: 0; animation: trGlitchFlash 14.0s steps(1, end) 0.40s infinite; }
+    .tr-tg-green { opacity: 0; animation: trTextG 14.0s steps(1, end) 0.40s infinite; }
+    .tr-tg-red { opacity: 0; animation: trTextR 14.0s steps(1, end) 0.40s infinite; }
     @keyframes trTearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -294,9 +298,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#tl_boxclip_592_232)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="tl-scan" x="0" y="0" width="165" height="232" fill="url(#tl_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="tl-flash" x="0" y="0" width="592" height="232" fill="#34D399"/>
     <rect class="tl-g1" x="12" y="41" width="343" height="7" fill="#34D399"/>
     <rect class="tl-g1" x="272" y="51" width="260" height="4" fill="#FF7A1A"/>
@@ -341,9 +343,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#tr_boxclip_592_232)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="tr-scan" x="0" y="0" width="165" height="232" fill="url(#tr_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="tr-flash" x="0" y="0" width="592" height="232" fill="#34D399"/>
     <rect class="tr-g1" x="12" y="41" width="343" height="7" fill="#34D399"/>
     <rect class="tr-g1" x="272" y="51" width="260" height="4" fill="#FF7A1A"/>

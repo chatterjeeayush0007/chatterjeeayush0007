@@ -41,7 +41,7 @@
     
     .snk-unfold {
       transform-origin: 600.0px 120.0px;
-      animation: snkSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+      animation: snkSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
     }
     @keyframes snkSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -50,7 +50,7 @@
     }
     .snk-jolt {
       transform-origin: 600.0px 120.0px;
-      animation: snkPanelJolt 15.5s steps(1, end) 0.38s infinite;
+      animation: snkPanelJolt 14.0s steps(1, end) 0.48s infinite;
     }
     @keyframes snkPanelJolt {
       0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
@@ -63,21 +63,23 @@
       98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .snk-scan {
-      animation: snkScanSweep 19.0s linear 0.98s infinite;
+      transform: translateX(-165px);
+      opacity: 0;
+      animation: snkScanSweep 16.0s linear 1.50s infinite;
     }
     @keyframes snkScanSweep {
-      0% { transform: translateX(-190px); opacity: 0; }
-      5% { opacity: 0.92; }
-      74% { transform: translateX(1260px); opacity: 0.92; }
-      79%, 100% { transform: translateX(1260px); opacity: 0; }
+      0% { transform: translateX(-165px); opacity: 0; }
+      0.20% { opacity: 0.92; }
+      75.80% { opacity: 0.92; }
+      76.00%, 100% { transform: translateX(1200px); opacity: 0; }
     }
-    .snk-g1 { opacity: 0; animation: snkTearA 15.5s steps(1, end) 0.38s infinite; }
-    .snk-g2 { opacity: 0; animation: snkTearB 15.5s steps(1, end) 0.38s infinite; }
-    .snk-g3 { opacity: 0; animation: snkTearC 15.5s steps(1, end) 0.38s infinite; }
-    .snk-g4 { opacity: 0; animation: snkTearD 15.5s steps(1, end) 0.38s infinite; }
-    .snk-flash { opacity: 0; animation: snkGlitchFlash 15.5s steps(1, end) 0.38s infinite; }
-    .snk-tg-green { opacity: 0; animation: snkTextG 15.5s steps(1, end) 0.38s infinite; }
-    .snk-tg-red { opacity: 0; animation: snkTextR 15.5s steps(1, end) 0.38s infinite; }
+    .snk-g1 { opacity: 0; animation: snkTearA 14.0s steps(1, end) 0.48s infinite; }
+    .snk-g2 { opacity: 0; animation: snkTearB 14.0s steps(1, end) 0.48s infinite; }
+    .snk-g3 { opacity: 0; animation: snkTearC 14.0s steps(1, end) 0.48s infinite; }
+    .snk-g4 { opacity: 0; animation: snkTearD 14.0s steps(1, end) 0.48s infinite; }
+    .snk-flash { opacity: 0; animation: snkGlitchFlash 14.0s steps(1, end) 0.48s infinite; }
+    .snk-tg-green { opacity: 0; animation: snkTextG 14.0s steps(1, end) 0.48s infinite; }
+    .snk-tg-red { opacity: 0; animation: snkTextR 14.0s steps(1, end) 0.48s infinite; }
     @keyframes snkTearA {
       0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
       93.7% { opacity: 0.95; transform: translateX(-48px); }
@@ -189,9 +191,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#snk_boxclip_1200_240)" pointer-events="none">
-    <!-- Slow Sideways Holographic Scanner -->
     <rect class="snk-scan" x="0" y="0" width="165" height="240" fill="url(#snk_sweep)"/>
-    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
     <rect class="snk-flash" x="0" y="0" width="1200" height="240" fill="#34D399"/>
     <rect class="snk-g1" x="12" y="43" width="696" height="7" fill="#34D399"/>
     <rect class="snk-g1" x="552" y="53" width="528" height="4" fill="#FF7A1A"/>
