@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 230" width="100%">
   
   <defs>
-    <pattern id="lg_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25"/>
+    <pattern id="lg_grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#5C4026" stroke-width="0.7" stroke-opacity="0.26"/>
+      <circle cx="0" cy="0" r="1" fill="#E86A17" fill-opacity="0.22"/>
     </pattern>
-    <linearGradient id="lg_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#18120C"/>
+    <pattern id="lg_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <radialGradient id="lg_bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#2B1D11"/>
+      <stop offset="58%" stop-color="#17100A"/>
       <stop offset="100%" stop-color="#0D0A07"/>
-    </linearGradient>
+    </radialGradient>
     <linearGradient id="lg_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B84A14"/>
       <stop offset="35%" stop-color="#E86A17"/>
@@ -22,10 +27,12 @@
       </feMerge>
     </filter>
   </defs>
-  <rect width="580" height="230" rx="12" fill="url(#lg_bg)" stroke="#543B24" stroke-width="2"/>
+  
+  <rect width="580" height="230" rx="12" fill="url(#lg_bg)" stroke="#5C4026" stroke-width="2"/>
+  <rect width="580" height="230" rx="12" fill="url(#lg_grid)"/>
   <rect width="580" height="230" rx="12" fill="url(#lg_scan)"/>
   
-  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
+  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.9">
     <path d="M 8 24 L 8 8 L 24 8"/>
     <path d="M 556 8 L 572 8 L 572 24"/>
     <path d="M 8 206 L 8 222 L 24 222"/>
@@ -33,8 +40,17 @@
   </g>
 
   <text x="26" y="36" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
-  <text x="554" y="36" text-anchor="end" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
-  <line x1="26" y1="48" x2="554" y2="48" stroke="#543B24" stroke-width="1"/>
+  
+  <g transform="translate(398.0, 30.0)" opacity="0.95">
+    <circle cx="0" cy="0" r="13.0" fill="#0D0A07" fill-opacity="0.72" stroke="#E86A17" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="11.2" fill="none" stroke="#F5B027" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
+    <line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(0)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(30)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(60)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(90)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(120)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(150)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(180)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(210)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(240)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(270)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(300)"/><line x1="0" y1="-12.0" x2="0" y2="-10.1" stroke="#F5B027" stroke-width="1.0" transform="rotate(330)"/>
+    <rect x="-9.0" y="-5.5" width="17.9" height="10.9" rx="2.1" fill="#B84A14" fill-opacity="0.45" stroke="#E86A17" stroke-width="1.2"/>
+    <text x="0" y="2.0" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="7.3" font-weight="900" letter-spacing="1.2">TVA</text>
+    <text x="0" y="8.7" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="5.5" font-weight="700" letter-spacing="0.8">AUTHORITY</text>
+  </g>
+  <text x="554" y="36" text-anchor="end" fill="#B39D82" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
+  <line x1="26" y1="48" x2="554" y2="48" stroke="#5C4026" stroke-width="1"/>
 
-  <text x="26" y="86" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="320" height="14" rx="3" fill="#221911" stroke="#543B24"/><rect x="160" y="74" width="183.3" height="14" rx="3" fill="#E86A17"/><text x="554" y="86" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">57.3%</text><text x="26" y="114" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="320" height="14" rx="3" fill="#221911" stroke="#543B24"/><rect x="160" y="102" width="70.3" height="14" rx="3" fill="#F5B027"/><text x="554" y="114" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">22.0%</text><text x="26" y="142" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">HTML</text><rect x="160" y="130" width="320" height="14" rx="3" fill="#221911" stroke="#543B24"/><rect x="160" y="130" width="47.7" height="14" rx="3" fill="#2D9B6E"/><text x="554" y="142" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">14.9%</text><text x="26" y="170" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">CSS</text><rect x="160" y="158" width="320" height="14" rx="3" fill="#221911" stroke="#543B24"/><rect x="160" y="158" width="17.5" height="14" rx="3" fill="#B84A14"/><text x="554" y="170" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">5.5%</text><text x="26" y="198" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">TypeScript</text><rect x="160" y="186" width="320" height="14" rx="3" fill="#221911" stroke="#543B24"/><rect x="160" y="186" width="8.0" height="14" rx="3" fill="#D97706"/><text x="554" y="198" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">0.4%</text>
+  <text x="26" y="86" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="320" height="14" rx="3" fill="#241A11" stroke="#5C4026"/><rect x="160" y="74" width="192.0" height="14" rx="3" fill="#E86A17"/><text x="554" y="86" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="320" height="14" rx="3" fill="#241A11" stroke="#5C4026"/><rect x="160" y="102" width="128.0" height="14" rx="3" fill="#F5B027"/><text x="554" y="114" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
 </svg>

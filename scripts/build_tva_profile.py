@@ -12,19 +12,20 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# TVA Employee Card & Loki Dark Palette
-BG = "#0D0A07"
-PANEL = "#18120C"
-PANEL_ALT = "#221911"
-BORDER = "#543B24"
+# TVA Employee Card & Loki Warm CRT Palette
+BG_EDGE = "#0D0A07"
+BG_MID = "#17100A"
+BG_GLOW = "#2B1D11"
+PANEL_ALT = "#241A11"
+BORDER = "#5C4026"
 TVA_ORANGE = "#E86A17"
 TVA_GOLD = "#F5B027"
 TVA_RUST = "#B84A14"
 LOKI_GREEN = "#2D9B6E"
 LOKI_GLOW = "#34D399"
 REDLINE = "#EF4444"
-CREAM = "#F2E6D0"
-MUTED = "#A9947A"
+CREAM = "#F4E8D4"
+MUTED = "#B39D82"
 
 FONT_MONO = "'Consolas', 'Courier New', monospace"
 FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -36,8 +37,8 @@ PROJECTS = [
         "status": "SACRED BUILD",
         "status_color": TVA_GOLD,
         "title": "NER-SHIELD",
-        "line1": "AI-powered landslide risk prediction & road-network",
-        "line2": "bypass routing engine for India's North Eastern Region.",
+        "line1": "AI landslide risk prediction & road-network",
+        "line2": "bypass routing for India's North East.",
         "tags": ["FastAPI", "Random Forest", "NetworkX", "React"],
     },
     {
@@ -46,8 +47,8 @@ PROJECTS = [
         "status": "COLLAB BUILD",
         "status_color": TVA_ORANGE,
         "title": "BRIEFREADY",
-        "line1": "Backend & Trust Check pipeline turning messy client",
-        "line2": "messages into verified briefs (Collab w/ @sayanm24).",
+        "line1": "Backend & Trust Check turning vague client",
+        "line2": "messages into briefs (Collab w/ @sayanm24).",
         "tags": ["Python", "AI Extraction", "PostgreSQL", "Redis"],
     },
     {
@@ -56,8 +57,8 @@ PROJECTS = [
         "status": "VARIANT NEXUS",
         "status_color": LOKI_GLOW,
         "title": "VIBESYNC",
-        "line1": "Browser-based virtual DJ controller & mixer with dual",
-        "line2": "audio routing, YouTube Music extraction & AI mood picks.",
+        "line1": "Browser virtual DJ mixer with dual audio",
+        "line2": "routing, YouTube audio & AI mood picks.",
         "tags": ["Web Audio API", "YouTube Audio", "React", "AI Mood"],
     },
     {
@@ -66,8 +67,8 @@ PROJECTS = [
         "status": "DEPLOYED",
         "status_color": REDLINE,
         "title": "PEHRA",
-        "line1": "Autonomous zero-touch transit distress web app using",
-        "line2": "Web Audio frequency detection & ERSS 112 decoy screens.",
+        "line1": "Zero-touch transit distress web app with",
+        "line2": "Web Audio detection & ERSS 112 decoy UI.",
         "tags": ["Web Audio API", "React", "Netlify", "Zero-Touch"],
     },
 ]
@@ -87,13 +88,18 @@ def esc(val: object) -> str:
 def common_defs(prefix: str) -> str:
     return f"""
   <defs>
-    <pattern id="{prefix}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25"/>
+    <pattern id="{prefix}_grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="{BORDER}" stroke-width="0.7" stroke-opacity="0.26"/>
+      <circle cx="0" cy="0" r="1" fill="{TVA_ORANGE}" fill-opacity="0.22"/>
     </pattern>
-    <linearGradient id="{prefix}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{PANEL}"/>
-      <stop offset="100%" stop-color="{BG}"/>
-    </linearGradient>
+    <pattern id="{prefix}_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <radialGradient id="{prefix}_bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="{BG_GLOW}"/>
+      <stop offset="58%" stop-color="{BG_MID}"/>
+      <stop offset="100%" stop-color="{BG_EDGE}"/>
+    </radialGradient>
     <linearGradient id="{prefix}_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{TVA_RUST}"/>
       <stop offset="35%" stop-color="{TVA_ORANGE}"/>
@@ -110,13 +116,44 @@ def common_defs(prefix: str) -> str:
   </defs>"""
 
 
+def panel_backdrop(prefix: str, w: int, h: int, rx: int = 12, stroke: str = BORDER) -> str:
+    return f"""
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_bg)" stroke="{stroke}" stroke-width="2"/>
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_grid)"/>
+  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_scan)"/>"""
+
+
 def corner_brackets(w: int, h: int, pad: int = 8, length: int = 16) -> str:
     return f"""
-  <g stroke="{TVA_ORANGE}" stroke-width="2" fill="none" opacity="0.88">
+  <g stroke="{TVA_ORANGE}" stroke-width="2" fill="none" opacity="0.9">
     <path d="M {pad} {pad + length} L {pad} {pad} L {pad + length} {pad}"/>
     <path d="M {w - pad - length} {pad} L {w - pad} {pad} L {w - pad} {pad + length}"/>
     <path d="M {pad} {h - pad - length} L {pad} {h - pad} L {pad + length} {h - pad}"/>
     <path d="M {w - pad - length} {h - pad} L {w - pad} {h - pad} L {w - pad} {h - pad - length}"/>
+  </g>"""
+
+
+def tva_emblem(cx: float, cy: float, r: float = 38, opacity: float = 0.92) -> str:
+    """Renders an official TVA circular dial & block-letter crest with zero text overlap."""
+    box_w = r * 1.38
+    box_h = r * 0.84
+    font_sz = r * 0.56
+    sub_sz = max(5.5, r * 0.16)
+    ticks = []
+    for deg in range(0, 360, 30):
+        ticks.append(
+            f'<line x1="0" y1="{-r * 0.92:.1f}" x2="0" y2="{-r * 0.78:.1f}" '
+            f'stroke="{TVA_GOLD}" stroke-width="{max(1.0, r * 0.04):.1f}" '
+            f'transform="rotate({deg})"/>'
+        )
+    return f"""
+  <g transform="translate({cx:.1f}, {cy:.1f})" opacity="{opacity}">
+    <circle cx="0" cy="0" r="{r:.1f}" fill="{BG_EDGE}" fill-opacity="0.72" stroke="{TVA_ORANGE}" stroke-width="{max(1.3, r * 0.05):.1f}"/>
+    <circle cx="0" cy="0" r="{r * 0.86:.1f}" fill="none" stroke="{TVA_GOLD}" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
+    {''.join(ticks)}
+    <rect x="{-box_w / 2:.1f}" y="{-box_h / 2:.1f}" width="{box_w:.1f}" height="{box_h:.1f}" rx="{r * 0.16:.1f}" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="{max(1.2, r * 0.045):.1f}"/>
+    <text x="0" y="{font_sz * 0.28:.1f}" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="{font_sz:.1f}" font-weight="900" letter-spacing="1.2">TVA</text>
+    <text x="0" y="{r * 0.67:.1f}" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="{sub_sz:.1f}" font-weight="700" letter-spacing="0.8">AUTHORITY</text>
   </g>"""
 
 
@@ -131,28 +168,34 @@ def build_banner() -> str:
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
   </style>
 
-  <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_scan)"/>
+  {panel_backdrop("bnr", w, h, rx=12)}
   <rect x="2" y="2" width="{w - 4}" height="6" rx="3" fill="url(#bnr_stripe)"/>
   {corner_brackets(w, h, pad=10)}
 
+  <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
   <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_ALT}" stroke="{LOKI_GREEN}" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="{LOKI_GLOW}" class="blink"/>
   <text x="946" y="36.5" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
   <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{BORDER}" stroke-width="1"/>
 
-  <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{REDLINE}" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
-  <text x="1042" y="181" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
+  <!-- Dedicated Right-Bay TVA Emblem (Zero Overlap) -->
+  {tva_emblem(1055, 112, r=44, opacity=0.95)}
+
+  <!-- Sacred Timeline + Loki Emerald Variant Branch -->
+  <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{REDLINE}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+  <text x="1042" y="181" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="10" opacity="0.9">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="{TVA_GOLD}" stroke-width="1.4" class="pulse"/>
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="{LOKI_GLOW}" stroke-width="2" opacity="0.9" class="pulse"/>
   <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
+  <!-- Main Identity -->
   <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
+  <!-- Footer Strip -->
   <text x="38" y="222" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="{w - 38}" y="222" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>"""
@@ -173,7 +216,7 @@ def build_dossier() -> str:
         row_svg.append(
             f'<text x="26" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
             f'<text x="{w - 26}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
-            f'<line x1="26" y1="{y + 8}" x2="{w - 26}" y2="{y + 8}" stroke="{BORDER}" stroke-width="1" opacity="0.5"/>'
+            f'<line x1="26" y1="{y + 8}" x2="{w - 26}" y2="{y + 8}" stroke="{BORDER}" stroke-width="1" opacity="0.55"/>'
         )
         y += 25
 
@@ -183,33 +226,37 @@ def build_dossier() -> str:
     for i, bw in enumerate(bar_widths):
         if i % 2 == 0:
             barcode_svg.append(
-                f'<rect x="{bx}" y="302" width="{bw * 2}" height="24" fill="{CREAM}" opacity="0.82"/>'
+                f'<rect x="{bx}" y="302" width="{bw * 2}" height="24" fill="{CREAM}" opacity="0.85"/>'
             )
         bx += bw * 2 + 2
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("dos")}
-  <rect width="{w}" height="{h}" rx="14" fill="url(#dos_bg)" stroke="{TVA_ORANGE}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="14" fill="url(#dos_scan)"/>
+  {panel_backdrop("dos", w, h, rx=14, stroke=TVA_ORANGE)}
 
-  <rect x="148" y="12" width="84" height="12" rx="6" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+  <!-- Lanyard Punch-Hole Slot -->
+  <rect x="148" y="12" width="84" height="12" rx="6" fill="{BG_EDGE}" stroke="{BORDER}" stroke-width="1.5"/>
 
+  <!-- Official TVA ID Card Header Band -->
   <rect x="20" y="34" width="340" height="28" rx="4" fill="{TVA_ORANGE}"/>
-  <text x="190" y="52" text-anchor="middle" fill="{BG}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
+  <text x="190" y="52" text-anchor="middle" fill="{BG_EDGE}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
+  <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
   <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_ALT}" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
   <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
   <text x="67" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-  <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.35" stroke="{TVA_ORANGE}" stroke-width="1"/>
+  <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
   <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
 
+  <!-- Right Employee Credentials + Non-Overlapping TVA Seal -->
   <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
   <text x="124" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-  <rect x="124" y="119" width="166" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}" stroke-width="1"/>
-  <text x="207" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
+  <rect x="124" y="119" width="162" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}" stroke-width="1"/>
+  <text x="205" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
   <text x="124" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+  {tva_emblem(326, 143, r=24, opacity=0.95)}
 
   <line x1="24" y1="179" x2="{w - 24}" y2="179" stroke="{BORDER}" stroke-width="1.2"/>
 
@@ -218,7 +265,7 @@ def build_dossier() -> str:
   {''.join(barcode_svg)}
   <g transform="translate(324, 314) rotate(-8)">
     <circle cx="0" cy="0" r="23" fill="none" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
-    <circle cx="0" cy="0" r="18" fill="{TVA_ORANGE}" fill-opacity="0.14" stroke="{TVA_GOLD}" stroke-width="1"/>
+    <circle cx="0" cy="0" r="18" fill="{TVA_ORANGE}" fill-opacity="0.18" stroke="{TVA_GOLD}" stroke-width="1"/>
     <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
     <text x="0" y="8" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
   </g>
@@ -241,7 +288,7 @@ def build_tech_stack() -> str:
         for item in items:
             pill_w = max(84, len(item) * 8.4 + 24)
             blocks.append(
-                f'<rect x="{x}" y="{y - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-opacity="0.7" stroke-width="1.1"/>'
+                f'<rect x="{x}" y="{y - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
                 f'<text x="{x + pill_w / 2:.1f}" y="{y + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12">{esc(item)}</text>'
             )
             x += pill_w + 10
@@ -249,8 +296,7 @@ def build_tech_stack() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("stk")}
-  <rect width="{w}" height="{h}" rx="14" fill="url(#stk_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="14" fill="url(#stk_scan)"/>
+  {panel_backdrop("stk", w, h, rx=14)}
   {corner_brackets(w, h)}
 
   <text x="28" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
@@ -258,6 +304,9 @@ def build_tech_stack() -> str:
   <line x1="28" y1="54" x2="{w - 28}" y2="54" stroke="{BORDER}" stroke-width="1"/>
 
   {''.join(blocks)}
+
+  <!-- Dedicated Right-Bay TVA Emblem (Zero Overlap with Pills) -->
+  {tva_emblem(702, 178, r=42, opacity=0.92)}
 
   <line x1="28" y1="316" x2="{w - 28}" y2="316" stroke="{BORDER}" stroke-width="1"/>
   <text x="28" y="338" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
@@ -282,8 +331,7 @@ def build_miss_minutes() -> str:
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
   </style>
 
-  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_scan)"/>
+  {panel_backdrop("mm", w, h, rx=12)}
   {corner_brackets(w, h, pad=8, length=14)}
 
   <g>
@@ -344,18 +392,21 @@ def build_miss_minutes() -> str:
   </g>
 
   <polygon points="184,78 202,66 202,90" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
-  <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
+  <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_ALT}" fill-opacity="0.92" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
   <line x1="201" y1="78" x2="201" y2="67" stroke="{PANEL_ALT}" stroke-width="2.5"/>
   <line x1="201" y1="78" x2="201" y2="89" stroke="{PANEL_ALT}" stroke-width="2.5"/>
 
   <text x="222" y="45" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
-  <rect x="938" y="29" width="214" height="22" rx="4" fill="{BG}" stroke="{LOKI_GREEN}" stroke-width="1"/>
+  <rect x="938" y="29" width="214" height="22" rx="4" fill="{BG_EDGE}" stroke="{LOKI_GREEN}" stroke-width="1"/>
   <circle cx="954" cy="40" r="4" fill="{LOKI_GLOW}" class="mm-blink"/>
   <text x="966" y="44" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">ADVISORY FEED: ONLINE</text>
   <line x1="222" y1="56" x2="1152" y2="56" stroke="{BORDER}" stroke-width="1"/>
 
-  <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="20" font-weight="800" letter-spacing="0.6">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
+  <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
   <text x="222" y="116" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
+
+  <!-- Right-Side TVA Seal Inside Speech Terminal (Zero Overlap) -->
+  {tva_emblem(1108, 96, r=28, opacity=0.92)}
 </svg>"""
 
 
@@ -364,72 +415,29 @@ def build_chrono_pruner_snake() -> str:
     w, h = 1200, 240
     cols, rows = 39, 7
     cell, gap = 18, 5
-    pitch = cell + gap  # 23px
-    grid_w = cols * pitch - gap  # 892px
-    start_x = (w - grid_w) // 2  # 154px
+    pitch = cell + gap
+    grid_w = cols * pitch - gap
+    start_x = (w - grid_w) // 2
     start_y = 48
 
-    # 5x7 pixel-matrix bitmaps for A-Y-U-S-H
     letters = {
-        "A": [
-            ".###.",
-            "#...#",
-            "#...#",
-            "#####",
-            "#...#",
-            "#...#",
-            "#...#",
-        ],
-        "Y": [
-            "#...#",
-            "#...#",
-            ".#.#.",
-            "..#..",
-            "..#..",
-            "..#..",
-            "..#..",
-        ],
-        "U": [
-            "#...#",
-            "#...#",
-            "#...#",
-            "#...#",
-            "#...#",
-            "#...#",
-            ".###.",
-        ],
-        "S": [
-            ".####",
-            "#....",
-            "#....",
-            ".###.",
-            "....#",
-            "....#",
-            "####.",
-        ],
-        "H": [
-            "#...#",
-            "#...#",
-            "#...#",
-            "#####",
-            "#...#",
-            "#...#",
-            "#...#",
-        ],
+        "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+        "Y": ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+        "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+        "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+        "H": ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
     }
 
     lit_cells = set()
-    word = "AYUSH"
     col_offset = 3
-    for ch in word:
+    for ch in "AYUSH":
         bitmap = letters[ch]
         for r in range(7):
             for dc in range(5):
                 if bitmap[r][dc] == "#":
                     lit_cells.add((r, col_offset + dc))
-        col_offset += 7  # 5 cols + 2 spacer cols
+        col_offset += 7
 
-    # Serpentine traversal order across all 39x7 cells (every step is 23px)
     path_coords = []
     step_index = {}
     for c in range(cols):
@@ -440,12 +448,11 @@ def build_chrono_pruner_snake() -> str:
             cy = start_y + r * pitch + cell / 2
             path_coords.append((cx, cy))
 
-    total_steps = len(path_coords) - 1  # 272
-    sweep_end = 0.72  # 72% of 12s cycle = 8.64s sweep, followed by 3.36s hold
+    total_steps = len(path_coords) - 1
+    sweep_end = 0.72
     dur = "12s"
 
-    # Initial varied contribution shades before snake prunes the board
-    unpruned_palette = ["#2A1F14", "#1F3327", "#3B2816", "#253D2E", "#4A2E14"]
+    unpruned_palette = ["#352618", "#233B2C", "#46301B", "#2A4735", "#56371A"]
     cells_svg = []
     for r in range(rows):
         for c in range(cols):
@@ -458,7 +465,6 @@ def build_chrono_pruner_snake() -> str:
             base_col = unpruned_palette[(r * 7 + c * 3) % len(unpruned_palette)]
 
             if (r, c) in lit_cells:
-                # Ignites into Sacred Timeline Gold as the Chrono-Pruner passes
                 cells_svg.append(
                     f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="{BORDER}" stroke-width="0.8">'
                     f'<animate attributeName="fill" values="{base_col};{base_col};#FFFBEB;{TVA_GOLD};{TVA_GOLD};{base_col}" '
@@ -468,23 +474,19 @@ def build_chrono_pruner_snake() -> str:
                     f'</rect>'
                 )
             else:
-                # Pruned down to dark CRT grid cell
                 cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="#1E160F" stroke-width="0.6">'
-                    f'<animate attributeName="fill" values="{base_col};{base_col};#120D09;#120D09;{base_col}" '
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{base_col}" stroke="#261B12" stroke-width="0.7">'
+                    f'<animate attributeName="fill" values="{base_col};{base_col};#160F0A;#160F0A;{base_col}" '
                     f'keyTimes="0;{t_before:.4f};{t_after:.4f};0.94;1" dur="{dur}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
 
-    # Build exact serpentine SVG motion path for the Chrono-Pruner snake
     d_parts = [f"M {path_coords[0][0]:.1f} {path_coords[0][1]:.1f}"]
     for cx, cy in path_coords[1:]:
         d_parts.append(f"L {cx:.1f} {cy:.1f}")
-    # Exit smoothly to the right edge at end of sweep
     d_parts.append(f"L {w + 40} {path_coords[-1][1]:.1f}")
     motion_path = " ".join(d_parts)
 
-    # Multi-segment snake (1 head + 5 trailing segments)
     snake_segments = [
         (0.0, 9.0, TVA_ORANGE, TVA_GOLD, 2.0),
         (0.003, 7.8, TVA_GOLD, TVA_ORANGE, 1.4),
@@ -505,26 +507,25 @@ def build_chrono_pruner_snake() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("snk")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#snk_scan)"/>
+  {panel_backdrop("snk", w, h, rx=12)}
   {corner_brackets(w, h, pad=8, length=14)}
 
-  <!-- Top Telemetry Strip -->
   <text x="30" y="30" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
   <text x="{w - 30}" y="30" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
 
-  <!-- 39x7 Contribution Matrix -->
+  <!-- Left & Right Flanking TVA Emblems (Zero Overlap with Matrix) -->
+  {tva_emblem(80, 126, r=42, opacity=0.9)}
+  {tva_emblem(1120, 126, r=42, opacity=0.9)}
+
   {''.join(cells_svg)}
 
-  <!-- Animated TVA Chrono-Pruner Snake -->
   <g filter="url(#snk_glow)">
     {''.join(snake_svg)}
   </g>
 
-  <!-- Bottom Legend -->
   <text x="30" y="224" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">PRUNED BRANCH</text>
-  <rect x="130" y="214" width="12" height="12" rx="2" fill="#120D09" stroke="{BORDER}"/>
-  <rect x="148" y="214" width="12" height="12" rx="2" fill="#1F3327" stroke="{BORDER}"/>
+  <rect x="130" y="214" width="12" height="12" rx="2" fill="#160F0A" stroke="{BORDER}"/>
+  <rect x="148" y="214" width="12" height="12" rx="2" fill="#233B2C" stroke="{BORDER}"/>
   <rect x="166" y="214" width="12" height="12" rx="2" fill="{TVA_ORANGE}"/>
   <rect x="184" y="214" width="12" height="12" rx="2" fill="{TVA_GOLD}"/>
   <text x="204" y="224" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
@@ -547,15 +548,19 @@ def build_project_card(proj: dict, idx: int) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs(prefix)}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#{prefix}_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#{prefix}_scan)"/>
+  {panel_backdrop(prefix, w, h, rx=12)}
   {corner_brackets(w, h)}
 
+  <!-- Top Case Metadata -->
   <text x="26" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
   <rect x="{w - 158}" y="18" width="132" height="22" rx="3" fill="{proj['status_color']}" fill-opacity="0.18" stroke="{proj['status_color']}" stroke-width="1"/>
   <text x="{w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
   <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER}" stroke-width="1"/>
 
+  <!-- Dedicated Right-Center TVA Crest (Zero Overlap with Text or Tags) -->
+  {tva_emblem(508, 107, r=36, opacity=0.9)}
+
+  <!-- Title & Description -->
   <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
   <text x="26" y="118" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
   <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
@@ -674,11 +679,11 @@ def build_stats_svg(stats: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("st")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#st_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#st_scan)"/>
+  {panel_backdrop("st", w, h, rx=12)}
   {corner_brackets(w, h)}
 
   <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+  {tva_emblem(412, 30, r=13, opacity=0.95)}
   <text x="{w - 26}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
   <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER}" stroke-width="1"/>
 
@@ -710,11 +715,11 @@ def build_langs_svg(lang_map: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("lg")}
-  <rect width="{w}" height="{h}" rx="12" fill="url(#lg_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="12" fill="url(#lg_scan)"/>
+  {panel_backdrop("lg", w, h, rx=12)}
   {corner_brackets(w, h)}
 
   <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+  {tva_emblem(398, 30, r=13, opacity=0.95)}
   <text x="{w - 26}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
   <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER}" stroke-width="1"/>
 
@@ -726,9 +731,10 @@ def build_footer() -> str:
     w, h = 1200, 96
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   {common_defs("ftr")}
-  <rect width="{w}" height="{h}" rx="10" fill="url(#ftr_bg)" stroke="{BORDER}" stroke-width="2"/>
-  <rect width="{w}" height="{h}" rx="10" fill="url(#ftr_scan)"/>
+  {panel_backdrop("ftr", w, h, rx=10)}
   {corner_brackets(w, h, pad=6, length=12)}
+  {tva_emblem(90, 48, r=26, opacity=0.92)}
+  {tva_emblem(1110, 48, r=26, opacity=0.92)}
   <text x="600" y="44" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
   <text x="600" y="70" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
 </svg>"""

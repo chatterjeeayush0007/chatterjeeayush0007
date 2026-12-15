@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 245" width="100%">
   
   <defs>
-    <pattern id="bnr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25"/>
+    <pattern id="bnr_grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#5C4026" stroke-width="0.7" stroke-opacity="0.26"/>
+      <circle cx="0" cy="0" r="1" fill="#E86A17" fill-opacity="0.22"/>
     </pattern>
-    <linearGradient id="bnr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#18120C"/>
+    <pattern id="bnr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <radialGradient id="bnr_bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#2B1D11"/>
+      <stop offset="58%" stop-color="#17100A"/>
       <stop offset="100%" stop-color="#0D0A07"/>
-    </linearGradient>
+    </radialGradient>
     <linearGradient id="bnr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B84A14"/>
       <stop offset="35%" stop-color="#E86A17"/>
@@ -29,34 +34,51 @@
     @keyframes blinkAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
   </style>
 
-  <rect width="1200" height="245" rx="12" fill="url(#bnr_bg)" stroke="#543B24" stroke-width="2"/>
+  
+  <rect width="1200" height="245" rx="12" fill="url(#bnr_bg)" stroke="#5C4026" stroke-width="2"/>
+  <rect width="1200" height="245" rx="12" fill="url(#bnr_grid)"/>
   <rect width="1200" height="245" rx="12" fill="url(#bnr_scan)"/>
   <rect x="2" y="2" width="1196" height="6" rx="3" fill="url(#bnr_stripe)"/>
   
-  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
+  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.9">
     <path d="M 10 26 L 10 10 L 26 10"/>
     <path d="M 1174 10 L 1190 10 L 1190 26"/>
     <path d="M 10 219 L 10 235 L 26 235"/>
     <path d="M 1174 235 L 1190 235 L 1190 219"/>
   </g>
 
+  <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-  <rect x="915" y="21" width="248" height="23" rx="4" fill="#221911" stroke="#2D9B6E" stroke-width="1"/>
+  <rect x="915" y="21" width="248" height="23" rx="4" fill="#241A11" stroke="#2D9B6E" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="#34D399" class="blink"/>
   <text x="946" y="36.5" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
-  <line x1="36" y1="52" x2="1164" y2="52" stroke="#543B24" stroke-width="1"/>
+  <line x1="36" y1="52" x2="1164" y2="52" stroke="#5C4026" stroke-width="1"/>
 
-  <line x1="36" y1="188" x2="1164" y2="188" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
-  <text x="1042" y="181" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
+  <!-- Dedicated Right-Bay TVA Emblem (Zero Overlap) -->
+  
+  <g transform="translate(1055.0, 112.0)" opacity="0.95">
+    <circle cx="0" cy="0" r="44.0" fill="#0D0A07" fill-opacity="0.72" stroke="#E86A17" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="37.8" fill="none" stroke="#F5B027" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
+    <line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(0)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(30)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(60)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(90)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(120)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(150)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(180)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(210)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(240)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(270)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(300)"/><line x1="0" y1="-40.5" x2="0" y2="-34.3" stroke="#F5B027" stroke-width="1.8" transform="rotate(330)"/>
+    <rect x="-30.4" y="-18.5" width="60.7" height="37.0" rx="7.0" fill="#B84A14" fill-opacity="0.45" stroke="#E86A17" stroke-width="2.0"/>
+    <text x="0" y="6.9" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24.6" font-weight="900" letter-spacing="1.2">TVA</text>
+    <text x="0" y="29.5" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="7.0" font-weight="700" letter-spacing="0.8">AUTHORITY</text>
+  </g>
+
+  <!-- Sacred Timeline + Loki Emerald Variant Branch -->
+  <line x1="36" y1="188" x2="1164" y2="188" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+  <text x="1042" y="181" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.9">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#F5B027" stroke-width="1.4" class="pulse"/>
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="#34D399" stroke-width="2" opacity="0.9" class="pulse"/>
   <circle cx="710" cy="112" r="3.5" fill="#34D399"/>
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-  <text x="38" y="106" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+  <!-- Main Identity -->
+  <text x="38" y="106" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-  <text x="38" y="222" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
+  <!-- Footer Strip -->
+  <text x="38" y="222" fill="#B39D82" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="1162" y="222" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>

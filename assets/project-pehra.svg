@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="100%">
   
   <defs>
-    <pattern id="p4_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25"/>
+    <pattern id="p4_grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#5C4026" stroke-width="0.7" stroke-opacity="0.26"/>
+      <circle cx="0" cy="0" r="1" fill="#E86A17" fill-opacity="0.22"/>
     </pattern>
-    <linearGradient id="p4_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#18120C"/>
+    <pattern id="p4_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <radialGradient id="p4_bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#2B1D11"/>
+      <stop offset="58%" stop-color="#17100A"/>
       <stop offset="100%" stop-color="#0D0A07"/>
-    </linearGradient>
+    </radialGradient>
     <linearGradient id="p4_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B84A14"/>
       <stop offset="35%" stop-color="#E86A17"/>
@@ -22,24 +27,39 @@
       </feMerge>
     </filter>
   </defs>
-  <rect width="580" height="220" rx="12" fill="url(#p4_bg)" stroke="#543B24" stroke-width="2"/>
+  
+  <rect width="580" height="220" rx="12" fill="url(#p4_bg)" stroke="#5C4026" stroke-width="2"/>
+  <rect width="580" height="220" rx="12" fill="url(#p4_grid)"/>
   <rect width="580" height="220" rx="12" fill="url(#p4_scan)"/>
   
-  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
+  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.9">
     <path d="M 8 24 L 8 8 L 24 8"/>
     <path d="M 556 8 L 572 8 L 572 24"/>
     <path d="M 8 196 L 8 212 L 24 212"/>
     <path d="M 556 212 L 572 212 L 572 196"/>
   </g>
 
-  <text x="26" y="34" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-04</text>
+  <!-- Top Case Metadata -->
+  <text x="26" y="34" fill="#B39D82" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-04</text>
   <rect x="422" y="18" width="132" height="22" rx="3" fill="#EF4444" fill-opacity="0.18" stroke="#EF4444" stroke-width="1"/>
   <text x="488" y="33" text-anchor="middle" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">DEPLOYED</text>
-  <line x1="26" y1="48" x2="554" y2="48" stroke="#543B24" stroke-width="1"/>
+  <line x1="26" y1="48" x2="554" y2="48" stroke="#5C4026" stroke-width="1"/>
 
-  <text x="26" y="88" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">PEHRA</text>
-  <text x="26" y="118" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Autonomous zero-touch transit distress web app using</text>
-  <text x="26" y="140" fill="#A9947A" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Web Audio frequency detection &amp; ERSS 112 decoy screens.</text>
+  <!-- Dedicated Right-Center TVA Crest (Zero Overlap with Text or Tags) -->
+  
+  <g transform="translate(508.0, 107.0)" opacity="0.9">
+    <circle cx="0" cy="0" r="36.0" fill="#0D0A07" fill-opacity="0.72" stroke="#E86A17" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="31.0" fill="none" stroke="#F5B027" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
+    <line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(0)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(30)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(60)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(90)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(120)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(150)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(180)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(210)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(240)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(270)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(300)"/><line x1="0" y1="-33.1" x2="0" y2="-28.1" stroke="#F5B027" stroke-width="1.4" transform="rotate(330)"/>
+    <rect x="-24.8" y="-15.1" width="49.7" height="30.2" rx="5.8" fill="#B84A14" fill-opacity="0.45" stroke="#E86A17" stroke-width="1.6"/>
+    <text x="0" y="5.6" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20.2" font-weight="900" letter-spacing="1.2">TVA</text>
+    <text x="0" y="24.1" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="5.8" font-weight="700" letter-spacing="0.8">AUTHORITY</text>
+  </g>
 
-  <rect x="26" y="166" width="123" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="87.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Web Audio API</text><rect x="158.39999999999998" y="166" width="72" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="194.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text><rect x="239.39999999999998" y="166" width="77" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="277.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Netlify</text><rect x="325.0" y="166" width="100" height="26" rx="4" fill="#221911" stroke="#543B24"/><text x="375.0" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Zero-Touch</text>
+  <!-- Title & Description -->
+  <text x="26" y="88" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">PEHRA</text>
+  <text x="26" y="118" fill="#B39D82" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Zero-touch transit distress web app with</text>
+  <text x="26" y="140" fill="#B39D82" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Web Audio detection &amp; ERSS 112 decoy UI.</text>
+
+  <rect x="26" y="166" width="123" height="26" rx="4" fill="#241A11" stroke="#5C4026"/><text x="87.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Web Audio API</text><rect x="158.39999999999998" y="166" width="72" height="26" rx="4" fill="#241A11" stroke="#5C4026"/><text x="194.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text><rect x="239.39999999999998" y="166" width="77" height="26" rx="4" fill="#241A11" stroke="#5C4026"/><text x="277.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Netlify</text><rect x="325.0" y="166" width="100" height="26" rx="4" fill="#241A11" stroke="#5C4026"/><text x="375.0" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Zero-Touch</text>
 </svg>
