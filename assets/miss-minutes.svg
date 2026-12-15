@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156">
   
   <defs>
-    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <!-- Single Sparse 52px Orange Grid -->
     <pattern id="mm_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
@@ -42,9 +42,9 @@
   </style>
 
   
-  <rect width="1200" height="156" rx="12" fill="url(#mm_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect width="1200" height="156" rx="12" fill="url(#mm_grid)"/>
-  <rect width="1200" height="156" rx="12" fill="url(#mm_scan)"/>
+  <rect x="1" y="1" width="1198" height="154" rx="12" fill="url(#mm_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="1198" height="154" rx="12" fill="url(#mm_grid)"/>
+  <rect x="1" y="1" width="1198" height="154" rx="12" fill="url(#mm_scan)"/>
   
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 8 22 L 8 8 L 22 8"/>
@@ -122,7 +122,6 @@
   <text x="222" y="88" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
   <text x="222" y="116" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
 
-  <!-- Right-End Voice Cadence Visualizer -->
   <line x1="986" y1="68" x2="986" y2="124" stroke="#543B24" stroke-width="1"/>
   <text x="1071" y="75" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9" letter-spacing="1">VOICE CADENCE</text>
   <rect x="1004" y="104" width="8" height="14" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="14;34;14" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="104;84;104" dur="0.9s" repeatCount="indefinite"/></rect><rect x="1018" y="90" width="8" height="28" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="28;12;28" dur="0.7s" repeatCount="indefinite"/><animate attributeName="y" values="90;106;90" dur="0.7s" repeatCount="indefinite"/></rect><rect x="1032" y="100" width="8" height="18" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="18;38;18" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="100;80;100" dur="1.1s" repeatCount="indefinite"/></rect><rect x="1046" y="84" width="8" height="34" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="34;16;34" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="84;102;84" dur="0.8s" repeatCount="indefinite"/></rect><rect x="1060" y="106" width="8" height="12" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="12;32;12" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="106;86;106" dur="1.0s" repeatCount="indefinite"/></rect><rect x="1074" y="88" width="8" height="30" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="30;14;30" dur="0.75s" repeatCount="indefinite"/><animate attributeName="y" values="88;104;88" dur="0.75s" repeatCount="indefinite"/></rect><rect x="1088" y="98" width="8" height="20" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="20;36;20" dur="0.95s" repeatCount="indefinite"/><animate attributeName="y" values="98;82;98" dur="0.95s" repeatCount="indefinite"/></rect><rect x="1102" y="82" width="8" height="36" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="36;18;36" dur="0.85s" repeatCount="indefinite"/><animate attributeName="y" values="82;100;82" dur="0.85s" repeatCount="indefinite"/></rect><rect x="1116" y="102" width="8" height="16" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="16;30;16" dur="1.05s" repeatCount="indefinite"/><animate attributeName="y" values="102;88;102" dur="1.05s" repeatCount="indefinite"/></rect><rect x="1130" y="92" width="8" height="26" rx="2" fill="#FF7A1A" opacity="0.9"><animate attributeName="height" values="26;14;26" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="92;104;92" dur="0.8s" repeatCount="indefinite"/></rect>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 228" width="600" height="228">
   
   <defs>
-    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <!-- Single Sparse 52px Orange Grid -->
     <pattern id="p2_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
@@ -29,34 +29,35 @@
       </feMerge>
     </filter>
   </defs>
-  
-  <rect width="580" height="220" rx="12" fill="url(#p2_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect width="580" height="220" rx="12" fill="url(#p2_grid)"/>
-  <rect width="580" height="220" rx="12" fill="url(#p2_scan)"/>
-  
+  <g transform="translate(8, 0)">
+    
+  <rect x="1" y="1" width="590" height="218" rx="12" fill="url(#p2_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="590" height="218" rx="12" fill="url(#p2_grid)"/>
+  <rect x="1" y="1" width="590" height="218" rx="12" fill="url(#p2_scan)"/>
+    
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
-    <path d="M 8 24 L 8 8 L 24 8"/>
-    <path d="M 556 8 L 572 8 L 572 24"/>
-    <path d="M 8 196 L 8 212 L 24 212"/>
-    <path d="M 556 212 L 572 212 L 572 196"/>
+    <path d="M 9 25 L 9 9 L 25 9"/>
+    <path d="M 567 9 L 583 9 L 583 25"/>
+    <path d="M 9 195 L 9 211 L 25 211"/>
+    <path d="M 567 211 L 583 211 L 583 195"/>
   </g>
 
-  <text x="26" y="34" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-02</text>
-  <rect x="422" y="18" width="132" height="22" rx="3" fill="#110C08" fill-opacity="0.8" stroke="#FF7A1A" stroke-width="1"/>
-  <text x="488" y="33" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">COLLAB BUILD</text>
-  <line x1="26" y1="48" x2="554" y2="48" stroke="#543B24" stroke-width="1"/>
+    <text x="26" y="34" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.4">CASE FILE // TVA-02</text>
+    <rect x="434" y="18" width="132" height="22" rx="3" fill="#110C08" fill-opacity="0.8" stroke="#FF7A1A" stroke-width="1"/>
+    <text x="500" y="33" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">COLLAB BUILD</text>
+    <line x1="26" y1="48" x2="566" y2="48" stroke="#543B24" stroke-width="1"/>
 
-  <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24" stroke-width="1.1"/>
-  <text x="496" y="77" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9">PIPELINE</text>
-  <text x="496" y="93" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">LLM + RULES</text>
-  <line x1="448" y1="104" x2="544" y2="104" stroke="#543B24" stroke-width="1"/>
-  <text x="496" y="121" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9">STORAGE</text>
-  <text x="496" y="137" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">PG + REDIS</text>
+    <rect x="448" y="60" width="118" height="92" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24" stroke-width="1.1"/>
+    <text x="507" y="77" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9">PIPELINE</text>
+    <text x="507" y="93" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">LLM + RULES</text>
+    <line x1="458" y1="104" x2="556" y2="104" stroke="#543B24" stroke-width="1"/>
+    <text x="507" y="121" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9">STORAGE</text>
+    <text x="507" y="137" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">PG + REDIS</text>
 
-  <text x="26" y="88" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">BRIEFREADY</text>
-  <text x="26" y="118" fill="#B09C84" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Backend &amp; Trust Check turning vague client</text>
-  <text x="26" y="140" fill="#B09C84" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">messages into briefs (Collab w/ @sayanm24).</text>
+    <text x="26" y="88" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="1.2">BRIEFREADY</text>
+    <text x="26" y="118" fill="#B09C84" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Backend &amp; Trust Check turning vague client</text>
+    <text x="26" y="140" fill="#B09C84" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">messages into briefs (Collab w/ @sayanm24).</text>
 
-  <rect x="26" y="166" width="72" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="62.0" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="168.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="289.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="384.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
+    <rect x="26" y="166" width="72" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="62.0" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Python</text><rect x="107" y="166" width="123" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="168.7" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">AI Extraction</text><rect x="239.39999999999998" y="166" width="100" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="289.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">PostgreSQL</text><rect x="348.4" y="166" width="72" height="26" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><text x="384.4" y="183" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">Redis</text>
+  </g>
 </svg>

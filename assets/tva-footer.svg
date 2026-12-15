@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96">
   
   <defs>
-    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <!-- Single Sparse 52px Orange Grid -->
     <pattern id="ftr_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
@@ -30,9 +30,9 @@
     </filter>
   </defs>
   
-  <rect width="1200" height="96" rx="10" fill="url(#ftr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect width="1200" height="96" rx="10" fill="url(#ftr_grid)"/>
-  <rect width="1200" height="96" rx="10" fill="url(#ftr_scan)"/>
+  <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_grid)"/>
+  <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_scan)"/>
   
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 6 18 L 6 6 L 18 6"/>

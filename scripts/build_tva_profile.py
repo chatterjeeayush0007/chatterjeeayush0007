@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates dark translucent TVA Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs with minimal orange gridlines."""
+"""Generates pixel-aligned 1200px TVA Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs."""
 
 import html
 import json
@@ -106,7 +106,7 @@ def esc(val: object) -> str:
 def common_defs(prefix: str) -> str:
     return f"""
   <defs>
-    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <!-- Single Sparse 52px Orange Grid -->
     <pattern id="{prefix}_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="{GRID_ORANGE}" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="{TVA_ORANGE}" fill-opacity="0.52"/>
@@ -138,12 +138,12 @@ def common_defs(prefix: str) -> str:
 
 def panel_backdrop(prefix: str, w: int, h: int, rx: int = 12, stroke: str = BORDER) -> str:
     return f"""
-  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_bg)" stroke="{stroke}" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_grid)"/>
-  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#{prefix}_scan)"/>"""
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_bg)" stroke="{stroke}" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_grid)"/>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#{prefix}_scan)"/>"""
 
 
-def corner_brackets(w: int, h: int, pad: int = 8, length: int = 16) -> str:
+def corner_brackets(w: int, h: int, pad: int = 9, length: int = 16) -> str:
     return f"""
   <g stroke="{TVA_ORANGE}" stroke-width="2" fill="none" opacity="0.92">
     <path d="M {pad} {pad + length} L {pad} {pad} L {pad + length} {pad}"/>
@@ -165,7 +165,7 @@ def build_banner() -> str:
             f'<rect x="{bx}" y="{by}" width="6" height="{bh}" rx="1.5" fill="{col}" opacity="0.9"/>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("bnr")}
   <style>
     .pulse {{ stroke-dasharray: 14 8; animation: flow 10s linear infinite; }}
@@ -178,14 +178,12 @@ def build_banner() -> str:
   <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#bnr_stripe)"/>
   {corner_brackets(w, h, pad=10)}
 
-  <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
   <rect x="915" y="21" width="248" height="23" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="{LOKI_GLOW}" class="blink"/>
   <text x="946" y="36.5" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
   <line x1="36" y1="52" x2="{w - 36}" y2="52" stroke="{BORDER_DIM}" stroke-width="1"/>
 
-  <!-- Right-Side Temporal Telemetry Box -->
   <rect x="812" y="64" width="351" height="74" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
   <line x1="1028" y1="72" x2="1028" y2="130" stroke="{BORDER_DIM}" stroke-width="1"/>
   <text x="826" y="83" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
@@ -197,7 +195,6 @@ def build_banner() -> str:
   <text x="1044" y="83" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">AURA SIGNAL</text>
   {''.join(bars)}
 
-  <!-- Sacred Timeline + Loki Emerald Variant Branch -->
   <line x1="36" y1="188" x2="{w - 36}" y2="188" stroke="{REDLINE}" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
   <text x="1042" y="181" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="10" opacity="0.88">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
@@ -206,20 +203,21 @@ def build_banner() -> str:
   <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-  <!-- Main Identity -->
   <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
-  <!-- Footer Strip -->
   <text x="38" y="222" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="{w - 38}" y="222" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>"""
 
 
-def build_dossier() -> str:
-    """Renders a dark translucent TVA Employee ID Card with minimal orange gridlines & Loki Variant crest."""
-    w, h = 380, 360
-    rows = [
+def build_id_and_stack() -> str:
+    """Combines TVA Employee ID Card (388px) + TemPad Equipment Loadout (796px) into one exact 1200px row."""
+    total_w, h = 1200, 360
+    lw, rw, gap = 388, 796, 16  # 388 + 16 + 796 = 1200 exact
+
+    # Left Card: TVA Employee ID rows & barcode
+    id_rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),
         ("DIVISION", "AI/ML &amp; BACKEND"),
         ("TIMELINE", "EARTH-616 // KOLKATA"),
@@ -227,11 +225,11 @@ def build_dossier() -> str:
     ]
     row_svg = []
     y = 198
-    for label, val in rows:
+    for label, val in id_rows:
         row_svg.append(
             f'<text x="26" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
-            f'<text x="{w - 26}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
-            f'<line x1="26" y1="{y + 8}" x2="{w - 26}" y2="{y + 8}" stroke="{BORDER_DIM}" stroke-width="1" opacity="0.65"/>'
+            f'<text x="{lw - 26}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
+            f'<line x1="26" y1="{y + 8}" x2="{lw - 26}" y2="{y + 8}" stroke="{BORDER_DIM}" stroke-width="1" opacity="0.65"/>'
         )
         y += 25
 
@@ -245,94 +243,91 @@ def build_dossier() -> str:
             )
         bx += bw * 2 + 2
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
-  {common_defs("dos")}
-  {panel_backdrop("dos", w, h, rx=14, stroke=TVA_ORANGE)}
-
-  <!-- Lanyard Punch-Hole Slot -->
-  <rect x="148" y="12" width="84" height="12" rx="6" fill="#050505" stroke="{BORDER}" stroke-width="1.5"/>
-
-  <!-- Official TVA ID Card Header Band -->
-  <rect x="20" y="34" width="340" height="28" rx="4" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{TVA_ORANGE}" stroke-width="1.2"/>
-  <text x="190" y="52" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
-
-  <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
-  <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
-  <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
-  <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
-  <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
-  <text x="67" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-  <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
-  <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
-
-  <!-- Right Employee Credentials -->
-  <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-  <text x="124" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-  <rect x="124" y="119" width="166" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.18" stroke="{LOKI_GLOW}" stroke-width="1"/>
-  <text x="207" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
-  <text x="124" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
-
-  <line x1="24" y1="179" x2="{w - 24}" y2="179" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-
-  {''.join(row_svg)}
-
-  {''.join(barcode_svg)}
-  <g transform="translate(324, 314) rotate(-8)">
-    <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
-    <circle cx="0" cy="0" r="18" fill="none" stroke="{TVA_GOLD}" stroke-width="1"/>
-    <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
-    <text x="0" y="8" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
-  </g>
-
-  <text x="190" y="348" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
-</svg>"""
-
-
-def build_tech_stack() -> str:
-    w, h = 780, 360
+    # Right Card: TemPad Equipment stack pills
     blocks = []
-    y = 90
+    sy = 90
     for category, items in STACK_ROWS:
         blocks.append(
-            f'<rect x="28" y="{y - 16}" width="146" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="34" y="{y - 7}" width="6" height="14" rx="1" fill="{TVA_ORANGE}"/>'
-            f'<text x="48" y="{y + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{esc(category)}</text>'
+            f'<rect x="28" y="{sy - 16}" width="146" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<rect x="34" y="{sy - 7}" width="6" height="14" rx="1" fill="{TVA_ORANGE}"/>'
+            f'<text x="48" y="{sy + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{esc(category)}</text>'
         )
-        x = 188
+        sx = 188
         for item in items:
             pill_w = max(84, len(item) * 8.4 + 24)
             blocks.append(
-                f'<rect x="{x}" y="{y - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
-                f'<text x="{x + pill_w / 2:.1f}" y="{y + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12">{esc(item)}</text>'
+                f'<rect x="{sx}" y="{sy - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
+                f'<text x="{sx + pill_w / 2:.1f}" y="{sy + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12">{esc(item)}</text>'
             )
-            x += pill_w + 10
-        y += 61
+            sx += pill_w + 10
+        sy += 61
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
-  {common_defs("stk")}
-  {panel_backdrop("stk", w, h, rx=14)}
-  {corner_brackets(w, h)}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
+  {common_defs("ids")}
 
-  <text x="28" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
-  <text x="{w - 28}" y="40" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
-  <line x1="28" y1="54" x2="{w - 28}" y2="54" stroke="{BORDER_DIM}" stroke-width="1"/>
+  <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD (388x360) -->
+  <g transform="translate(0, 0)">
+    {panel_backdrop("ids", lw, h, rx=14, stroke=TVA_ORANGE)}
 
-  {''.join(blocks)}
+    <rect x="152" y="12" width="84" height="12" rx="6" fill="#050505" stroke="{BORDER}" stroke-width="1.5"/>
 
-  <!-- Right-Side TemPad Subsystem Status Module -->
-  <rect x="656" y="74" width="96" height="154" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-  <text x="704" y="93" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1">SYS.CORE</text>
-  <line x1="666" y1="101" x2="742" y2="101" stroke="{BORDER_DIM}" stroke-width="1"/>
-  <text x="704" y="122" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
-  <text x="704" y="138" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="12" font-weight="700">100%</text>
-  <text x="704" y="162" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
-  <text x="704" y="178" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="700">LVL-05</text>
-  <text x="704" y="202" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
-  <text x="704" y="218" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">ACTIVE</text>
+    <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{TVA_ORANGE}" stroke-width="1.2"/>
+    <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
-  <line x1="28" y1="316" x2="{w - 28}" y2="316" stroke="{BORDER_DIM}" stroke-width="1"/>
-  <text x="28" y="338" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
-  <text x="{w - 28}" y="338" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
+    <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
+    <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
+    <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
+    <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
+    <text x="67" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
+    <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
+    <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
+
+    <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+    <text x="124" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
+    <rect x="124" y="119" width="166" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.18" stroke="{LOKI_GLOW}" stroke-width="1"/>
+    <text x="207" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
+    <text x="124" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+
+    <line x1="24" y1="179" x2="{lw - 24}" y2="179" stroke="{BORDER_DIM}" stroke-width="1.2"/>
+
+    {''.join(row_svg)}
+    {''.join(barcode_svg)}
+
+    <g transform="translate(332, 314) rotate(-8)">
+      <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="{TVA_GOLD}" stroke-width="1"/>
+      <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
+      <text x="0" y="8" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="6.5" font-weight="700">VERIFIED</text>
+    </g>
+
+    <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
+  </g>
+
+  <!-- RIGHT PANEL: TEMPAD EQUIPMENT & CLEARANCE LOADOUT (796x360) -->
+  <g transform="translate({lw + gap}, 0)">
+    {panel_backdrop("ids", rw, h, rx=14)}
+    {corner_brackets(rw, h)}
+
+    <text x="28" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
+    <text x="{rw - 28}" y="40" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
+    <line x1="28" y1="54" x2="{rw - 28}" y2="54" stroke="{BORDER_DIM}" stroke-width="1"/>
+
+    {''.join(blocks)}
+
+    <rect x="672" y="74" width="96" height="154" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
+    <text x="720" y="93" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1">SYS.CORE</text>
+    <line x1="682" y1="101" x2="758" y2="101" stroke="{BORDER_DIM}" stroke-width="1"/>
+    <text x="720" y="122" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
+    <text x="720" y="138" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="12" font-weight="700">100%</text>
+    <text x="720" y="162" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
+    <text x="720" y="178" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="700">LVL-05</text>
+    <text x="720" y="202" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
+    <text x="720" y="218" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">ACTIVE</text>
+
+    <line x1="28" y1="316" x2="{rw - 28}" y2="316" stroke="{BORDER_DIM}" stroke-width="1"/>
+    <text x="28" y="338" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
+    <text x="{rw - 28}" y="338" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
+  </g>
 </svg>"""
 
 
@@ -362,7 +357,7 @@ def build_miss_minutes() -> str:
             f'</rect>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("mm")}
   <defs>
     <radialGradient id="mm_face" cx="42%" cy="38%" r="60%">
@@ -448,10 +443,213 @@ def build_miss_minutes() -> str:
   <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800" letter-spacing="0.5">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
   <text x="222" y="116" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
 
-  <!-- Right-End Voice Cadence Visualizer -->
   <line x1="986" y1="68" x2="986" y2="124" stroke="{BORDER_DIM}" stroke-width="1"/>
   <text x="1071" y="75" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">VOICE CADENCE</text>
   {''.join(eq_bars)}
+</svg>"""
+
+
+def build_project_card(proj: dict, idx: int) -> str:
+    """Renders a 600px half-width project card with an 8px inner gutter so 2 side-by-side cards equal 1200px."""
+    svg_w = 600
+    card_w, card_h = 592, 220
+    x_off = 0 if idx in (1, 3) else 8       # 8px right gutter on left col, 8px left gutter on right col -> 16px center gap
+    svg_h = 228 if idx in (1, 2) else 220   # 8px bottom gap on top row
+    prefix = f"p{idx}"
+
+    tags_svg = []
+    tx = 26
+    for tag in proj["tags"]:
+        tw = max(72, len(tag) * 7.8 + 22)
+        tags_svg.append(
+            f'<rect x="{tx}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<text x="{tx + tw / 2:.1f}" y="183" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
+        )
+        tx += tw + 9
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">
+  {common_defs(prefix)}
+  <g transform="translate({x_off}, 0)">
+    {panel_backdrop(prefix, card_w, card_h, rx=12)}
+    {corner_brackets(card_w, card_h)}
+
+    <text x="26" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
+    <rect x="{card_w - 158}" y="18" width="132" height="22" rx="3" fill="{PANEL_INSET}" fill-opacity="0.8" stroke="{proj['status_color']}" stroke-width="1"/>
+    <text x="{card_w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
+    <line x1="26" y1="48" x2="{card_w - 26}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
+
+    <rect x="448" y="60" width="118" height="92" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.1"/>
+    <text x="507" y="77" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
+    <text x="507" y="93" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
+    <line x1="458" y1="104" x2="556" y2="104" stroke="{BORDER_DIM}" stroke-width="1"/>
+    <text x="507" y="121" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
+    <text x="507" y="137" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
+
+    <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
+    <text x="26" y="118" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
+    <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
+
+    {''.join(tags_svg)}
+  </g>
+</svg>"""
+
+
+def fetch_github_telemetry() -> dict:
+    """Fetches live stats via GitHub GraphQL (if token present) or REST API."""
+    headers = {"User-Agent": "tva-profile-builder"}
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+              totalCount
+              nodes {
+                stargazerCount
+                languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                  edges { size node { name } }
+                }
+              }
+            }
+            pullRequests { totalCount }
+            issues { totalCount }
+            contributionsCollection {
+              totalCommitContributions
+              restrictedContributionsCount
+            }
+          }
+        }
+        """
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": query, "variables": {"login": USERNAME}}).encode(),
+            headers={**headers, "Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode())["data"]["user"]
+            repos = data["repositories"]["nodes"]
+            lang_bytes = {}
+            stars = 0
+            for repo in repos:
+                stars += repo["stargazerCount"]
+                for edge in repo["languages"]["edges"]:
+                    name = edge["node"]["name"]
+                    lang_bytes[name] = lang_bytes.get(name, 0) + edge["size"]
+            cc = data["contributionsCollection"]
+            commits = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
+            return {
+                "repos": data["repositories"]["totalCount"],
+                "stars": stars,
+                "commits": commits,
+                "prs": data["pullRequests"]["totalCount"],
+                "issues": data["issues"]["totalCount"],
+                "languages": lang_bytes,
+            }
+        except (urllib.error.URLError, KeyError, TypeError):
+            pass
+
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner",
+            headers=headers,
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            repos = json.loads(resp.read().decode())
+        own_repos = [r for r in repos if not r.get("fork")]
+        stars = sum(r.get("stargazers_count", 0) for r in own_repos)
+        lang_counts = {}
+        for r in own_repos:
+            lang = r.get("language")
+            if lang:
+                lang_counts[lang] = lang_counts.get(lang, 0) + 1
+        return {
+            "repos": len(own_repos),
+            "stars": stars,
+            "commits": "SYNC*",
+            "prs": "SYNC*",
+            "issues": "SYNC*",
+            "languages": lang_counts,
+        }
+    except urllib.error.URLError:
+        return {
+            "repos": 12,
+            "stars": 15,
+            "commits": 240,
+            "prs": 18,
+            "issues": 9,
+            "languages": {"Python": 48, "JavaScript": 30, "HTML": 12, "CSS": 10},
+        }
+
+
+def build_telemetry_row(stats: dict) -> str:
+    """Combines Performance Log (592px) + Authorized Languages (592px) into one exact 1200px row."""
+    total_w, h = 1200, 230
+    cw, gap = 592, 16  # 592 + 16 + 592 = 1200 exact
+    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+
+    metrics = [
+        ("COMMITS (1Y)", stats["commits"]),
+        ("OWN REPOS", stats["repos"]),
+        ("TOTAL STARS", stats["stars"]),
+        ("PULL REQUESTS", stats["prs"]),
+    ]
+    stat_cards = []
+    coords = [(24, 68), (304, 68), (24, 136), (304, 136)]
+    for (label, val), (x, y) in zip(metrics, coords):
+        stat_cards.append(
+            f'<rect x="{x}" y="{y}" width="264" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{TVA_ORANGE}"/>'
+            f'<text x="{x + 16}" y="{y + 22}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
+            f'<text x="{x + 248}" y="{y + 38}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
+        )
+
+    sorted_langs = sorted(stats["languages"].items(), key=lambda kv: kv[1], reverse=True)[:5]
+    total_lang = sum(v for _, v in sorted_langs) or 1
+    bar_colors = [TVA_ORANGE, TVA_GOLD, LOKI_GREEN, TVA_RUST, "#D97706"]
+    lang_rows = []
+    ly = 74
+    for idx, (name, val) in enumerate(sorted_langs):
+        pct = (val / total_lang) * 100
+        bar_w = max(8, (pct / 100) * 330)
+        color = bar_colors[idx % len(bar_colors)]
+        lang_rows.append(
+            f'<text x="26" y="{ly + 12}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{esc(name[:14])}</text>'
+            f'<rect x="160" y="{ly}" width="330" height="14" rx="3" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<rect x="160" y="{ly}" width="{bar_w:.1f}" height="14" rx="3" fill="{color}"/>'
+            f'<text x="{cw - 24}" y="{ly + 12}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12">{pct:.1f}%</text>'
+        )
+        ly += 28
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
+  {common_defs("tel")}
+
+  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG (592x230) -->
+  <g transform="translate(0, 0)">
+    {panel_backdrop("tel", cw, h, rx=12)}
+    {corner_brackets(cw, h)}
+
+    <text x="24" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+    <text x="{cw - 24}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
+    <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
+
+    {''.join(stat_cards)}
+
+    <text x="24" y="212" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+  </g>
+
+  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES (592x230) -->
+  <g transform="translate({cw + gap}, 0)">
+    {panel_backdrop("tel", cw, h, rx=12)}
+    {corner_brackets(cw, h)}
+
+    <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+    <text x="{cw - 24}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
+    <line x1="26" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
+
+    {''.join(lang_rows)}
+  </g>
 </svg>"""
 
 
@@ -554,7 +752,7 @@ def build_chrono_pruner_snake() -> str:
             f'</circle>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("snk")}
   {panel_backdrop("snk", w, h, rx=12)}
   {corner_brackets(w, h, pad=8, length=14)}
@@ -562,7 +760,6 @@ def build_chrono_pruner_snake() -> str:
   <text x="30" y="30" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">CHRONO-PRUNER UNIT // VARIANT SIGNATURE: AYUSH</text>
   <text x="{w - 30}" y="30" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">PRUNING BRANCHED CELLS...</text>
 
-  <!-- Left Flanking Telemetry Sidebar -->
   <rect x="28" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>
   <text x="82" y="69" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PRUNE CHARGE</text>
   <line x1="38" y1="77" x2="126" y2="77" stroke="{BORDER_DIM}"/>
@@ -572,7 +769,6 @@ def build_chrono_pruner_snake() -> str:
   <rect x="42" y="164" width="80" height="22" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}"/>
   <text x="82" y="179" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">ACTIVE</text>
 
-  <!-- Right Flanking Telemetry Sidebar -->
   <rect x="1064" y="48" width="108" height="156" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>
   <text x="1118" y="69" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">TARGET SIG</text>
   <line x1="1074" y1="77" x2="1162" y2="77" stroke="{BORDER_DIM}"/>
@@ -598,204 +794,9 @@ def build_chrono_pruner_snake() -> str:
 </svg>"""
 
 
-def build_project_card(proj: dict, idx: int) -> str:
-    w, h = 580, 220
-    prefix = f"p{idx}"
-    tags_svg = []
-    x = 26
-    for tag in proj["tags"]:
-        tw = max(72, len(tag) * 7.8 + 22)
-        tags_svg.append(
-            f'<rect x="{x}" y="166" width="{tw:.0f}" height="26" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<text x="{x + tw / 2:.1f}" y="183" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
-        )
-        x += tw + 9
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
-  {common_defs(prefix)}
-  {panel_backdrop(prefix, w, h, rx=12)}
-  {corner_brackets(w, h)}
-
-  <text x="26" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11.5" letter-spacing="1.4">{esc(proj["case"])}</text>
-  <rect x="{w - 158}" y="18" width="132" height="22" rx="3" fill="{PANEL_INSET}" fill-opacity="0.8" stroke="{proj['status_color']}" stroke-width="1"/>
-  <text x="{w - 92}" y="33" text-anchor="middle" fill="{proj['status_color']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(proj["status"])}</text>
-  <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-  <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.1"/>
-  <text x="496" y="77" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k1"])}</text>
-  <text x="496" y="93" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v1"])}</text>
-  <line x1="448" y1="104" x2="544" y2="104" stroke="{BORDER_DIM}" stroke-width="1"/>
-  <text x="496" y="121" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
-  <text x="496" y="137" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
-
-  <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
-  <text x="26" y="118" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line1"])}</text>
-  <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
-
-  {''.join(tags_svg)}
-</svg>"""
-
-
-def fetch_github_telemetry() -> dict:
-    """Fetches live stats via GitHub GraphQL (if token present) or REST API."""
-    headers = {"User-Agent": "tva-profile-builder"}
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
-        query = """
-        query($login: String!) {
-          user(login: $login) {
-            repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-              totalCount
-              nodes {
-                stargazerCount
-                languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-                  edges { size node { name } }
-                }
-              }
-            }
-            pullRequests { totalCount }
-            issues { totalCount }
-            contributionsCollection {
-              totalCommitContributions
-              restrictedContributionsCount
-            }
-          }
-        }
-        """
-        req = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=json.dumps({"query": query, "variables": {"login": USERNAME}}).encode(),
-            headers={**headers, "Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode())["data"]["user"]
-            repos = data["repositories"]["nodes"]
-            lang_bytes = {}
-            stars = 0
-            for repo in repos:
-                stars += repo["stargazerCount"]
-                for edge in repo["languages"]["edges"]:
-                    name = edge["node"]["name"]
-                    lang_bytes[name] = lang_bytes.get(name, 0) + edge["size"]
-            cc = data["contributionsCollection"]
-            commits = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
-            return {
-                "repos": data["repositories"]["totalCount"],
-                "stars": stars,
-                "commits": commits,
-                "prs": data["pullRequests"]["totalCount"],
-                "issues": data["issues"]["totalCount"],
-                "languages": lang_bytes,
-            }
-        except (urllib.error.URLError, KeyError, TypeError):
-            pass
-
-    try:
-        req = urllib.request.Request(
-            f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner",
-            headers=headers,
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            repos = json.loads(resp.read().decode())
-        own_repos = [r for r in repos if not r.get("fork")]
-        stars = sum(r.get("stargazers_count", 0) for r in own_repos)
-        lang_counts = {}
-        for r in own_repos:
-            lang = r.get("language")
-            if lang:
-                lang_counts[lang] = lang_counts.get(lang, 0) + 1
-        return {
-            "repos": len(own_repos),
-            "stars": stars,
-            "commits": "SYNC*",
-            "prs": "SYNC*",
-            "issues": "SYNC*",
-            "languages": lang_counts,
-        }
-    except urllib.error.URLError:
-        return {
-            "repos": 12,
-            "stars": 15,
-            "commits": 240,
-            "prs": 18,
-            "issues": 9,
-            "languages": {"Python": 48, "JavaScript": 30, "HTML": 12, "CSS": 10},
-        }
-
-
-def build_stats_svg(stats: dict) -> str:
-    w, h = 580, 230
-    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-    metrics = [
-        ("COMMITS (1Y)", stats["commits"]),
-        ("OWN REPOS", stats["repos"]),
-        ("TOTAL STARS", stats["stars"]),
-        ("PULL REQUESTS", stats["prs"]),
-    ]
-    cards = []
-    coords = [(26, 68), (300, 68), (26, 136), (300, 136)]
-    for (label, val), (x, y) in zip(metrics, coords):
-        cards.append(
-            f'<rect x="{x}" y="{y}" width="254" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="{x}" y="{y}" width="4" height="54" rx="2" fill="{TVA_ORANGE}"/>'
-            f'<text x="{x + 16}" y="{y + 22}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">{label}</text>'
-            f'<text x="{x + 238}" y="{y + 38}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="22" font-weight="700">{esc(val)}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
-  {common_defs("st")}
-  {panel_backdrop("st", w, h, rx=12)}
-  {corner_brackets(w, h)}
-
-  <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
-  <text x="{w - 26}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">SYNC: {updated}</text>
-  <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-  {''.join(cards)}
-
-  <text x="26" y="212" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
-</svg>"""
-
-
-def build_langs_svg(lang_map: dict) -> str:
-    w, h = 580, 230
-    sorted_langs = sorted(lang_map.items(), key=lambda kv: kv[1], reverse=True)[:5]
-    total = sum(v for _, v in sorted_langs) or 1
-    bar_colors = [TVA_ORANGE, TVA_GOLD, LOKI_GREEN, TVA_RUST, "#D97706"]
-
-    rows = []
-    y = 74
-    for idx, (name, val) in enumerate(sorted_langs):
-        pct = (val / total) * 100
-        bar_w = max(8, (pct / 100) * 320)
-        color = bar_colors[idx % len(bar_colors)]
-        rows.append(
-            f'<text x="26" y="{y + 12}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{esc(name[:14])}</text>'
-            f'<rect x="160" y="{y}" width="320" height="14" rx="3" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="160" y="{y}" width="{bar_w:.1f}" height="14" rx="3" fill="{color}"/>'
-            f'<text x="{w - 26}" y="{y + 12}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12">{pct:.1f}%</text>'
-        )
-        y += 28
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
-  {common_defs("lg")}
-  {panel_backdrop("lg", w, h, rx=12)}
-  {corner_brackets(w, h)}
-
-  <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
-  <text x="{w - 26}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
-  <line x1="26" y1="48" x2="{w - 26}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
-
-  {''.join(rows)}
-</svg>"""
-
-
 def build_footer() -> str:
     w, h = 1200, 96
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("ftr")}
   {panel_backdrop("ftr", w, h, rx=10)}
   {corner_brackets(w, h, pad=6, length=12)}
@@ -815,21 +816,20 @@ def write_svg(filename: str, content: str) -> None:
 
 
 def main() -> None:
-    old_aether = os.path.join(OUT_DIR, "project-aethershift.svg")
-    if os.path.exists(old_aether):
-        os.remove(old_aether)
+    for obsolete in ("project-aethershift.svg", "tva-dossier.svg", "tempad-stack.svg", "tva-stats.svg", "tva-langs.svg"):
+        old_path = os.path.join(OUT_DIR, obsolete)
+        if os.path.exists(old_path):
+            os.remove(old_path)
 
     write_svg("tva-banner.svg", build_banner())
-    write_svg("tva-dossier.svg", build_dossier())
-    write_svg("tempad-stack.svg", build_tech_stack())
+    write_svg("tva-id-stack.svg", build_id_and_stack())
     write_svg("miss-minutes.svg", build_miss_minutes())
     write_svg("tva-snake.svg", build_chrono_pruner_snake())
     for idx, proj in enumerate(PROJECTS, start=1):
         write_svg(proj["file"], build_project_card(proj, idx))
 
     stats = fetch_github_telemetry()
-    write_svg("tva-stats.svg", build_stats_svg(stats))
-    write_svg("tva-langs.svg", build_langs_svg(stats["languages"]))
+    write_svg("tva-telemetry.svg", build_telemetry_row(stats))
     write_svg("tva-footer.svg", build_footer())
 
 
