@@ -2,12 +2,12 @@
   
   <defs>
     <pattern id="bnr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.24"/>
     </pattern>
-    <radialGradient id="bnr_bg" cx="50%" cy="50%" r="75%">
-      <stop offset="0%" stop-color="#090807"/>
-      <stop offset="100%" stop-color="#040404"/>
-    </radialGradient>
+    <linearGradient id="bnr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18120C"/>
+      <stop offset="100%" stop-color="#0D0A07"/>
+    </linearGradient>
     <linearGradient id="bnr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B84A14"/>
       <stop offset="35%" stop-color="#E86A17"/>
@@ -29,26 +29,9 @@
     @keyframes blinkAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
   </style>
 
-  
-  <rect width="1200" height="245" rx="12" fill="url(#bnr_bg)" stroke="#3B2A1A" stroke-width="1.8"/>
-  
-  <g transform="translate(600.0, 122.5) scale(1.120)" opacity="0.25">
-    <!-- Outer Chronometer Rings -->
-    <circle cx="0" cy="0" r="112" fill="none" stroke="#E86A17" stroke-width="3.6"/>
-    <circle cx="0" cy="0" r="92" fill="none" stroke="#F5B027" stroke-width="1.8" stroke-dasharray="6 4"/>
-    <line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(0)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(15)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(30)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(45)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(60)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(75)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(90)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(105)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(120)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(135)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(150)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(165)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(180)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(195)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(210)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(225)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(240)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(255)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(270)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(285)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(300)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(315)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(330)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(345)"/>
-    <!-- Classic Rounded TVA CRT Monitor Bezel -->
-    <rect x="-132" y="-58" width="264" height="116" rx="24" fill="#1C1208" stroke="#E86A17" stroke-width="5"/>
-    <rect x="-120" y="-46" width="240" height="92" rx="16" fill="none" stroke="#F5B027" stroke-width="2.2"/>
-    <!-- Horizontal TVA Speed Bars -->
-    <line x1="-106" y1="-29" x2="106" y2="-29" stroke="#E86A17" stroke-width="2.4"/>
-    <line x1="-106" y1="29" x2="106" y2="29" stroke="#E86A17" stroke-width="2.4"/>
-    <!-- Bold TVA Monogram -->
-    <text x="0" y="20" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="900" letter-spacing="8">TVA</text>
-    <text x="0" y="79" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700" letter-spacing="3">TIME VARIANCE AUTHORITY</text>
-  </g>
+  <rect width="1200" height="245" rx="12" fill="url(#bnr_bg)" stroke="#543B24" stroke-width="2"/>
   <rect width="1200" height="245" rx="12" fill="url(#bnr_scan)"/>
-  <rect x="2" y="2" width="1196" height="5" rx="2.5" fill="url(#bnr_stripe)"/>
+  <rect x="2" y="2" width="1196" height="6" rx="3" fill="url(#bnr_stripe)"/>
   
   <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
     <path d="M 10 26 L 10 10 L 26 10"/>
@@ -59,14 +42,26 @@
 
   <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-  <rect x="915" y="21" width="248" height="23" rx="4" fill="#14100C" fill-opacity="0.78" stroke="#2D9B6E" stroke-width="1"/>
+  <rect x="915" y="21" width="248" height="23" rx="4" fill="#221911" stroke="#2D9B6E" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="#34D399" class="blink"/>
   <text x="946" y="36.5" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
-  <line x1="36" y1="52" x2="1164" y2="52" stroke="#3B2A1A" stroke-width="1"/>
+  <line x1="36" y1="52" x2="1164" y2="52" stroke="#543B24" stroke-width="1"/>
+
+  <!-- Right-Side Temporal Telemetry Box (Fills Right Bay Cleanly) -->
+  <rect x="812" y="64" width="351" height="74" rx="6" fill="#221911" stroke="#543B24" stroke-width="1.2"/>
+  <line x1="1028" y1="72" x2="1028" y2="130" stroke="#543B24" stroke-width="1"/>
+  <text x="826" y="83" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="10">BRANCH STABILITY</text>
+  <text x="1014" y="83" text-anchor="end" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">99.98%</text>
+  <text x="826" y="104" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="10">NEXUS EVENTS</text>
+  <text x="1014" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">0 DETECTED</text>
+  <text x="826" y="125" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="10">TEMPAD UNIT</text>
+  <text x="1014" y="125" text-anchor="end" fill="#F2E6D0" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">MK-IV // 616</text>
+  <text x="1044" y="83" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">AURA SIGNAL</text>
+  <rect x="1044" y="112" width="6" height="14" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1054" y="102" width="6" height="24" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1064" y="108" width="6" height="18" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1074" y="98" width="6" height="28" rx="1.5" fill="#34D399" opacity="0.85"/><rect x="1084" y="104" width="6" height="22" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1094" y="114" width="6" height="12" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1104" y="100" width="6" height="26" rx="1.5" fill="#34D399" opacity="0.85"/><rect x="1114" y="106" width="6" height="20" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1124" y="110" width="6" height="16" rx="1.5" fill="#E86A17" opacity="0.85"/><rect x="1134" y="101" width="6" height="25" rx="1.5" fill="#E86A17" opacity="0.85"/>
 
   <!-- Sacred Timeline + Loki Emerald Variant Branch -->
-  <line x1="36" y1="188" x2="1164" y2="188" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
-  <text x="1042" y="181" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.9">REDLINE THRESHOLD</text>
+  <line x1="36" y1="188" x2="1164" y2="188" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <text x="1042" y="181" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="url(#bnr_stripe)" stroke-width="3.2" filter="url(#bnr_glow)"/>
   <path d="M 36 158 Q 250 158, 380 158 T 720 158 T 1164 158" fill="none" stroke="#F5B027" stroke-width="1.4" class="pulse"/>
   <path d="M 480 158 C 555 158, 605 124, 710 112" fill="none" stroke="#34D399" stroke-width="2" opacity="0.9" class="pulse"/>
@@ -74,10 +69,10 @@
   <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
   <!-- Main Identity -->
-  <text x="38" y="106" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+  <text x="38" y="106" fill="#F2E6D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
   <text x="40" y="136" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
   <!-- Footer Strip -->
-  <text x="38" y="222" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
+  <text x="38" y="222" fill="#A9947A" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
   <text x="1162" y="222" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 </svg>
