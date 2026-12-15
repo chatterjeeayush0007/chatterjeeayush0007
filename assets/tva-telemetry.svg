@@ -21,12 +21,12 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <!-- Slow Sideways TVA Holographic Scanner Sweep Gradient -->
     <linearGradient id="tl_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
-      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
-      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="52%" stop-color="#FF7A1A" stop-opacity="0.12"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.42"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
     <filter id="tl_glow" x="-25%" y="-25%" width="150%" height="150%">
@@ -59,12 +59,12 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <!-- Slow Sideways TVA Holographic Scanner Sweep Gradient -->
     <linearGradient id="tr_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
-      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
-      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="52%" stop-color="#FF7A1A" stop-opacity="0.12"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.42"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
     <filter id="tr_glow" x="-25%" y="-25%" width="150%" height="150%">
@@ -79,123 +79,200 @@
     
     .tl-unfold {
       transform-origin: 592.0px 116.0px;
-      animation: tlSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+      animation: tlSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
     }
     @keyframes tlSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
       35% { opacity: 1; }
       100% { transform: scaleX(1); opacity: 1; }
     }
+    .tl-jolt {
+      transform-origin: 296.0px 116.0px;
+      animation: tlPanelJolt 13.5s steps(1, end) 0.32s infinite;
+    }
+    @keyframes tlPanelJolt {
+      0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
+      93.8% { transform: translate(-11px, 2px) skewX(-4.5deg); }
+      94.5% { transform: translate(13px, -2px) skewX(4.2deg); }
+      95.2% { transform: translate(-8px, -1px) skewX(-2.8deg); }
+      96.0% { transform: translate(10px, 2px) skewX(3.5deg); }
+      96.8% { transform: translate(-14px, 0px) skewX(-5.0deg); }
+      97.6% { transform: translate(7px, -2px) skewX(2.4deg); }
+      98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
+    }
     .tl-scan {
-      animation: tlScanSweep 5.6s ease-in-out 0.72s infinite;
+      animation: tlScanSweep 16.0s linear 0.92s infinite;
     }
     @keyframes tlScanSweep {
-      0% { transform: translateX(-140px); opacity: 0; }
-      8% { opacity: 0.95; }
-      34% { transform: translateX(652px); opacity: 0.95; }
-      38%, 100% { transform: translateX(652px); opacity: 0; }
+      0% { transform: translateX(-190px); opacity: 0; }
+      5% { opacity: 0.92; }
+      74% { transform: translateX(652px); opacity: 0.92; }
+      79%, 100% { transform: translateX(652px); opacity: 0; }
     }
-    .tl-g1 { opacity: 0; animation: tlTearA 5.2s steps(1, end) 0.32s infinite; }
-    .tl-g2 { opacity: 0; animation: tlTearB 5.2s steps(1, end) 0.40s infinite; }
-    .tl-g3 { opacity: 0; animation: tlTearC 6.3s steps(1, end) 0.92s infinite; }
-    .tl-tg-green { opacity: 0; animation: tlTextG 5.2s steps(1, end) 0.32s infinite; }
-    .tl-tg-red { opacity: 0; animation: tlTextR 5.2s steps(1, end) 0.32s infinite; }
+    .tl-g1 { opacity: 0; animation: tlTearA 13.5s steps(1, end) 0.32s infinite; }
+    .tl-g2 { opacity: 0; animation: tlTearB 13.5s steps(1, end) 0.32s infinite; }
+    .tl-g3 { opacity: 0; animation: tlTearC 13.5s steps(1, end) 0.32s infinite; }
+    .tl-g4 { opacity: 0; animation: tlTearD 13.5s steps(1, end) 0.32s infinite; }
+    .tl-flash { opacity: 0; animation: tlGlitchFlash 13.5s steps(1, end) 0.32s infinite; }
+    .tl-tg-green { opacity: 0; animation: tlTextG 13.5s steps(1, end) 0.32s infinite; }
+    .tl-tg-red { opacity: 0; animation: tlTextR 13.5s steps(1, end) 0.32s infinite; }
     @keyframes tlTearA {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
-      85% { opacity: 0.85; transform: translateX(-16px); }
-      87% { opacity: 0.60; transform: translateX(22px); }
-      89% { opacity: 0.80; transform: translateX(-10px); }
-      91% { opacity: 0.45; transform: translateX(14px); }
+      0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
+      93.7% { opacity: 0.95; transform: translateX(-48px); }
+      94.6% { opacity: 0.88; transform: translateX(54px); }
+      95.5% { opacity: 0.98; transform: translateX(-32px); }
+      96.5% { opacity: 0.78; transform: translateX(62px); }
+      97.5% { opacity: 0.92; transform: translateX(-24px); }
+      98.5% { opacity: 0.55; transform: translateX(18px); }
     }
     @keyframes tlTearB {
-      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
-      86% { opacity: 0.82; transform: translateX(18px); }
-      88.5% { opacity: 0.55; transform: translateX(-14px); }
-      91.5% { opacity: 0.72; transform: translateX(10px); }
+      0%, 93.6%, 99.5%, 100% { opacity: 0; transform: translateX(0px); }
+      94.0% { opacity: 0.95; transform: translateX(52px); }
+      95.0% { opacity: 0.85; transform: translateX(-58px); }
+      96.2% { opacity: 0.96; transform: translateX(36px); }
+      97.2% { opacity: 0.80; transform: translateX(-40px); }
+      98.3% { opacity: 0.65; transform: translateX(22px); }
     }
     @keyframes tlTearC {
-      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
-      88% { opacity: 0.70; transform: translateX(-20px); }
-      90.5% { opacity: 0.45; transform: translateX(14px); }
-      93% { opacity: 0.65; transform: translateX(-8px); }
+      0%, 93.5%, 99.6%, 100% { opacity: 0; transform: translateX(0px); }
+      94.2% { opacity: 0.92; transform: translateX(-64px); }
+      95.3% { opacity: 0.98; transform: translateX(42px); }
+      96.6% { opacity: 0.88; transform: translateX(-34px); }
+      97.9% { opacity: 0.72; transform: translateX(48px); }
+    }
+    @keyframes tlTearD {
+      0%, 93.8%, 99.2%, 100% { opacity: 0; transform: translateX(0px); }
+      94.4% { opacity: 0.90; transform: translateX(40px); }
+      95.8% { opacity: 0.94; transform: translateX(-50px); }
+      97.1% { opacity: 0.84; transform: translateX(30px); }
+    }
+    @keyframes tlGlitchFlash {
+      0%, 93.6%, 95.0%, 96.4%, 97.4%, 100% { opacity: 0; }
+      93.9% { opacity: 0.24; }
+      96.7% { opacity: 0.18; }
     }
     @keyframes tlTextG {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.85; transform: translate(-5px, -1px); }
-      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
-      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.96; transform: translate(-18px, -3px); }
+      94.6% { opacity: 0.88; transform: translate(22px, 3px); }
+      95.5% { opacity: 0.95; transform: translate(-14px, 2px); }
+      96.6% { opacity: 0.92; transform: translate(16px, -3px); }
+      97.6% { opacity: 0.82; transform: translate(-9px, 1px); }
+      98.6% { opacity: 0.65; transform: translate(6px, 0px); }
     }
     @keyframes tlTextR {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.78; transform: translate(5px, 1px); }
-      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
-      90% { opacity: 0.72; transform: translate(3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.92; transform: translate(18px, 3px); }
+      94.6% { opacity: 0.84; transform: translate(-22px, -3px); }
+      95.5% { opacity: 0.90; transform: translate(14px, -2px); }
+      96.6% { opacity: 0.88; transform: translate(-16px, 3px); }
+      97.6% { opacity: 0.78; transform: translate(9px, -1px); }
+      98.6% { opacity: 0.60; transform: translate(-6px, 0px); }
     }
     
     .tr-unfold {
       transform-origin: 0.0px 116.0px;
-      animation: trSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+      animation: trSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
     }
     @keyframes trSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
       35% { opacity: 1; }
       100% { transform: scaleX(1); opacity: 1; }
     }
+    .tr-jolt {
+      transform-origin: 296.0px 116.0px;
+      animation: trPanelJolt 14.6s steps(1, end) 0.32s infinite;
+    }
+    @keyframes trPanelJolt {
+      0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
+      93.8% { transform: translate(-11px, 2px) skewX(-4.5deg); }
+      94.5% { transform: translate(13px, -2px) skewX(4.2deg); }
+      95.2% { transform: translate(-8px, -1px) skewX(-2.8deg); }
+      96.0% { transform: translate(10px, 2px) skewX(3.5deg); }
+      96.8% { transform: translate(-14px, 0px) skewX(-5.0deg); }
+      97.6% { transform: translate(7px, -2px) skewX(2.4deg); }
+      98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
+    }
     .tr-scan {
-      animation: trScanSweep 6.1s ease-in-out 0.72s infinite;
+      animation: trScanSweep 17.4s linear 0.92s infinite;
     }
     @keyframes trScanSweep {
-      0% { transform: translateX(-140px); opacity: 0; }
-      8% { opacity: 0.95; }
-      34% { transform: translateX(652px); opacity: 0.95; }
-      38%, 100% { transform: translateX(652px); opacity: 0; }
+      0% { transform: translateX(-190px); opacity: 0; }
+      5% { opacity: 0.92; }
+      74% { transform: translateX(652px); opacity: 0.92; }
+      79%, 100% { transform: translateX(652px); opacity: 0; }
     }
-    .tr-g1 { opacity: 0; animation: trTearA 5.6s steps(1, end) 0.32s infinite; }
-    .tr-g2 { opacity: 0; animation: trTearB 5.6s steps(1, end) 0.40s infinite; }
-    .tr-g3 { opacity: 0; animation: trTearC 6.7s steps(1, end) 0.92s infinite; }
-    .tr-tg-green { opacity: 0; animation: trTextG 5.6s steps(1, end) 0.32s infinite; }
-    .tr-tg-red { opacity: 0; animation: trTextR 5.6s steps(1, end) 0.32s infinite; }
+    .tr-g1 { opacity: 0; animation: trTearA 14.6s steps(1, end) 0.32s infinite; }
+    .tr-g2 { opacity: 0; animation: trTearB 14.6s steps(1, end) 0.32s infinite; }
+    .tr-g3 { opacity: 0; animation: trTearC 14.6s steps(1, end) 0.32s infinite; }
+    .tr-g4 { opacity: 0; animation: trTearD 14.6s steps(1, end) 0.32s infinite; }
+    .tr-flash { opacity: 0; animation: trGlitchFlash 14.6s steps(1, end) 0.32s infinite; }
+    .tr-tg-green { opacity: 0; animation: trTextG 14.6s steps(1, end) 0.32s infinite; }
+    .tr-tg-red { opacity: 0; animation: trTextR 14.6s steps(1, end) 0.32s infinite; }
     @keyframes trTearA {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
-      85% { opacity: 0.85; transform: translateX(-16px); }
-      87% { opacity: 0.60; transform: translateX(22px); }
-      89% { opacity: 0.80; transform: translateX(-10px); }
-      91% { opacity: 0.45; transform: translateX(14px); }
+      0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
+      93.7% { opacity: 0.95; transform: translateX(-48px); }
+      94.6% { opacity: 0.88; transform: translateX(54px); }
+      95.5% { opacity: 0.98; transform: translateX(-32px); }
+      96.5% { opacity: 0.78; transform: translateX(62px); }
+      97.5% { opacity: 0.92; transform: translateX(-24px); }
+      98.5% { opacity: 0.55; transform: translateX(18px); }
     }
     @keyframes trTearB {
-      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
-      86% { opacity: 0.82; transform: translateX(18px); }
-      88.5% { opacity: 0.55; transform: translateX(-14px); }
-      91.5% { opacity: 0.72; transform: translateX(10px); }
+      0%, 93.6%, 99.5%, 100% { opacity: 0; transform: translateX(0px); }
+      94.0% { opacity: 0.95; transform: translateX(52px); }
+      95.0% { opacity: 0.85; transform: translateX(-58px); }
+      96.2% { opacity: 0.96; transform: translateX(36px); }
+      97.2% { opacity: 0.80; transform: translateX(-40px); }
+      98.3% { opacity: 0.65; transform: translateX(22px); }
     }
     @keyframes trTearC {
-      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
-      88% { opacity: 0.70; transform: translateX(-20px); }
-      90.5% { opacity: 0.45; transform: translateX(14px); }
-      93% { opacity: 0.65; transform: translateX(-8px); }
+      0%, 93.5%, 99.6%, 100% { opacity: 0; transform: translateX(0px); }
+      94.2% { opacity: 0.92; transform: translateX(-64px); }
+      95.3% { opacity: 0.98; transform: translateX(42px); }
+      96.6% { opacity: 0.88; transform: translateX(-34px); }
+      97.9% { opacity: 0.72; transform: translateX(48px); }
+    }
+    @keyframes trTearD {
+      0%, 93.8%, 99.2%, 100% { opacity: 0; transform: translateX(0px); }
+      94.4% { opacity: 0.90; transform: translateX(40px); }
+      95.8% { opacity: 0.94; transform: translateX(-50px); }
+      97.1% { opacity: 0.84; transform: translateX(30px); }
+    }
+    @keyframes trGlitchFlash {
+      0%, 93.6%, 95.0%, 96.4%, 97.4%, 100% { opacity: 0; }
+      93.9% { opacity: 0.24; }
+      96.7% { opacity: 0.18; }
     }
     @keyframes trTextG {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.85; transform: translate(-5px, -1px); }
-      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
-      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.96; transform: translate(-18px, -3px); }
+      94.6% { opacity: 0.88; transform: translate(22px, 3px); }
+      95.5% { opacity: 0.95; transform: translate(-14px, 2px); }
+      96.6% { opacity: 0.92; transform: translate(16px, -3px); }
+      97.6% { opacity: 0.82; transform: translate(-9px, 1px); }
+      98.6% { opacity: 0.65; transform: translate(6px, 0px); }
     }
     @keyframes trTextR {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.78; transform: translate(5px, 1px); }
-      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
-      90% { opacity: 0.72; transform: translate(3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.92; transform: translate(18px, 3px); }
+      94.6% { opacity: 0.84; transform: translate(-22px, -3px); }
+      95.5% { opacity: 0.90; transform: translate(14px, -2px); }
+      96.6% { opacity: 0.88; transform: translate(-16px, 3px); }
+      97.6% { opacity: 0.78; transform: translate(9px, -1px); }
+      98.6% { opacity: 0.60; transform: translate(-6px, 0px); }
     }
   </style>
 
-  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG (592x232) -->
+  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
   <g transform="translate(0, 0)">
     <g class="tl-unfold">
-      
+      <g class="tl-jolt">
+        
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_grid)"/>
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_scan)"/>
-      
+        
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
@@ -203,38 +280,46 @@
     <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
 
-      <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
-      <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
-      <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
+        <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+        <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
+        <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-      <rect x="24" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
+        <rect x="24" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
 
-      <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
-      
+        <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+        
   <defs>
     <clipPath id="tl_boxclip_592_232">
       <rect x="2" y="2" width="588" height="228" rx="12"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tl_boxclip_592_232)" pointer-events="none">
-    <rect class="tl-scan" x="0" y="0" width="110" height="232" fill="url(#tl_sweep)"/>
-    <rect class="tl-g1" x="18" y="62" width="272" height="3" fill="#34D399"/>
-    <rect class="tl-g1" x="331" y="68" width="177" height="2" fill="#FF7A1A"/>
-    <rect class="tl-g2" x="118" y="136" width="319" height="2.6" fill="#F5B027"/>
-    <rect class="tl-g2" x="26" y="142" width="153" height="2" fill="#EF4444"/>
-    <rect class="tl-g3" x="189" y="180" width="284" height="2.4" fill="#34D399"/>
+    <!-- Slow Sideways Holographic Scanner -->
+    <rect class="tl-scan" x="0" y="0" width="165" height="232" fill="url(#tl_sweep)"/>
+    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
+    <rect class="tl-flash" x="0" y="0" width="592" height="232" fill="#34D399"/>
+    <rect class="tl-g1" x="12" y="41" width="343" height="7" fill="#34D399"/>
+    <rect class="tl-g1" x="272" y="51" width="260" height="4" fill="#FF7A1A"/>
+    <rect class="tl-g2" x="59" y="95" width="426" height="9" fill="#EF4444"/>
+    <rect class="tl-g2" x="20" y="107" width="248" height="4" fill="#090706"/>
+    <rect class="tl-g3" x="106" y="148" width="390" height="6" fill="#F5B027"/>
+    <rect class="tl-g3" x="23" y="157" width="307" height="3.5" fill="#34D399"/>
+    <rect class="tl-g4" x="142" y="190" width="355" height="10" fill="#050403"/>
+    <rect class="tl-g4" x="47" y="193" width="284" height="4" fill="#FF7A1A"/>
   </g>
+      </g>
     </g>
   </g>
 
-  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES (592x232) -->
+  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES -->
   <g transform="translate(608, 0)">
     <g class="tr-unfold">
-      
+      <g class="tr-jolt">
+        
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_grid)"/>
   <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_scan)"/>
-      
+        
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
@@ -242,27 +327,34 @@
     <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
 
-      <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
-      <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
-      <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
+        <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+        <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
+        <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-      <text x="24" y="81" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text><rect x="154" y="70" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="70" width="204.0" height="13" rx="3" fill="#FF7A1A"/><text x="568" y="81" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">60.0%</text><text x="24" y="139" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">Python</text><rect x="154" y="128" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="128" width="136.0" height="13" rx="3" fill="#F5B027"/><text x="568" y="139" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">40.0%</text>
+        <text x="24" y="81" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text><rect x="154" y="70" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="70" width="204.0" height="13" rx="3" fill="#FF7A1A"/><text x="568" y="81" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">60.0%</text><text x="24" y="139" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">Python</text><rect x="154" y="128" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="128" width="136.0" height="13" rx="3" fill="#F5B027"/><text x="568" y="139" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">40.0%</text>
 
-      <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>
-      
+        <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>
+        
   <defs>
     <clipPath id="tr_boxclip_592_232">
       <rect x="2" y="2" width="588" height="228" rx="12"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tr_boxclip_592_232)" pointer-events="none">
-    <rect class="tr-scan" x="0" y="0" width="110" height="232" fill="url(#tr_sweep)"/>
-    <rect class="tr-g1" x="18" y="62" width="272" height="3" fill="#34D399"/>
-    <rect class="tr-g1" x="331" y="68" width="177" height="2" fill="#FF7A1A"/>
-    <rect class="tr-g2" x="118" y="136" width="319" height="2.6" fill="#F5B027"/>
-    <rect class="tr-g2" x="26" y="142" width="153" height="2" fill="#EF4444"/>
-    <rect class="tr-g3" x="189" y="180" width="284" height="2.4" fill="#34D399"/>
+    <!-- Slow Sideways Holographic Scanner -->
+    <rect class="tr-scan" x="0" y="0" width="165" height="232" fill="url(#tr_sweep)"/>
+    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
+    <rect class="tr-flash" x="0" y="0" width="592" height="232" fill="#34D399"/>
+    <rect class="tr-g1" x="12" y="41" width="343" height="7" fill="#34D399"/>
+    <rect class="tr-g1" x="272" y="51" width="260" height="4" fill="#FF7A1A"/>
+    <rect class="tr-g2" x="59" y="95" width="426" height="9" fill="#EF4444"/>
+    <rect class="tr-g2" x="20" y="107" width="248" height="4" fill="#090706"/>
+    <rect class="tr-g3" x="106" y="148" width="390" height="6" fill="#F5B027"/>
+    <rect class="tr-g3" x="23" y="157" width="307" height="3.5" fill="#34D399"/>
+    <rect class="tr-g4" x="142" y="190" width="355" height="10" fill="#050403"/>
+    <rect class="tr-g4" x="47" y="193" width="284" height="4" fill="#FF7A1A"/>
   </g>
+      </g>
     </g>
   </g>
 </svg>

@@ -21,12 +21,12 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <!-- Slow Sideways TVA Holographic Scanner Sweep Gradient -->
     <linearGradient id="ftr_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
-      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
-      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="52%" stop-color="#FF7A1A" stop-opacity="0.12"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.42"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
     <filter id="ftr_glow" x="-25%" y="-25%" width="150%" height="150%">
@@ -41,91 +41,137 @@
     
     .ftr-unfold {
       transform-origin: 600.0px 48.0px;
-      animation: ftrSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+      animation: ftrSideOpen 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
     }
     @keyframes ftrSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
       35% { opacity: 1; }
       100% { transform: scaleX(1); opacity: 1; }
     }
+    .ftr-jolt {
+      transform-origin: 600.0px 48.0px;
+      animation: ftrPanelJolt 13.8s steps(1, end) 0.44s infinite;
+    }
+    @keyframes ftrPanelJolt {
+      0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
+      93.8% { transform: translate(-11px, 2px) skewX(-4.5deg); }
+      94.5% { transform: translate(13px, -2px) skewX(4.2deg); }
+      95.2% { transform: translate(-8px, -1px) skewX(-2.8deg); }
+      96.0% { transform: translate(10px, 2px) skewX(3.5deg); }
+      96.8% { transform: translate(-14px, 0px) skewX(-5.0deg); }
+      97.6% { transform: translate(7px, -2px) skewX(2.4deg); }
+      98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
+    }
     .ftr-scan {
-      animation: ftrScanSweep 6.2s ease-in-out 0.84s infinite;
+      animation: ftrScanSweep 17.0s linear 1.04s infinite;
     }
     @keyframes ftrScanSweep {
-      0% { transform: translateX(-140px); opacity: 0; }
-      8% { opacity: 0.95; }
-      34% { transform: translateX(1260px); opacity: 0.95; }
-      38%, 100% { transform: translateX(1260px); opacity: 0; }
+      0% { transform: translateX(-190px); opacity: 0; }
+      5% { opacity: 0.92; }
+      74% { transform: translateX(1260px); opacity: 0.92; }
+      79%, 100% { transform: translateX(1260px); opacity: 0; }
     }
-    .ftr-g1 { opacity: 0; animation: ftrTearA 5.4s steps(1, end) 0.44s infinite; }
-    .ftr-g2 { opacity: 0; animation: ftrTearB 5.4s steps(1, end) 0.52s infinite; }
-    .ftr-g3 { opacity: 0; animation: ftrTearC 6.5s steps(1, end) 1.04s infinite; }
-    .ftr-tg-green { opacity: 0; animation: ftrTextG 5.4s steps(1, end) 0.44s infinite; }
-    .ftr-tg-red { opacity: 0; animation: ftrTextR 5.4s steps(1, end) 0.44s infinite; }
+    .ftr-g1 { opacity: 0; animation: ftrTearA 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-g2 { opacity: 0; animation: ftrTearB 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-g3 { opacity: 0; animation: ftrTearC 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-g4 { opacity: 0; animation: ftrTearD 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-flash { opacity: 0; animation: ftrGlitchFlash 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-tg-green { opacity: 0; animation: ftrTextG 13.8s steps(1, end) 0.44s infinite; }
+    .ftr-tg-red { opacity: 0; animation: ftrTextR 13.8s steps(1, end) 0.44s infinite; }
     @keyframes ftrTearA {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
-      85% { opacity: 0.85; transform: translateX(-16px); }
-      87% { opacity: 0.60; transform: translateX(22px); }
-      89% { opacity: 0.80; transform: translateX(-10px); }
-      91% { opacity: 0.45; transform: translateX(14px); }
+      0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
+      93.7% { opacity: 0.95; transform: translateX(-48px); }
+      94.6% { opacity: 0.88; transform: translateX(54px); }
+      95.5% { opacity: 0.98; transform: translateX(-32px); }
+      96.5% { opacity: 0.78; transform: translateX(62px); }
+      97.5% { opacity: 0.92; transform: translateX(-24px); }
+      98.5% { opacity: 0.55; transform: translateX(18px); }
     }
     @keyframes ftrTearB {
-      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
-      86% { opacity: 0.82; transform: translateX(18px); }
-      88.5% { opacity: 0.55; transform: translateX(-14px); }
-      91.5% { opacity: 0.72; transform: translateX(10px); }
+      0%, 93.6%, 99.5%, 100% { opacity: 0; transform: translateX(0px); }
+      94.0% { opacity: 0.95; transform: translateX(52px); }
+      95.0% { opacity: 0.85; transform: translateX(-58px); }
+      96.2% { opacity: 0.96; transform: translateX(36px); }
+      97.2% { opacity: 0.80; transform: translateX(-40px); }
+      98.3% { opacity: 0.65; transform: translateX(22px); }
     }
     @keyframes ftrTearC {
-      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
-      88% { opacity: 0.70; transform: translateX(-20px); }
-      90.5% { opacity: 0.45; transform: translateX(14px); }
-      93% { opacity: 0.65; transform: translateX(-8px); }
+      0%, 93.5%, 99.6%, 100% { opacity: 0; transform: translateX(0px); }
+      94.2% { opacity: 0.92; transform: translateX(-64px); }
+      95.3% { opacity: 0.98; transform: translateX(42px); }
+      96.6% { opacity: 0.88; transform: translateX(-34px); }
+      97.9% { opacity: 0.72; transform: translateX(48px); }
+    }
+    @keyframes ftrTearD {
+      0%, 93.8%, 99.2%, 100% { opacity: 0; transform: translateX(0px); }
+      94.4% { opacity: 0.90; transform: translateX(40px); }
+      95.8% { opacity: 0.94; transform: translateX(-50px); }
+      97.1% { opacity: 0.84; transform: translateX(30px); }
+    }
+    @keyframes ftrGlitchFlash {
+      0%, 93.6%, 95.0%, 96.4%, 97.4%, 100% { opacity: 0; }
+      93.9% { opacity: 0.24; }
+      96.7% { opacity: 0.18; }
     }
     @keyframes ftrTextG {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.85; transform: translate(-5px, -1px); }
-      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
-      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.96; transform: translate(-18px, -3px); }
+      94.6% { opacity: 0.88; transform: translate(22px, 3px); }
+      95.5% { opacity: 0.95; transform: translate(-14px, 2px); }
+      96.6% { opacity: 0.92; transform: translate(16px, -3px); }
+      97.6% { opacity: 0.82; transform: translate(-9px, 1px); }
+      98.6% { opacity: 0.65; transform: translate(6px, 0px); }
     }
     @keyframes ftrTextR {
-      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      85% { opacity: 0.78; transform: translate(5px, 1px); }
-      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
-      90% { opacity: 0.72; transform: translate(3px, 0px); }
+      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      93.7% { opacity: 0.92; transform: translate(18px, 3px); }
+      94.6% { opacity: 0.84; transform: translate(-22px, -3px); }
+      95.5% { opacity: 0.90; transform: translate(14px, -2px); }
+      96.6% { opacity: 0.88; transform: translate(-16px, 3px); }
+      97.6% { opacity: 0.78; transform: translate(9px, -1px); }
+      98.6% { opacity: 0.60; transform: translate(-6px, 0px); }
     }
   </style>
 
   <g class="ftr-unfold">
-    
+    <g class="ftr-jolt">
+      
   <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_grid)"/>
   <rect x="1" y="1" width="1198" height="94" rx="10" fill="url(#ftr_scan)"/>
-    
+      
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 6 18 L 6 6 L 18 6"/>
     <path d="M 1182 6 L 1194 6 L 1194 18"/>
     <path d="M 6 78 L 6 90 L 18 90"/>
     <path d="M 1182 90 L 1194 90 L 1194 78"/>
   </g>
-    <line x1="48" y1="48" x2="360" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
-    <line x1="840" y1="48" x2="1152" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
-    <text class="ftr-tg-green" x="600" y="44" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-    <text class="ftr-tg-red" x="600" y="44" text-anchor="middle" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-    <text x="600" y="44" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-    <text x="600" y="70" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
-    
+      <line x1="48" y1="48" x2="360" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
+      <line x1="840" y1="48" x2="1152" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
+      <text class="ftr-tg-green" x="600" y="44" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text class="ftr-tg-red" x="600" y="44" text-anchor="middle" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text x="600" y="44" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+      <text x="600" y="70" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
+      
   <defs>
     <clipPath id="ftr_boxclip_1200_96">
       <rect x="2" y="2" width="1196" height="92" rx="10"/>
     </clipPath>
   </defs>
   <g clip-path="url(#ftr_boxclip_1200_96)" pointer-events="none">
-    <rect class="ftr-scan" x="0" y="0" width="110" height="96" fill="url(#ftr_sweep)"/>
-    <rect class="ftr-g1" x="18" y="25" width="552" height="3" fill="#34D399"/>
-    <rect class="ftr-g1" x="672" y="31" width="360" height="2" fill="#FF7A1A"/>
-    <rect class="ftr-g2" x="240" y="56" width="648" height="2.6" fill="#F5B027"/>
-    <rect class="ftr-g2" x="26" y="62" width="312" height="2" fill="#EF4444"/>
-    <rect class="ftr-g3" x="384" y="74" width="576" height="2.4" fill="#34D399"/>
+    <!-- Slow Sideways Holographic Scanner -->
+    <rect class="ftr-scan" x="0" y="0" width="165" height="96" fill="url(#ftr_sweep)"/>
+    <!-- Aggressive Glitch Burst Strobe & Multi-Layer Tear Blocks -->
+    <rect class="ftr-flash" x="0" y="0" width="1200" height="96" fill="#34D399"/>
+    <rect class="ftr-g1" x="12" y="17" width="696" height="7" fill="#34D399"/>
+    <rect class="ftr-g1" x="552" y="27" width="528" height="4" fill="#FF7A1A"/>
+    <rect class="ftr-g2" x="120" y="39" width="864" height="9" fill="#EF4444"/>
+    <rect class="ftr-g2" x="20" y="51" width="504" height="4" fill="#090706"/>
+    <rect class="ftr-g3" x="216" y="61" width="792" height="6" fill="#F5B027"/>
+    <rect class="ftr-g3" x="48" y="70" width="624" height="3.5" fill="#34D399"/>
+    <rect class="ftr-g4" x="288" y="78" width="720" height="10" fill="#050403"/>
+    <rect class="ftr-g4" x="96" y="81" width="576" height="4" fill="#FF7A1A"/>
   </g>
+    </g>
   </g>
 </svg>
