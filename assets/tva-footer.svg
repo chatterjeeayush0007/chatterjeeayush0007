@@ -41,7 +41,7 @@
     
     .ftr-unfold {
       transform-origin: 600.0px 48.0px;
-      animation: ftrSideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+      animation: ftrSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
     }
     @keyframes ftrSideOpen {
       0% { transform: scaleX(0.02); opacity: 0.15; }
@@ -50,88 +50,88 @@
     }
     .ftr-jolt {
       transform-origin: 600.0px 48.0px;
-      animation: ftrPanelJolt 14.0s steps(1, end) 0.56s infinite;
+      animation: ftrPanelJolt 16.0s steps(1, end) 0.00s infinite;
     }
     @keyframes ftrPanelJolt {
-      0%, 93.4%, 99.6%, 100% { transform: translate(0px, 0px) skewX(0deg); }
-      93.8% { transform: translate(-11px, 2px) skewX(-4.5deg); }
-      94.5% { transform: translate(13px, -2px) skewX(4.2deg); }
-      95.2% { transform: translate(-8px, -1px) skewX(-2.8deg); }
-      96.0% { transform: translate(10px, 2px) skewX(3.5deg); }
-      96.8% { transform: translate(-14px, 0px) skewX(-5.0deg); }
-      97.6% { transform: translate(7px, -2px) skewX(2.4deg); }
-      98.4% { transform: translate(-4px, 1px) skewX(-1.5deg); }
+      0%, 91.0%, 98.4%, 100% { transform: translate(0px, 0px) skewX(0deg); }
+      91.3% { transform: translate(-11px, 2px) skewX(-4.5deg); }
+      92.2% { transform: translate(13px, -2px) skewX(4.2deg); }
+      93.1% { transform: translate(-8px, -1px) skewX(-2.8deg); }
+      94.1% { transform: translate(10px, 2px) skewX(3.5deg); }
+      95.1% { transform: translate(-14px, 0px) skewX(-5.0deg); }
+      96.1% { transform: translate(7px, -2px) skewX(2.4deg); }
+      97.2% { transform: translate(-4px, 1px) skewX(-1.5deg); }
     }
     .ftr-scan {
       transform: translateX(-165px);
       opacity: 0;
-      animation: ftrScanSweep 16.0s linear 1.50s infinite;
+      animation: ftrScanSweep 16.0s linear 0.00s infinite;
     }
     @keyframes ftrScanSweep {
       0% { transform: translateX(-165px); opacity: 0; }
-      0.20% { opacity: 0.92; }
-      75.80% { opacity: 0.92; }
-      76.00%, 100% { transform: translateX(1200px); opacity: 0; }
+      0.30% { opacity: 0.92; }
+      90.70% { opacity: 0.92; }
+      91.00%, 100% { transform: translateX(1200px); opacity: 0; }
     }
-    .ftr-g1 { opacity: 0; animation: ftrTearA 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-g2 { opacity: 0; animation: ftrTearB 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-g3 { opacity: 0; animation: ftrTearC 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-g4 { opacity: 0; animation: ftrTearD 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-flash { opacity: 0; animation: ftrGlitchFlash 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-tg-green { opacity: 0; animation: ftrTextG 14.0s steps(1, end) 0.56s infinite; }
-    .ftr-tg-red { opacity: 0; animation: ftrTextR 14.0s steps(1, end) 0.56s infinite; }
+    .ftr-g1 { opacity: 0; animation: ftrTearA 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-g2 { opacity: 0; animation: ftrTearB 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-g3 { opacity: 0; animation: ftrTearC 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-g4 { opacity: 0; animation: ftrTearD 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-flash { opacity: 0; animation: ftrGlitchFlash 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-tg-green { opacity: 0; animation: ftrTextG 16.0s steps(1, end) 0.00s infinite; }
+    .ftr-tg-red { opacity: 0; animation: ftrTextR 16.0s steps(1, end) 0.00s infinite; }
     @keyframes ftrTearA {
-      0%, 93.4%, 99.4%, 100% { opacity: 0; transform: translateX(0px); }
-      93.7% { opacity: 0.95; transform: translateX(-48px); }
-      94.6% { opacity: 0.88; transform: translateX(54px); }
-      95.5% { opacity: 0.98; transform: translateX(-32px); }
-      96.5% { opacity: 0.78; transform: translateX(62px); }
-      97.5% { opacity: 0.92; transform: translateX(-24px); }
-      98.5% { opacity: 0.55; transform: translateX(18px); }
+      0%, 91.0%, 98.2%, 100% { opacity: 0; transform: translateX(0px); }
+      91.2% { opacity: 0.95; transform: translateX(-48px); }
+      92.3% { opacity: 0.88; transform: translateX(54px); }
+      93.4% { opacity: 0.98; transform: translateX(-32px); }
+      94.6% { opacity: 0.78; transform: translateX(62px); }
+      95.8% { opacity: 0.92; transform: translateX(-24px); }
+      97.0% { opacity: 0.55; transform: translateX(18px); }
     }
     @keyframes ftrTearB {
-      0%, 93.6%, 99.5%, 100% { opacity: 0; transform: translateX(0px); }
-      94.0% { opacity: 0.95; transform: translateX(52px); }
-      95.0% { opacity: 0.85; transform: translateX(-58px); }
-      96.2% { opacity: 0.96; transform: translateX(36px); }
-      97.2% { opacity: 0.80; transform: translateX(-40px); }
-      98.3% { opacity: 0.65; transform: translateX(22px); }
+      0%, 91.1%, 98.3%, 100% { opacity: 0; transform: translateX(0px); }
+      91.5% { opacity: 0.95; transform: translateX(52px); }
+      92.7% { opacity: 0.85; transform: translateX(-58px); }
+      94.0% { opacity: 0.96; transform: translateX(36px); }
+      95.4% { opacity: 0.80; transform: translateX(-40px); }
+      96.8% { opacity: 0.65; transform: translateX(22px); }
     }
     @keyframes ftrTearC {
-      0%, 93.5%, 99.6%, 100% { opacity: 0; transform: translateX(0px); }
-      94.2% { opacity: 0.92; transform: translateX(-64px); }
-      95.3% { opacity: 0.98; transform: translateX(42px); }
-      96.6% { opacity: 0.88; transform: translateX(-34px); }
-      97.9% { opacity: 0.72; transform: translateX(48px); }
+      0%, 91.0%, 98.4%, 100% { opacity: 0; transform: translateX(0px); }
+      91.8% { opacity: 0.92; transform: translateX(-64px); }
+      93.2% { opacity: 0.98; transform: translateX(42px); }
+      94.8% { opacity: 0.88; transform: translateX(-34px); }
+      96.4% { opacity: 0.72; transform: translateX(48px); }
     }
     @keyframes ftrTearD {
-      0%, 93.8%, 99.2%, 100% { opacity: 0; transform: translateX(0px); }
-      94.4% { opacity: 0.90; transform: translateX(40px); }
-      95.8% { opacity: 0.94; transform: translateX(-50px); }
-      97.1% { opacity: 0.84; transform: translateX(30px); }
+      0%, 91.2%, 98.0%, 100% { opacity: 0; transform: translateX(0px); }
+      92.0% { opacity: 0.90; transform: translateX(40px); }
+      93.7% { opacity: 0.94; transform: translateX(-50px); }
+      95.6% { opacity: 0.84; transform: translateX(30px); }
     }
     @keyframes ftrGlitchFlash {
-      0%, 93.6%, 95.0%, 96.4%, 97.4%, 100% { opacity: 0; }
-      93.9% { opacity: 0.24; }
-      96.7% { opacity: 0.18; }
+      0%, 91.1%, 92.8%, 94.6%, 96.0%, 100% { opacity: 0; }
+      91.4% { opacity: 0.24; }
+      94.9% { opacity: 0.18; }
     }
     @keyframes ftrTextG {
-      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      93.7% { opacity: 0.96; transform: translate(-18px, -3px); }
-      94.6% { opacity: 0.88; transform: translate(22px, 3px); }
-      95.5% { opacity: 0.95; transform: translate(-14px, 2px); }
-      96.6% { opacity: 0.92; transform: translate(16px, -3px); }
-      97.6% { opacity: 0.82; transform: translate(-9px, 1px); }
-      98.6% { opacity: 0.65; transform: translate(6px, 0px); }
+      0%, 91.0%, 98.3%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      91.2% { opacity: 0.96; transform: translate(-18px, -3px); }
+      92.3% { opacity: 0.88; transform: translate(22px, 3px); }
+      93.4% { opacity: 0.95; transform: translate(-14px, 2px); }
+      94.7% { opacity: 0.92; transform: translate(16px, -3px); }
+      96.0% { opacity: 0.82; transform: translate(-9px, 1px); }
+      97.2% { opacity: 0.65; transform: translate(6px, 0px); }
     }
     @keyframes ftrTextR {
-      0%, 93.4%, 99.5%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      93.7% { opacity: 0.92; transform: translate(18px, 3px); }
-      94.6% { opacity: 0.84; transform: translate(-22px, -3px); }
-      95.5% { opacity: 0.90; transform: translate(14px, -2px); }
-      96.6% { opacity: 0.88; transform: translate(-16px, 3px); }
-      97.6% { opacity: 0.78; transform: translate(9px, -1px); }
-      98.6% { opacity: 0.60; transform: translate(-6px, 0px); }
+      0%, 91.0%, 98.3%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      91.2% { opacity: 0.92; transform: translate(18px, 3px); }
+      92.3% { opacity: 0.84; transform: translate(-22px, -3px); }
+      93.4% { opacity: 0.90; transform: translate(14px, -2px); }
+      94.7% { opacity: 0.88; transform: translate(-16px, 3px); }
+      96.0% { opacity: 0.78; transform: translate(9px, -1px); }
+      97.2% { opacity: 0.60; transform: translate(-6px, 0px); }
     }
   </style>
 

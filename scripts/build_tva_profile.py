@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates 1200px TVA Prompt Engineer SVGs with synced top-to-bottom glitches and chained side-by-side scanners."""
+"""Generates 1200px TVA Prompt Engineer SVGs with 0.00s full-sync Scan -> Glitch -> Scan master loop."""
 
 import html
 import json
@@ -12,12 +12,11 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# Master Sync Clocks (identical periods keep all SVG panels permanently locked)
-SCAN_PERIOD = 16.0   # Slow sideways scanner loop (seconds)
-SCAN_DELAY = 1.50    # Shared start offset after initial boot unfold
-SCAN_ACTIVE_END = 76.0  # Active scan % of cycle (remaining 24% is quiet pause)
+# Single Master Clock (0.00s delay across every panel: Scan 0-91% -> Glitch 91-98.2% -> Scan)
+MASTER_PERIOD = 16.0    # Full Scan -> Glitch -> Reset loop duration (seconds)
+MASTER_DELAY = 0.00     # Exact 0.00s start delay for both scanner and glitch on every panel
+SCAN_ACTIVE_END = 91.0  # Exact % when scanning finishes and glitch burst immediately fires
 BEAM_W = 165
-GLITCH_PERIOD = 14.0  # Low-frequency master clock for top-to-bottom surge
 
 # Dark Translucent Glass + Sparse Orange Gridlines + Loki Glitch Palette
 BG_TOP = "#140F0B"
@@ -156,32 +155,32 @@ def tva_anim_css(
     w: int,
     h: int,
     origin_x: float,
-    boot_delay: float = 0.0,
-    glitch_delay: float = 0.0,
+    boot_delay: float = 0.00,
+    glitch_delay: float = 0.00,
     scan_start_pct: float = 0.0,
     scan_end_pct: float = SCAN_ACTIVE_END,
 ) -> str:
-    """CSS animations: sideways unfold, chained slow scanner handoff, and synced top-to-bottom aggressive glitch."""
+    """CSS animations locked to one 16.0s clock (0.00s delay): Scan (0-91%) -> Aggressive Glitch (91-98.2%) -> Scan."""
     oy = h / 2
     cx = w / 2
 
     if scan_start_pct <= 0.0:
         scan_keyframes = f"""
       0% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
-      0.20% {{ opacity: 0.92; }}
-      {scan_end_pct - 0.20:.2f}% {{ opacity: 0.92; }}
+      0.30% {{ opacity: 0.92; }}
+      {scan_end_pct - 0.30:.2f}% {{ opacity: 0.92; }}
       {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
     else:
         scan_keyframes = f"""
       0%, {scan_start_pct:.2f}% {{ transform: translateX(-{BEAM_W}px); opacity: 0; }}
-      {scan_start_pct + 0.20:.2f}% {{ opacity: 0.92; }}
-      {scan_end_pct - 0.20:.2f}% {{ opacity: 0.92; }}
+      {scan_start_pct + 0.30:.2f}% {{ opacity: 0.92; }}
+      {scan_end_pct - 0.30:.2f}% {{ opacity: 0.92; }}
       {scan_end_pct:.2f}%, 100% {{ transform: translateX({w}px); opacity: 0; }}"""
 
     return f"""
     .{prefix}-unfold {{
       transform-origin: {origin_x:.1f}px {oy:.1f}px;
-      animation: {prefix}SideOpen 1.40s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
+      animation: {prefix}SideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
     }}
     @keyframes {prefix}SideOpen {{
       0% {{ transform: scaleX(0.02); opacity: 0.15; }}
@@ -190,84 +189,84 @@ def tva_anim_css(
     }}
     .{prefix}-jolt {{
       transform-origin: {cx:.1f}px {oy:.1f}px;
-      animation: {prefix}PanelJolt {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite;
+      animation: {prefix}PanelJolt {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite;
     }}
     @keyframes {prefix}PanelJolt {{
-      0%, 93.4%, 99.6%, 100% {{ transform: translate(0px, 0px) skewX(0deg); }}
-      93.8% {{ transform: translate(-11px, 2px) skewX(-4.5deg); }}
-      94.5% {{ transform: translate(13px, -2px) skewX(4.2deg); }}
-      95.2% {{ transform: translate(-8px, -1px) skewX(-2.8deg); }}
-      96.0% {{ transform: translate(10px, 2px) skewX(3.5deg); }}
-      96.8% {{ transform: translate(-14px, 0px) skewX(-5.0deg); }}
-      97.6% {{ transform: translate(7px, -2px) skewX(2.4deg); }}
-      98.4% {{ transform: translate(-4px, 1px) skewX(-1.5deg); }}
+      0%, 91.0%, 98.4%, 100% {{ transform: translate(0px, 0px) skewX(0deg); }}
+      91.3% {{ transform: translate(-11px, 2px) skewX(-4.5deg); }}
+      92.2% {{ transform: translate(13px, -2px) skewX(4.2deg); }}
+      93.1% {{ transform: translate(-8px, -1px) skewX(-2.8deg); }}
+      94.1% {{ transform: translate(10px, 2px) skewX(3.5deg); }}
+      95.1% {{ transform: translate(-14px, 0px) skewX(-5.0deg); }}
+      96.1% {{ transform: translate(7px, -2px) skewX(2.4deg); }}
+      97.2% {{ transform: translate(-4px, 1px) skewX(-1.5deg); }}
     }}
     .{prefix}-scan {{
       transform: translateX(-{BEAM_W}px);
       opacity: 0;
-      animation: {prefix}ScanSweep {SCAN_PERIOD:.1f}s linear {SCAN_DELAY:.2f}s infinite;
+      animation: {prefix}ScanSweep {MASTER_PERIOD:.1f}s linear {MASTER_DELAY:.2f}s infinite;
     }}
     @keyframes {prefix}ScanSweep {{{scan_keyframes}
     }}
-    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-g4 {{ opacity: 0; animation: {prefix}TearD {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-flash {{ opacity: 0; animation: {prefix}GlitchFlash {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
-    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {GLITCH_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-g4 {{ opacity: 0; animation: {prefix}TearD {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-flash {{ opacity: 0; animation: {prefix}GlitchFlash {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
+    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {MASTER_PERIOD:.1f}s steps(1, end) {glitch_delay:.2f}s infinite; }}
     @keyframes {prefix}TearA {{
-      0%, 93.4%, 99.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      93.7% {{ opacity: 0.95; transform: translateX(-48px); }}
-      94.6% {{ opacity: 0.88; transform: translateX(54px); }}
-      95.5% {{ opacity: 0.98; transform: translateX(-32px); }}
-      96.5% {{ opacity: 0.78; transform: translateX(62px); }}
-      97.5% {{ opacity: 0.92; transform: translateX(-24px); }}
-      98.5% {{ opacity: 0.55; transform: translateX(18px); }}
+      0%, 91.0%, 98.2%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      91.2% {{ opacity: 0.95; transform: translateX(-48px); }}
+      92.3% {{ opacity: 0.88; transform: translateX(54px); }}
+      93.4% {{ opacity: 0.98; transform: translateX(-32px); }}
+      94.6% {{ opacity: 0.78; transform: translateX(62px); }}
+      95.8% {{ opacity: 0.92; transform: translateX(-24px); }}
+      97.0% {{ opacity: 0.55; transform: translateX(18px); }}
     }}
     @keyframes {prefix}TearB {{
-      0%, 93.6%, 99.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      94.0% {{ opacity: 0.95; transform: translateX(52px); }}
-      95.0% {{ opacity: 0.85; transform: translateX(-58px); }}
-      96.2% {{ opacity: 0.96; transform: translateX(36px); }}
-      97.2% {{ opacity: 0.80; transform: translateX(-40px); }}
-      98.3% {{ opacity: 0.65; transform: translateX(22px); }}
+      0%, 91.1%, 98.3%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      91.5% {{ opacity: 0.95; transform: translateX(52px); }}
+      92.7% {{ opacity: 0.85; transform: translateX(-58px); }}
+      94.0% {{ opacity: 0.96; transform: translateX(36px); }}
+      95.4% {{ opacity: 0.80; transform: translateX(-40px); }}
+      96.8% {{ opacity: 0.65; transform: translateX(22px); }}
     }}
     @keyframes {prefix}TearC {{
-      0%, 93.5%, 99.6%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      94.2% {{ opacity: 0.92; transform: translateX(-64px); }}
-      95.3% {{ opacity: 0.98; transform: translateX(42px); }}
-      96.6% {{ opacity: 0.88; transform: translateX(-34px); }}
-      97.9% {{ opacity: 0.72; transform: translateX(48px); }}
+      0%, 91.0%, 98.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      91.8% {{ opacity: 0.92; transform: translateX(-64px); }}
+      93.2% {{ opacity: 0.98; transform: translateX(42px); }}
+      94.8% {{ opacity: 0.88; transform: translateX(-34px); }}
+      96.4% {{ opacity: 0.72; transform: translateX(48px); }}
     }}
     @keyframes {prefix}TearD {{
-      0%, 93.8%, 99.2%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      94.4% {{ opacity: 0.90; transform: translateX(40px); }}
-      95.8% {{ opacity: 0.94; transform: translateX(-50px); }}
-      97.1% {{ opacity: 0.84; transform: translateX(30px); }}
+      0%, 91.2%, 98.0%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      92.0% {{ opacity: 0.90; transform: translateX(40px); }}
+      93.7% {{ opacity: 0.94; transform: translateX(-50px); }}
+      95.6% {{ opacity: 0.84; transform: translateX(30px); }}
     }}
     @keyframes {prefix}GlitchFlash {{
-      0%, 93.6%, 95.0%, 96.4%, 97.4%, 100% {{ opacity: 0; }}
-      93.9% {{ opacity: 0.24; }}
-      96.7% {{ opacity: 0.18; }}
+      0%, 91.1%, 92.8%, 94.6%, 96.0%, 100% {{ opacity: 0; }}
+      91.4% {{ opacity: 0.24; }}
+      94.9% {{ opacity: 0.18; }}
     }}
     @keyframes {prefix}TextG {{
-      0%, 93.4%, 99.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      93.7% {{ opacity: 0.96; transform: translate(-18px, -3px); }}
-      94.6% {{ opacity: 0.88; transform: translate(22px, 3px); }}
-      95.5% {{ opacity: 0.95; transform: translate(-14px, 2px); }}
-      96.6% {{ opacity: 0.92; transform: translate(16px, -3px); }}
-      97.6% {{ opacity: 0.82; transform: translate(-9px, 1px); }}
-      98.6% {{ opacity: 0.65; transform: translate(6px, 0px); }}
+      0%, 91.0%, 98.3%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      91.2% {{ opacity: 0.96; transform: translate(-18px, -3px); }}
+      92.3% {{ opacity: 0.88; transform: translate(22px, 3px); }}
+      93.4% {{ opacity: 0.95; transform: translate(-14px, 2px); }}
+      94.7% {{ opacity: 0.92; transform: translate(16px, -3px); }}
+      96.0% {{ opacity: 0.82; transform: translate(-9px, 1px); }}
+      97.2% {{ opacity: 0.65; transform: translate(6px, 0px); }}
     }}
     @keyframes {prefix}TextR {{
-      0%, 93.4%, 99.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      93.7% {{ opacity: 0.92; transform: translate(18px, 3px); }}
-      94.6% {{ opacity: 0.84; transform: translate(-22px, -3px); }}
-      95.5% {{ opacity: 0.90; transform: translate(14px, -2px); }}
-      96.6% {{ opacity: 0.88; transform: translate(-16px, 3px); }}
-      97.6% {{ opacity: 0.78; transform: translate(9px, -1px); }}
-      98.6% {{ opacity: 0.60; transform: translate(-6px, 0px); }}
+      0%, 91.0%, 98.3%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      91.2% {{ opacity: 0.92; transform: translate(18px, 3px); }}
+      92.3% {{ opacity: 0.84; transform: translate(-22px, -3px); }}
+      93.4% {{ opacity: 0.90; transform: translate(14px, -2px); }}
+      94.7% {{ opacity: 0.88; transform: translate(-16px, 3px); }}
+      96.0% {{ opacity: 0.78; transform: translate(9px, -1px); }}
+      97.2% {{ opacity: 0.60; transform: translate(-6px, 0px); }}
     }}"""
 
 
@@ -334,7 +333,7 @@ def build_banner() -> str:
     .blink {{ animation: blinkAnim 2.0s steps(2, start) infinite; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -220; }} }}
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.0, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="bnr-unfold">
@@ -383,11 +382,11 @@ def build_banner() -> str:
 
 
 def build_id_and_stack() -> str:
-    """Combines TVA ID Card (390px) + TemPad Loadout (794px) with chained left-to-right scanner handoff."""
+    """Combines TVA ID Card (390px) + TemPad Loadout (794px) with chained left->right scanner ending at 91% before simultaneous glitch."""
     total_w, h = 1200, 360
     lw, rw, gap = 390, 794, 16
 
-    # Proportional scanner split so speed is identical across both cards (left ends -> right starts)
+    # Proportional scanner split: left finishes at 33.36%, right runs 33.36% -> 91.00%
     d_left = lw + BEAM_W
     d_right = rw + BEAM_W
     split_pct = round(SCAN_ACTIVE_END * (d_left / (d_left + d_right)), 2)
@@ -449,8 +448,8 @@ def build_id_and_stack() -> str:
   {common_defs("idl")}
   {common_defs("idr")}
   <style>
-    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.12, glitch_delay=0.08, scan_start_pct=0.0, scan_end_pct=split_pct)}
-    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.12, glitch_delay=0.08, scan_start_pct=split_pct, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=split_pct)}
+    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=split_pct, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD -->
@@ -533,7 +532,7 @@ def build_id_and_stack() -> str:
 
 
 def build_miss_minutes() -> str:
-    """Renders an animated Miss Minutes TVA retro clock mascot synced to the master glitch & scan clocks."""
+    """Renders an animated Miss Minutes TVA retro clock mascot locked to the 0.00s Scan -> Glitch -> Scan loop."""
     w, h = 1200, 156
     eq_bars = []
     eq_specs = [
@@ -570,7 +569,7 @@ def build_miss_minutes() -> str:
   <style>
     .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.20, glitch_delay=0.16, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="mm-unfold">
@@ -660,16 +659,14 @@ def build_miss_minutes() -> str:
 
 
 def build_project_card(proj: dict, idx: int) -> str:
-    """Renders a 600px half-width project card; left cards hand off scanner directly to right cards at 38%."""
+    """Renders a 600px half-width project card; left cards hand off scanner at 45.5% to right cards, all glitching at 91.0%."""
     svg_w = 600
     card_w, card_h = 592, 220
     is_left = idx in (1, 3)
     x_off = 0 if is_left else 8
     svg_h = 228 if idx in (1, 2) else 220
     origin_x = card_w if is_left else 0
-    boot_delay = 0.25 if idx in (1, 2) else 0.36
-    glitch_delay = 0.24 if idx in (1, 2) else 0.32
-    half_scan = SCAN_ACTIVE_END / 2.0  # 38.0%
+    half_scan = SCAN_ACTIVE_END / 2.0  # 45.5%
     scan_start = 0.0 if is_left else half_scan
     scan_end = half_scan if is_left else SCAN_ACTIVE_END
     prefix = f"p{idx}"
@@ -687,7 +684,7 @@ def build_project_card(proj: dict, idx: int) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">
   {common_defs(prefix)}
   <style>
-    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=boot_delay, glitch_delay=glitch_delay, scan_start_pct=scan_start, scan_end_pct=scan_end)}
+    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=scan_start, scan_end_pct=scan_end)}
   </style>
 
   <g transform="translate({x_off}, 0)">
@@ -812,10 +809,10 @@ def fetch_github_telemetry() -> dict:
 
 
 def build_telemetry_row(stats: dict) -> str:
-    """Combines Performance Log (592px) + Languages (592px) with chained left-to-right scanner handoff."""
+    """Combines Performance Log (592px) + Languages (592px) with chained left->right scan ending at 91% before simultaneous glitch."""
     total_w, h = 1200, 232
     cw, gap = 592, 16
-    half_scan = SCAN_ACTIVE_END / 2.0  # 38.0%
+    half_scan = SCAN_ACTIVE_END / 2.0  # 45.5%
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
     metrics = [
@@ -857,8 +854,8 @@ def build_telemetry_row(stats: dict) -> str:
   {common_defs("tl")}
   {common_defs("tr")}
   <style>
-    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.32, glitch_delay=0.40, scan_start_pct=0.0, scan_end_pct=half_scan)}
-    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.32, glitch_delay=0.40, scan_start_pct=half_scan, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=half_scan)}
+    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=half_scan, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
@@ -902,7 +899,7 @@ def build_telemetry_row(stats: dict) -> str:
 
 
 def build_chrono_pruner_snake() -> str:
-    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, synced to the master clocks."""
+    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, locked to the 0.00s master loop."""
     w, h = 1200, 240
     cols, rows = 39, 7
     cell, gap = 18, 5
@@ -1003,7 +1000,7 @@ def build_chrono_pruner_snake() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("snk")}
   <style>
-    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.38, glitch_delay=0.48, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="snk-unfold">
@@ -1057,7 +1054,7 @@ def build_footer() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("ftr")}
   <style>
-    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.44, glitch_delay=0.56, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
+    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.00, glitch_delay=0.00, scan_start_pct=0.0, scan_end_pct=SCAN_ACTIVE_END)}
   </style>
 
   <g class="ftr-unfold">
