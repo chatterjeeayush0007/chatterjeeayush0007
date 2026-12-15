@@ -1,34 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 232" width="1200" height="232">
   
   <defs>
     <!-- Single Sparse 52px Orange Grid -->
-    <pattern id="tel_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+    <pattern id="tl_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
-    <pattern id="tel_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="tl_scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
     </pattern>
     <!-- Dark Translucent Smoked-Glass Panel Fill -->
-    <linearGradient id="tel_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="tl_bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
     </linearGradient>
-    <linearGradient id="tel_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="tl_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#9A3412"/>
       <stop offset="35%" stop-color="#FF7A1A"/>
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="tel_beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5B027" stop-opacity="0.2"/>
-      <stop offset="25%" stop-color="#FF7A1A" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
-      <stop offset="75%" stop-color="#34D399" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#F5B027" stop-opacity="0.2"/>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="tl_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
-    <filter id="tel_glow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="tl_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -38,130 +39,230 @@
   </defs>
   
   <defs>
-    <clipPath id="tel_l_reveal">
-      <rect x="592" y="0" width="0" height="230">
-        <animate attributeName="x" values="592;592;0" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
-        <animate attributeName="width" values="0;0;592" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
-      </rect>
-    </clipPath>
-  </defs>
-  
-  <defs>
-    <clipPath id="tel_r_reveal">
-      <rect x="0" y="0" width="0" height="230">
-        
-        <animate attributeName="width" values="0;0;592" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
-      </rect>
-    </clipPath>
+    <!-- Single Sparse 52px Orange Grid -->
+    <pattern id="tr_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
+      <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
+    </pattern>
+    <!-- Subtle CRT Scanlines -->
+    <pattern id="tr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <!-- Dark Translucent Smoked-Glass Panel Fill -->
+    <linearGradient id="tr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="tr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="35%" stop-color="#FF7A1A"/>
+      <stop offset="70%" stop-color="#F5B027"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="tr_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="tr_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
   <style>
     
-    .tel-g1 { opacity: 0; animation: telTearA 7.8s steps(1, end) 0.3s infinite; }
-    .tel-g2 { opacity: 0; animation: telTearB 7.8s steps(1, end) 0.4s infinite; }
-    .tel-g3 { opacity: 0; animation: telTearC 9.2s steps(1, end) 1.5s infinite; }
-    .tel-tg-green { opacity: 0; animation: telTextG 7.8s steps(1, end) 0.3s infinite; }
-    .tel-tg-red { opacity: 0; animation: telTextR 7.8s steps(1, end) 0.3s infinite; }
-    .tel-boot { opacity: 0; animation: telBootFlash 0.95s ease-out 0.35s 1 forwards; }
-    @keyframes telTearA {
-      0%, 91%, 94.5%, 100% { opacity: 0; transform: translateX(0px); }
-      91.4% { opacity: 0.72; transform: translateX(-14px); }
-      92.3% { opacity: 0.45; transform: translateX(18px); }
-      93.4% { opacity: 0.65; transform: translateX(-8px); }
+    .tl-unfold {
+      transform-origin: 592.0px 116.0px;
+      animation: tlSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
     }
-    @keyframes telTearB {
-      0%, 91.5%, 94.8%, 100% { opacity: 0; transform: translateX(0px); }
-      92.0% { opacity: 0.68; transform: translateX(16px); }
-      93.0% { opacity: 0.50; transform: translateX(-12px); }
+    @keyframes tlSideOpen {
+      0% { transform: scaleX(0.02); opacity: 0.15; }
+      35% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
     }
-    @keyframes telTearC {
-      0%, 93%, 95.8%, 100% { opacity: 0; transform: translateX(0px); }
-      93.6% { opacity: 0.55; transform: translateX(-18px); }
-      94.5% { opacity: 0.35; transform: translateX(10px); }
+    .tl-scan {
+      animation: tlScanSweep 5.6s ease-in-out 0.72s infinite;
     }
-    @keyframes telTextG {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.78; transform: translate(-4px, -1px); }
-      92.6% { opacity: 0.55; transform: translate(5px, 1px); }
-      93.5% { opacity: 0.72; transform: translate(-2px, 0px); }
+    @keyframes tlScanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      8% { opacity: 0.95; }
+      34% { transform: translateX(652px); opacity: 0.95; }
+      38%, 100% { transform: translateX(652px); opacity: 0; }
     }
-    @keyframes telTextR {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.68; transform: translate(4px, 1px); }
-      92.6% { opacity: 0.48; transform: translate(-5px, -1px); }
-      93.5% { opacity: 0.62; transform: translate(2px, 0px); }
+    .tl-g1 { opacity: 0; animation: tlTearA 5.2s steps(1, end) 0.32s infinite; }
+    .tl-g2 { opacity: 0; animation: tlTearB 5.2s steps(1, end) 0.40s infinite; }
+    .tl-g3 { opacity: 0; animation: tlTearC 6.3s steps(1, end) 0.92s infinite; }
+    .tl-tg-green { opacity: 0; animation: tlTextG 5.2s steps(1, end) 0.32s infinite; }
+    .tl-tg-red { opacity: 0; animation: tlTextR 5.2s steps(1, end) 0.32s infinite; }
+    @keyframes tlTearA {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
+      85% { opacity: 0.85; transform: translateX(-16px); }
+      87% { opacity: 0.60; transform: translateX(22px); }
+      89% { opacity: 0.80; transform: translateX(-10px); }
+      91% { opacity: 0.45; transform: translateX(14px); }
     }
-    @keyframes telBootFlash {
-      0%, 72% { opacity: 0; }
-      82% { opacity: 0.22; }
-      100% { opacity: 0; }
+    @keyframes tlTearB {
+      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+      86% { opacity: 0.82; transform: translateX(18px); }
+      88.5% { opacity: 0.55; transform: translateX(-14px); }
+      91.5% { opacity: 0.72; transform: translateX(10px); }
+    }
+    @keyframes tlTearC {
+      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
+      88% { opacity: 0.70; transform: translateX(-20px); }
+      90.5% { opacity: 0.45; transform: translateX(14px); }
+      93% { opacity: 0.65; transform: translateX(-8px); }
+    }
+    @keyframes tlTextG {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.85; transform: translate(-5px, -1px); }
+      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
+      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+    }
+    @keyframes tlTextR {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.78; transform: translate(5px, 1px); }
+      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
+      90% { opacity: 0.72; transform: translate(3px, 0px); }
+    }
+    
+    .tr-unfold {
+      transform-origin: 0.0px 116.0px;
+      animation: trSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+    }
+    @keyframes trSideOpen {
+      0% { transform: scaleX(0.02); opacity: 0.15; }
+      35% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .tr-scan {
+      animation: trScanSweep 6.1s ease-in-out 0.72s infinite;
+    }
+    @keyframes trScanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      8% { opacity: 0.95; }
+      34% { transform: translateX(652px); opacity: 0.95; }
+      38%, 100% { transform: translateX(652px); opacity: 0; }
+    }
+    .tr-g1 { opacity: 0; animation: trTearA 5.6s steps(1, end) 0.32s infinite; }
+    .tr-g2 { opacity: 0; animation: trTearB 5.6s steps(1, end) 0.40s infinite; }
+    .tr-g3 { opacity: 0; animation: trTearC 6.7s steps(1, end) 0.92s infinite; }
+    .tr-tg-green { opacity: 0; animation: trTextG 5.6s steps(1, end) 0.32s infinite; }
+    .tr-tg-red { opacity: 0; animation: trTextR 5.6s steps(1, end) 0.32s infinite; }
+    @keyframes trTearA {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
+      85% { opacity: 0.85; transform: translateX(-16px); }
+      87% { opacity: 0.60; transform: translateX(22px); }
+      89% { opacity: 0.80; transform: translateX(-10px); }
+      91% { opacity: 0.45; transform: translateX(14px); }
+    }
+    @keyframes trTearB {
+      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+      86% { opacity: 0.82; transform: translateX(18px); }
+      88.5% { opacity: 0.55; transform: translateX(-14px); }
+      91.5% { opacity: 0.72; transform: translateX(10px); }
+    }
+    @keyframes trTearC {
+      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
+      88% { opacity: 0.70; transform: translateX(-20px); }
+      90.5% { opacity: 0.45; transform: translateX(14px); }
+      93% { opacity: 0.65; transform: translateX(-8px); }
+    }
+    @keyframes trTextG {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.85; transform: translate(-5px, -1px); }
+      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
+      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+    }
+    @keyframes trTextR {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.78; transform: translate(5px, 1px); }
+      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
+      90% { opacity: 0.72; transform: translate(3px, 0px); }
     }
   </style>
 
-  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
+  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG (592x232) -->
   <g transform="translate(0, 0)">
-    <g clip-path="url(#tel_l_reveal)">
+    <g class="tl-unfold">
       
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_grid)"/>
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_scan)"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_grid)"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tl_scan)"/>
       
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
-    <path d="M 9 205 L 9 221 L 25 221"/>
-    <path d="M 567 221 L 583 221 L 583 205"/>
+    <path d="M 9 207 L 9 223 L 25 223"/>
+    <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
 
       <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
       <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
       <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-      <rect x="24" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
+      <rect x="24" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="66" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="66" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="88" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="104" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="134" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="134" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="156" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="172" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
 
-      <text x="24" y="212" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+      <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
       
-  <g pointer-events="none">
-    <rect class="tel-boot" x="2" y="2" width="588" height="226" rx="12" fill="#FF7A1A"/>
-    <rect class="tel-g1" x="18" y="64" width="260" height="2.6" fill="#34D399"/>
-    <rect class="tel-g1" x="343" y="69" width="165" height="1.8" fill="#FF7A1A"/>
-    <rect class="tel-g2" x="130" y="140" width="307" height="2.4" fill="#F5B027"/>
-    <rect class="tel-g2" x="28" y="146" width="142" height="1.8" fill="#EF4444"/>
-    <rect class="tel-g3" x="201" y="179" width="284" height="2.2" fill="#34D399"/>
+  <defs>
+    <clipPath id="tl_boxclip_592_232">
+      <rect x="2" y="2" width="588" height="228" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tl_boxclip_592_232)" pointer-events="none">
+    <rect class="tl-scan" x="0" y="0" width="110" height="232" fill="url(#tl_sweep)"/>
+    <rect class="tl-g1" x="18" y="62" width="272" height="3" fill="#34D399"/>
+    <rect class="tl-g1" x="331" y="68" width="177" height="2" fill="#FF7A1A"/>
+    <rect class="tl-g2" x="118" y="136" width="319" height="2.6" fill="#F5B027"/>
+    <rect class="tl-g2" x="26" y="142" width="153" height="2" fill="#EF4444"/>
+    <rect class="tl-g3" x="189" y="180" width="284" height="2.4" fill="#34D399"/>
   </g>
     </g>
-    <g filter="url(#tel_glow)"><rect x="587" y="2" width="5" height="226" rx="2" fill="url(#tel_beam)" opacity="0"><animate attributeName="x" values="587;587;0;0" keyTimes="0;0.276;0.890;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.27s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.271;0.276;0.890;1" dur="1.27s" fill="freeze"/></rect></g>
   </g>
 
-  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES -->
+  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES (592x232) -->
   <g transform="translate(608, 0)">
-    <g clip-path="url(#tel_r_reveal)">
+    <g class="tr-unfold">
       
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_grid)"/>
-  <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_scan)"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_grid)"/>
+  <rect x="1" y="1" width="590" height="230" rx="12" fill="url(#tr_scan)"/>
       
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
-    <path d="M 9 205 L 9 221 L 25 221"/>
-    <path d="M 567 221 L 583 221 L 583 205"/>
+    <path d="M 9 207 L 9 223 L 25 223"/>
+    <path d="M 567 223 L 583 223 L 583 207"/>
   </g>
 
-      <text x="26" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+      <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
       <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
-      <line x1="26" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
+      <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-      <text x="26" y="86" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="74" width="198.0" height="14" rx="3" fill="#FF7A1A"/><text x="568" y="86" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="102" width="132.0" height="14" rx="3" fill="#F5B027"/><text x="568" y="114" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
+      <text x="24" y="81" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">JavaScript</text><rect x="154" y="70" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="70" width="204.0" height="13" rx="3" fill="#FF7A1A"/><text x="568" y="81" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">60.0%</text><text x="24" y="139" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">Python</text><rect x="154" y="128" width="340" height="13" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="154" y="128" width="136.0" height="13" rx="3" fill="#F5B027"/><text x="568" y="139" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">40.0%</text>
+
+      <text x="24" y="213" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>
       
-  <g pointer-events="none">
-    <rect class="tel-boot" x="2" y="2" width="588" height="226" rx="12" fill="#FF7A1A"/>
-    <rect class="tel-g1" x="18" y="64" width="260" height="2.6" fill="#34D399"/>
-    <rect class="tel-g1" x="343" y="69" width="165" height="1.8" fill="#FF7A1A"/>
-    <rect class="tel-g2" x="130" y="140" width="307" height="2.4" fill="#F5B027"/>
-    <rect class="tel-g2" x="28" y="146" width="142" height="1.8" fill="#EF4444"/>
-    <rect class="tel-g3" x="201" y="179" width="284" height="2.2" fill="#34D399"/>
+  <defs>
+    <clipPath id="tr_boxclip_592_232">
+      <rect x="2" y="2" width="588" height="228" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tr_boxclip_592_232)" pointer-events="none">
+    <rect class="tr-scan" x="0" y="0" width="110" height="232" fill="url(#tr_sweep)"/>
+    <rect class="tr-g1" x="18" y="62" width="272" height="3" fill="#34D399"/>
+    <rect class="tr-g1" x="331" y="68" width="177" height="2" fill="#FF7A1A"/>
+    <rect class="tr-g2" x="118" y="136" width="319" height="2.6" fill="#F5B027"/>
+    <rect class="tr-g2" x="26" y="142" width="153" height="2" fill="#EF4444"/>
+    <rect class="tr-g3" x="189" y="180" width="284" height="2.4" fill="#34D399"/>
   </g>
     </g>
-    <g filter="url(#tel_glow)"><rect x="0" y="2" width="5" height="226" rx="2" fill="url(#tel_beam)" opacity="0"><animate attributeName="x" values="0;0;587;587" keyTimes="0;0.276;0.890;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.27s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.271;0.276;0.890;1" dur="1.27s" fill="freeze"/></rect></g>
   </g>
 </svg>

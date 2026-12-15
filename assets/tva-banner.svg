@@ -21,12 +21,13 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="bnr_beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5B027" stop-opacity="0.2"/>
-      <stop offset="25%" stop-color="#FF7A1A" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
-      <stop offset="75%" stop-color="#34D399" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#F5B027" stop-opacity="0.2"/>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="bnr_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
     <filter id="bnr_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -36,63 +37,69 @@
       </feMerge>
     </filter>
   </defs>
-  
-  <defs>
-    <clipPath id="bnr_reveal">
-      <rect x="600.0" y="0" width="0" height="245">
-        <animate attributeName="x" values="600.0;0" keyTimes="0;1" calcMode="spline" keySplines="0.16 1 0.3 1" dur="0.80s" fill="freeze"/>
-        <animate attributeName="width" values="0;1200" keyTimes="0;1" calcMode="spline" keySplines="0.16 1 0.3 1" dur="0.80s" fill="freeze"/>
-      </rect>
-    </clipPath>
-  </defs>
   <style>
-    .pulse { stroke-dasharray: 14 8; animation: flow 10s linear infinite; }
-    .blink { animation: blinkAnim 2.2s steps(2, start) infinite; }
+    .pulse { stroke-dasharray: 14 8; animation: flow 9s linear infinite; }
+    .blink { animation: blinkAnim 2.0s steps(2, start) infinite; }
     @keyframes flow { to { stroke-dashoffset: -220; } }
     @keyframes blinkAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     
-    .bnr-g1 { opacity: 0; animation: bnrTearA 6.4s steps(1, end) 0.0s infinite; }
-    .bnr-g2 { opacity: 0; animation: bnrTearB 6.4s steps(1, end) 0.1s infinite; }
-    .bnr-g3 { opacity: 0; animation: bnrTearC 7.8s steps(1, end) 1.2s infinite; }
-    .bnr-tg-green { opacity: 0; animation: bnrTextG 6.4s steps(1, end) 0.0s infinite; }
-    .bnr-tg-red { opacity: 0; animation: bnrTextR 6.4s steps(1, end) 0.0s infinite; }
-    .bnr-boot { opacity: 0; animation: bnrBootFlash 0.95s ease-out 0.00s 1 forwards; }
+    .bnr-unfold {
+      transform-origin: 600.0px 122.5px;
+      animation: bnrSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
+    }
+    @keyframes bnrSideOpen {
+      0% { transform: scaleX(0.02); opacity: 0.15; }
+      35% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .bnr-scan {
+      animation: bnrScanSweep 5.2s ease-in-out 0.40s infinite;
+    }
+    @keyframes bnrScanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      8% { opacity: 0.95; }
+      34% { transform: translateX(1260px); opacity: 0.95; }
+      38%, 100% { transform: translateX(1260px); opacity: 0; }
+    }
+    .bnr-g1 { opacity: 0; animation: bnrTearA 4.4s steps(1, end) 0.00s infinite; }
+    .bnr-g2 { opacity: 0; animation: bnrTearB 4.4s steps(1, end) 0.08s infinite; }
+    .bnr-g3 { opacity: 0; animation: bnrTearC 5.5s steps(1, end) 0.60s infinite; }
+    .bnr-tg-green { opacity: 0; animation: bnrTextG 4.4s steps(1, end) 0.00s infinite; }
+    .bnr-tg-red { opacity: 0; animation: bnrTextR 4.4s steps(1, end) 0.00s infinite; }
     @keyframes bnrTearA {
-      0%, 91%, 94.5%, 100% { opacity: 0; transform: translateX(0px); }
-      91.4% { opacity: 0.72; transform: translateX(-14px); }
-      92.3% { opacity: 0.45; transform: translateX(18px); }
-      93.4% { opacity: 0.65; transform: translateX(-8px); }
+      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
+      85% { opacity: 0.85; transform: translateX(-16px); }
+      87% { opacity: 0.60; transform: translateX(22px); }
+      89% { opacity: 0.80; transform: translateX(-10px); }
+      91% { opacity: 0.45; transform: translateX(14px); }
     }
     @keyframes bnrTearB {
-      0%, 91.5%, 94.8%, 100% { opacity: 0; transform: translateX(0px); }
-      92.0% { opacity: 0.68; transform: translateX(16px); }
-      93.0% { opacity: 0.50; transform: translateX(-12px); }
+      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+      86% { opacity: 0.82; transform: translateX(18px); }
+      88.5% { opacity: 0.55; transform: translateX(-14px); }
+      91.5% { opacity: 0.72; transform: translateX(10px); }
     }
     @keyframes bnrTearC {
-      0%, 93%, 95.8%, 100% { opacity: 0; transform: translateX(0px); }
-      93.6% { opacity: 0.55; transform: translateX(-18px); }
-      94.5% { opacity: 0.35; transform: translateX(10px); }
+      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
+      88% { opacity: 0.70; transform: translateX(-20px); }
+      90.5% { opacity: 0.45; transform: translateX(14px); }
+      93% { opacity: 0.65; transform: translateX(-8px); }
     }
     @keyframes bnrTextG {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.78; transform: translate(-4px, -1px); }
-      92.6% { opacity: 0.55; transform: translate(5px, 1px); }
-      93.5% { opacity: 0.72; transform: translate(-2px, 0px); }
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.85; transform: translate(-5px, -1px); }
+      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
+      90% { opacity: 0.80; transform: translate(-3px, 0px); }
     }
     @keyframes bnrTextR {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.68; transform: translate(4px, 1px); }
-      92.6% { opacity: 0.48; transform: translate(-5px, -1px); }
-      93.5% { opacity: 0.62; transform: translate(2px, 0px); }
-    }
-    @keyframes bnrBootFlash {
-      0%, 72% { opacity: 0; }
-      82% { opacity: 0.22; }
-      100% { opacity: 0; }
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.78; transform: translate(5px, 1px); }
+      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
+      90% { opacity: 0.72; transform: translate(3px, 0px); }
     }
   </style>
 
-  <g clip-path="url(#bnr_reveal)">
+  <g class="bnr-unfold">
     
   <rect x="1" y="1" width="1198" height="243" rx="12" fill="url(#bnr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="1198" height="243" rx="12" fill="url(#bnr_grid)"/>
@@ -131,24 +138,28 @@
     <circle cx="710" cy="112" r="3.5" fill="#34D399"/>
     <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-    <!-- Main Identity with Loki Chromatic Time-Slipping Glitch Echo -->
+    <!-- Main Identity with Loki Chromatic Glitch -->
     <text class="bnr-tg-green" x="38" y="106" fill="#34D399" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
     <text class="bnr-tg-red" x="38" y="106" fill="#EF4444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
     <text x="38" y="106" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-    <text x="40" y="136" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
+    <text x="40" y="136" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
     <text x="38" y="222" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
     <text x="1162" y="222" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 
     
-  <g pointer-events="none">
-    <rect class="bnr-boot" x="2" y="2" width="1196" height="241" rx="12" fill="#FF7A1A"/>
-    <rect class="bnr-g1" x="18" y="68" width="528" height="2.6" fill="#34D399"/>
-    <rect class="bnr-g1" x="696" y="73" width="336" height="1.8" fill="#FF7A1A"/>
-    <rect class="bnr-g2" x="264" y="149" width="624" height="2.4" fill="#F5B027"/>
-    <rect class="bnr-g2" x="28" y="155" width="288" height="1.8" fill="#EF4444"/>
-    <rect class="bnr-g3" x="408" y="191" width="576" height="2.2" fill="#34D399"/>
+  <defs>
+    <clipPath id="bnr_boxclip_1200_245">
+      <rect x="2" y="2" width="1196" height="241" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bnr_boxclip_1200_245)" pointer-events="none">
+    <rect class="bnr-scan" x="0" y="0" width="110" height="245" fill="url(#bnr_sweep)"/>
+    <rect class="bnr-g1" x="18" y="66" width="552" height="3" fill="#34D399"/>
+    <rect class="bnr-g1" x="672" y="72" width="360" height="2" fill="#FF7A1A"/>
+    <rect class="bnr-g2" x="240" y="144" width="648" height="2.6" fill="#F5B027"/>
+    <rect class="bnr-g2" x="26" y="150" width="312" height="2" fill="#EF4444"/>
+    <rect class="bnr-g3" x="384" y="191" width="576" height="2.4" fill="#34D399"/>
   </g>
   </g>
-  <g filter="url(#bnr_glow)"><rect x="597.5" y="2" width="5" height="241" rx="2" fill="url(#bnr_beam)" opacity="0"><animate attributeName="x" values="597.5;0;0" keyTimes="0;0.851;1" calcMode="spline" keySplines="0.16 1 0.3 1; 0 0 1 1" dur="0.94s" fill="freeze"/><animate attributeName="opacity" values="1;0.95;0" keyTimes="0;0.851;1" dur="0.94s" fill="freeze"/></rect><rect x="597.5" y="2" width="5" height="241" rx="2" fill="url(#bnr_beam)" opacity="0"><animate attributeName="x" values="597.5;1195;1195" keyTimes="0;0.851;1" calcMode="spline" keySplines="0.16 1 0.3 1; 0 0 1 1" dur="0.94s" fill="freeze"/><animate attributeName="opacity" values="1;0.95;0" keyTimes="0;0.851;1" dur="0.94s" fill="freeze"/></rect></g>
 </svg>

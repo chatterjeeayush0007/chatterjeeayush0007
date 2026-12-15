@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates sideways-animated, temporal-glitch 1200px TVA & Loki profile SVGs."""
+"""Generates pixel-aligned 1200px sideways-animated TVA Prompt Engineer & Loki profile SVGs."""
 
 import html
 import json
@@ -92,7 +92,7 @@ PROJECTS = [
 ]
 
 STACK_ROWS = [
-    ("AI / ML CORE", ["Python", "Scikit-learn", "NetworkX", "AI Extraction"]),
+    ("AI / ML CORE", ["Python", "Scikit-learn", "NetworkX", "Prompt Eng."]),
     ("BACKEND", ["FastAPI", "Uvicorn", "Node.js", "Socket.IO"]),
     ("FRONTEND & DJ", ["React", "Vite", "JavaScript", "Web Audio API"]),
     ("DATA & MEDIA", ["PostgreSQL", "Redis", "MongoDB", "Firebase", "FFmpeg"]),
@@ -126,12 +126,13 @@ def common_defs(prefix: str) -> str:
       <stop offset="70%" stop-color="{TVA_GOLD}"/>
       <stop offset="100%" stop-color="{LOKI_GLOW}"/>
     </linearGradient>
-    <linearGradient id="{prefix}_beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{TVA_GOLD}" stop-opacity="0.2"/>
-      <stop offset="25%" stop-color="{TVA_ORANGE}" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
-      <stop offset="75%" stop-color="{LOKI_GLOW}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="{TVA_GOLD}" stop-opacity="0.2"/>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="{prefix}_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{TVA_ORANGE}" stop-opacity="0"/>
+      <stop offset="55%" stop-color="{TVA_ORANGE}" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="{TVA_GOLD}" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="{LOKI_GLOW}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
     <filter id="{prefix}_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -143,164 +144,93 @@ def common_defs(prefix: str) -> str:
   </defs>"""
 
 
-def reveal_clip(clip_id: str, w: int, h: int, mode: str = "center", delay: float = 0.0, dur: float = 0.85) -> str:
-    """SMIL clipPath that unfolds a panel sideways ('center', 'ltr', or 'rtl')."""
-    total = delay + dur
-    if delay > 0:
-        kt = f"0;{delay / total:.3f};1"
-        splines = "0 0 1 1; 0.16 1 0.3 1"
-        if mode == "center":
-            mid = w / 2
-            x_vals = f"{mid:.1f};{mid:.1f};0"
-            w_vals = f"0;0;{w}"
-            x0 = f"{mid:.1f}"
-        elif mode == "rtl":
-            x_vals = f"{w};{w};0"
-            w_vals = f"0;0;{w}"
-            x0 = str(w)
-        else:  # ltr
-            x_vals = "0;0;0"
-            w_vals = f"0;0;{w}"
-            x0 = "0"
-    else:
-        kt = "0;1"
-        splines = "0.16 1 0.3 1"
-        if mode == "center":
-            mid = w / 2
-            x_vals = f"{mid:.1f};0"
-            w_vals = f"0;{w}"
-            x0 = f"{mid:.1f}"
-        elif mode == "rtl":
-            x_vals = f"{w};0"
-            w_vals = f"0;{w}"
-            x0 = str(w)
-        else:
-            x_vals = "0;0"
-            w_vals = f"0;{w}"
-            x0 = "0"
-
-    x_anim = (
-        f'<animate attributeName="x" values="{x_vals}" keyTimes="{kt}" '
-        f'calcMode="spline" keySplines="{splines}" dur="{total:.2f}s" fill="freeze"/>'
-        if mode != "ltr"
-        else ""
-    )
+def tva_anim_css(
+    prefix: str,
+    w: int,
+    h: int,
+    origin_x: float,
+    boot_delay: float = 0.0,
+    scan_period: float = 5.4,
+    glitch_period: float = 4.6,
+) -> str:
+    """CSS animations: sideways scaleX boot unfold, repeating sideways laser sweep, and Loki temporal glitch."""
+    oy = h / 2
     return f"""
-  <defs>
-    <clipPath id="{clip_id}">
-      <rect x="{x0}" y="0" width="0" height="{h}">
-        {x_anim}
-        <animate attributeName="width" values="{w_vals}" keyTimes="{kt}" calcMode="spline" keySplines="{splines}" dur="{total:.2f}s" fill="freeze"/>
-      </rect>
-    </clipPath>
-  </defs>"""
-
-
-def shutter_beams(prefix: str, w: int, h: int, mode: str = "center", delay: float = 0.0, dur: float = 0.85) -> str:
-    """Glowing vertical TVA TemPad laser edges that ride the sideways opening seam and fade out."""
-    total = delay + dur + 0.14
-    t0 = delay / total
-    t1 = (delay + dur) / total
-    if delay > 0:
-        kt_pos = f"0;{t0:.3f};{t1:.3f};1"
-        sp_pos = "0 0 1 1; 0.16 1 0.3 1; 0 0 1 1"
-        kt_op = f"0;{max(0.001, t0 - 0.005):.3f};{t0:.3f};{t1:.3f};1"
-        op_vals = "0;0;1;0.95;0"
-    else:
-        kt_pos = f"0;{t1:.3f};1"
-        sp_pos = "0.16 1 0.3 1; 0 0 1 1"
-        kt_op = f"0;{t1:.3f};1"
-        op_vals = "1;0.95;0"
-
-    beams = []
-    if mode == "center":
-        mid = w / 2 - 2.5
-        l_vals = f"{mid:.1f};{mid:.1f};0;0" if delay > 0 else f"{mid:.1f};0;0"
-        r_vals = f"{mid:.1f};{mid:.1f};{w - 5};{w - 5}" if delay > 0 else f"{mid:.1f};{w - 5};{w - 5}"
-        for start_x, vals in ((mid, l_vals), (mid, r_vals)):
-            beams.append(
-                f'<rect x="{start_x:.1f}" y="2" width="5" height="{h - 4}" rx="2" fill="url(#{prefix}_beam)" opacity="0">'
-                f'<animate attributeName="x" values="{vals}" keyTimes="{kt_pos}" calcMode="spline" keySplines="{sp_pos}" dur="{total:.2f}s" fill="freeze"/>'
-                f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt_op}" dur="{total:.2f}s" fill="freeze"/>'
-                f'</rect>'
-            )
-    elif mode == "rtl":
-        vals = f"{w - 5};{w - 5};0;0" if delay > 0 else f"{w - 5};0;0"
-        beams.append(
-            f'<rect x="{w - 5}" y="2" width="5" height="{h - 4}" rx="2" fill="url(#{prefix}_beam)" opacity="0">'
-            f'<animate attributeName="x" values="{vals}" keyTimes="{kt_pos}" calcMode="spline" keySplines="{sp_pos}" dur="{total:.2f}s" fill="freeze"/>'
-            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt_op}" dur="{total:.2f}s" fill="freeze"/>'
-            f'</rect>'
-        )
-    else:  # ltr
-        vals = f"0;0;{w - 5};{w - 5}" if delay > 0 else f"0;{w - 5};{w - 5}"
-        beams.append(
-            f'<rect x="0" y="2" width="5" height="{h - 4}" rx="2" fill="url(#{prefix}_beam)" opacity="0">'
-            f'<animate attributeName="x" values="{vals}" keyTimes="{kt_pos}" calcMode="spline" keySplines="{sp_pos}" dur="{total:.2f}s" fill="freeze"/>'
-            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt_op}" dur="{total:.2f}s" fill="freeze"/>'
-            f'</rect>'
-        )
-
-    return f'<g filter="url(#{prefix}_glow)">{"".join(beams)}</g>'
-
-
-def glitch_css(prefix: str, period: float = 6.8, offset_delay: float = 0.0) -> str:
-    """Scoped CSS keyframes for Loki time-slipping chromatic text glitch and horizontal CRT tears."""
-    return f"""
-    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {period:.1f}s steps(1, end) {offset_delay:.1f}s infinite; }}
-    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {period:.1f}s steps(1, end) {offset_delay + 0.06:.1f}s infinite; }}
-    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {period + 1.4:.1f}s steps(1, end) {offset_delay + 1.2:.1f}s infinite; }}
-    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {period:.1f}s steps(1, end) {offset_delay:.1f}s infinite; }}
-    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {period:.1f}s steps(1, end) {offset_delay:.1f}s infinite; }}
-    .{prefix}-boot {{ opacity: 0; animation: {prefix}BootFlash 0.95s ease-out {offset_delay:.2f}s 1 forwards; }}
+    .{prefix}-unfold {{
+      transform-origin: {origin_x:.1f}px {oy:.1f}px;
+      animation: {prefix}SideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) {boot_delay:.2f}s both;
+    }}
+    @keyframes {prefix}SideOpen {{
+      0% {{ transform: scaleX(0.02); opacity: 0.15; }}
+      35% {{ opacity: 1; }}
+      100% {{ transform: scaleX(1); opacity: 1; }}
+    }}
+    .{prefix}-scan {{
+      animation: {prefix}ScanSweep {scan_period:.1f}s ease-in-out {boot_delay + 0.4:.2f}s infinite;
+    }}
+    @keyframes {prefix}ScanSweep {{
+      0% {{ transform: translateX(-140px); opacity: 0; }}
+      8% {{ opacity: 0.95; }}
+      34% {{ transform: translateX({w + 60}px); opacity: 0.95; }}
+      38%, 100% {{ transform: translateX({w + 60}px); opacity: 0; }}
+    }}
+    .{prefix}-g1 {{ opacity: 0; animation: {prefix}TearA {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
+    .{prefix}-g2 {{ opacity: 0; animation: {prefix}TearB {glitch_period:.1f}s steps(1, end) {boot_delay + 0.08:.2f}s infinite; }}
+    .{prefix}-g3 {{ opacity: 0; animation: {prefix}TearC {glitch_period + 1.1:.1f}s steps(1, end) {boot_delay + 0.6:.2f}s infinite; }}
+    .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
+    .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {glitch_period:.1f}s steps(1, end) {boot_delay:.2f}s infinite; }}
     @keyframes {prefix}TearA {{
-      0%, 91%, 94.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      91.4% {{ opacity: 0.72; transform: translateX(-14px); }}
-      92.3% {{ opacity: 0.45; transform: translateX(18px); }}
-      93.4% {{ opacity: 0.65; transform: translateX(-8px); }}
+      0%, 84%, 93%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      85% {{ opacity: 0.85; transform: translateX(-16px); }}
+      87% {{ opacity: 0.60; transform: translateX(22px); }}
+      89% {{ opacity: 0.80; transform: translateX(-10px); }}
+      91% {{ opacity: 0.45; transform: translateX(14px); }}
     }}
     @keyframes {prefix}TearB {{
-      0%, 91.5%, 94.8%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      92.0% {{ opacity: 0.68; transform: translateX(16px); }}
-      93.0% {{ opacity: 0.50; transform: translateX(-12px); }}
+      0%, 85%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      86% {{ opacity: 0.82; transform: translateX(18px); }}
+      88.5% {{ opacity: 0.55; transform: translateX(-14px); }}
+      91.5% {{ opacity: 0.72; transform: translateX(10px); }}
     }}
     @keyframes {prefix}TearC {{
-      0%, 93%, 95.8%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      93.6% {{ opacity: 0.55; transform: translateX(-18px); }}
-      94.5% {{ opacity: 0.35; transform: translateX(10px); }}
+      0%, 87%, 95%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      88% {{ opacity: 0.70; transform: translateX(-20px); }}
+      90.5% {{ opacity: 0.45; transform: translateX(14px); }}
+      93% {{ opacity: 0.65; transform: translateX(-8px); }}
     }}
     @keyframes {prefix}TextG {{
-      0%, 91%, 94.2%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      91.5% {{ opacity: 0.78; transform: translate(-4px, -1px); }}
-      92.6% {{ opacity: 0.55; transform: translate(5px, 1px); }}
-      93.5% {{ opacity: 0.72; transform: translate(-2px, 0px); }}
+      0%, 84%, 93%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      85% {{ opacity: 0.85; transform: translate(-5px, -1px); }}
+      87.5% {{ opacity: 0.65; transform: translate(6px, 1px); }}
+      90% {{ opacity: 0.80; transform: translate(-3px, 0px); }}
     }}
     @keyframes {prefix}TextR {{
-      0%, 91%, 94.2%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      91.5% {{ opacity: 0.68; transform: translate(4px, 1px); }}
-      92.6% {{ opacity: 0.48; transform: translate(-5px, -1px); }}
-      93.5% {{ opacity: 0.62; transform: translate(2px, 0px); }}
-    }}
-    @keyframes {prefix}BootFlash {{
-      0%, 72% {{ opacity: 0; }}
-      82% {{ opacity: 0.22; }}
-      100% {{ opacity: 0; }}
+      0%, 84%, 93%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      85% {{ opacity: 0.78; transform: translate(5px, 1px); }}
+      87.5% {{ opacity: 0.58; transform: translate(-6px, -1px); }}
+      90% {{ opacity: 0.72; transform: translate(3px, 0px); }}
     }}"""
 
 
-def glitch_slices(prefix: str, w: int, h: int) -> str:
-    """Thin horizontal TVA orange/emerald/gold glitch tear bars + subtle boot flash."""
-    y1 = int(h * 0.28)
-    y2 = int(h * 0.61)
+def panel_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
+    """Clipped sideways scanner sweep + horizontal Loki/TVA glitch tear slices."""
+    y1 = int(h * 0.27)
+    y2 = int(h * 0.59)
     y3 = int(h * 0.78)
+    clip_id = f"{prefix}_boxclip_{w}_{h}"
     return f"""
-  <g pointer-events="none">
-    <rect class="{prefix}-boot" x="2" y="2" width="{w - 4}" height="{h - 4}" rx="12" fill="{TVA_ORANGE}"/>
-    <rect class="{prefix}-g1" x="18" y="{y1}" width="{int(w * 0.44)}" height="2.6" fill="{LOKI_GLOW}"/>
-    <rect class="{prefix}-g1" x="{int(w * 0.58)}" y="{y1 + 5}" width="{int(w * 0.28)}" height="1.8" fill="{TVA_ORANGE}"/>
-    <rect class="{prefix}-g2" x="{int(w * 0.22)}" y="{y2}" width="{int(w * 0.52)}" height="2.4" fill="{TVA_GOLD}"/>
-    <rect class="{prefix}-g2" x="28" y="{y2 + 6}" width="{int(w * 0.24)}" height="1.8" fill="{REDLINE}"/>
-    <rect class="{prefix}-g3" x="{int(w * 0.34)}" y="{y3}" width="{int(w * 0.48)}" height="2.2" fill="{LOKI_GLOW}"/>
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="{rx}"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#{clip_id})" pointer-events="none">
+    <rect class="{prefix}-scan" x="0" y="0" width="110" height="{h}" fill="url(#{prefix}_sweep)"/>
+    <rect class="{prefix}-g1" x="18" y="{y1}" width="{int(w * 0.46)}" height="3" fill="{LOKI_GLOW}"/>
+    <rect class="{prefix}-g1" x="{int(w * 0.56)}" y="{y1 + 6}" width="{int(w * 0.30)}" height="2" fill="{TVA_ORANGE}"/>
+    <rect class="{prefix}-g2" x="{int(w * 0.20)}" y="{y2}" width="{int(w * 0.54)}" height="2.6" fill="{TVA_GOLD}"/>
+    <rect class="{prefix}-g2" x="26" y="{y2 + 6}" width="{int(w * 0.26)}" height="2" fill="{REDLINE}"/>
+    <rect class="{prefix}-g3" x="{int(w * 0.32)}" y="{y3}" width="{int(w * 0.48)}" height="2.4" fill="{LOKI_GLOW}"/>
   </g>"""
 
 
@@ -335,16 +265,15 @@ def build_banner() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("bnr")}
-  {reveal_clip("bnr_reveal", w, h, mode="center", delay=0.0, dur=0.80)}
   <style>
-    .pulse {{ stroke-dasharray: 14 8; animation: flow 10s linear infinite; }}
-    .blink {{ animation: blinkAnim 2.2s steps(2, start) infinite; }}
+    .pulse {{ stroke-dasharray: 14 8; animation: flow 9s linear infinite; }}
+    .blink {{ animation: blinkAnim 2.0s steps(2, start) infinite; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -220; }} }}
     @keyframes blinkAnim {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {glitch_css("bnr", period=6.4, offset_delay=0.0)}
+    {tva_anim_css("bnr", w, h, origin_x=w / 2, boot_delay=0.0, scan_period=5.2, glitch_period=4.4)}
   </style>
 
-  <g clip-path="url(#bnr_reveal)">
+  <g class="bnr-unfold">
     {panel_backdrop("bnr", w, h, rx=12)}
     <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#bnr_stripe)"/>
     {corner_brackets(w, h, pad=10)}
@@ -374,25 +303,24 @@ def build_banner() -> str:
     <circle cx="710" cy="112" r="3.5" fill="{LOKI_GLOW}"/>
     <path d="M 760 158 C 830 158, 875 202, 975 210" fill="none" stroke="{REDLINE}" stroke-width="1.8" opacity="0.85" class="pulse"/>
 
-    <!-- Main Identity with Loki Chromatic Time-Slipping Glitch Echo -->
+    <!-- Main Identity with Loki Chromatic Glitch -->
     <text class="bnr-tg-green" x="38" y="106" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
     <text class="bnr-tg-red" x="38" y="106" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
     <text x="38" y="106" fill="{CREAM}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-    <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TEMPORAL SYSTEMS ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
+    <text x="40" y="136" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
 
     <text x="38" y="222" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616</text>
     <text x="{w - 38}" y="222" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">FOR ALL TIME. ALWAYS.</text>
 
-    {glitch_slices("bnr", w, h)}
+    {panel_overlay("bnr", w, h, rx=12)}
   </g>
-  {shutter_beams("bnr", w, h, mode="center", delay=0.0, dur=0.80)}
 </svg>"""
 
 
 def build_id_and_stack() -> str:
-    """Combines TVA Employee ID Card (388px) + TemPad Loadout (796px), unfolding outward from their seam."""
+    """Combines TVA Employee ID Card (390px) + TemPad Equipment Loadout (794px) into one exact 1200px row."""
     total_w, h = 1200, 360
-    lw, rw, gap = 388, 796, 16
+    lw, rw, gap = 390, 794, 16  # 390 + 16 + 794 = 1200 exact
 
     id_rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),
@@ -404,15 +332,15 @@ def build_id_and_stack() -> str:
     y = 198
     for label, val in id_rows:
         row_svg.append(
-            f'<text x="26" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
-            f'<text x="{lw - 26}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
-            f'<line x1="26" y1="{y + 8}" x2="{lw - 26}" y2="{y + 8}" stroke="{BORDER_DIM}" stroke-width="1" opacity="0.65"/>'
+            f'<text x="22" y="{y}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{label}</text>'
+            f'<text x="{lw - 22}" y="{y}" text-anchor="end" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{val}</text>'
+            f'<line x1="22" y1="{y + 8}" x2="{lw - 22}" y2="{y + 8}" stroke="{BORDER_DIM}" stroke-width="1" opacity="0.65"/>'
         )
         y += 25
 
     bar_widths = [3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 2, 3, 1, 2, 1, 3, 2, 4, 1, 2]
     barcode_svg = []
-    bx = 28
+    bx = 24
     for i, bw in enumerate(bar_widths):
         if i % 2 == 0:
             barcode_svg.append(
@@ -420,63 +348,74 @@ def build_id_and_stack() -> str:
             )
         bx += bw * 2 + 2
 
+    # Auto-justified stack pills: every row spans exact x=174..652 (478px) right next to SYS.CORE (x=666..768)
     blocks = []
-    sy = 90
+    sy = 92
+    pill_area_start = 174
+    pill_area_w = 478
+    pill_gap = 8
     for category, items in STACK_ROWS:
         blocks.append(
-            f'<rect x="28" y="{sy - 16}" width="146" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="34" y="{sy - 7}" width="6" height="14" rx="1" fill="{TVA_ORANGE}"/>'
-            f'<text x="48" y="{sy + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{esc(category)}</text>'
+            f'<rect x="26" y="{sy - 16}" width="136" height="32" rx="4" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<rect x="32" y="{sy - 7}" width="5" height="14" rx="1" fill="{TVA_ORANGE}"/>'
+            f'<text x="44" y="{sy + 4}" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(category)}</text>'
         )
-        sx = 188
-        for item in items:
-            pill_w = max(84, len(item) * 8.4 + 24)
+        avail = pill_area_w - pill_gap * (len(items) - 1)
+        weights = [len(item) + 3.5 for item in items]
+        w_sum = sum(weights)
+        sx = float(pill_area_start)
+        for idx, (item, wt) in enumerate(zip(items, weights)):
+            if idx == len(items) - 1:
+                pill_w = (pill_area_start + pill_area_w) - sx
+            else:
+                pill_w = round(avail * (wt / w_sum), 1)
             blocks.append(
-                f'<rect x="{sx}" y="{sy - 16}" width="{pill_w:.0f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
-                f'<text x="{sx + pill_w / 2:.1f}" y="{sy + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12">{esc(item)}</text>'
+                f'<rect x="{sx:.1f}" y="{sy - 16}" width="{pill_w:.1f}" height="32" rx="5" fill="{PANEL_INSET}" fill-opacity="0.74" stroke="{TVA_ORANGE}" stroke-opacity="0.75" stroke-width="1.1"/>'
+                f'<text x="{sx + pill_w / 2:.1f}" y="{sy + 4}" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5">{esc(item)}</text>'
             )
-            sx += pill_w + 10
-        sy += 61
+            sx += pill_w + pill_gap
+        sy += 58
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
-  {common_defs("ids")}
-  {reveal_clip("ids_l_reveal", lw, h, mode="rtl", delay=0.14, dur=0.78)}
-  {reveal_clip("ids_r_reveal", rw, h, mode="ltr", delay=0.14, dur=0.84)}
+  {common_defs("idl")}
+  {common_defs("idr")}
   <style>
-    {glitch_css("ids", period=7.6, offset_delay=0.14)}
+    {tva_anim_css("idl", lw, h, origin_x=lw, boot_delay=0.12, scan_period=5.8, glitch_period=5.0)}
+    {tva_anim_css("idr", rw, h, origin_x=0, boot_delay=0.12, scan_period=6.0, glitch_period=5.4)}
   </style>
 
   <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD (Unfolds Right-to-Left from Seam) -->
   <g transform="translate(0, 0)">
-    <g clip-path="url(#ids_l_reveal)">
-      {panel_backdrop("ids", lw, h, rx=14, stroke=TVA_ORANGE)}
+    <g class="idl-unfold">
+      {panel_backdrop("idl", lw, h, rx=14, stroke=TVA_ORANGE)}
 
-      <rect x="152" y="12" width="84" height="12" rx="6" fill="#050505" stroke="{BORDER}" stroke-width="1.5"/>
+      <rect x="153" y="12" width="84" height="12" rx="6" fill="#050505" stroke="{BORDER}" stroke-width="1.5"/>
 
       <rect x="20" y="34" width="{lw - 40}" height="28" rx="4" fill="{PANEL_INSET}" fill-opacity="0.82" stroke="{TVA_ORANGE}" stroke-width="1.2"/>
       <text x="{lw / 2:.0f}" y="52" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
-      <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
-      <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
-      <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
-      <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
-      <text x="67" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
-      <rect x="31" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
-      <text x="67" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
+      <rect x="22" y="72" width="86" height="98" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
+      <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="{TVA_GOLD}"/>
+      <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="{TVA_GOLD}"/>
+      <circle cx="65" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
+      <text x="65" y="120" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="10" font-weight="700">L1130</text>
+      <rect x="29" y="142" width="72" height="20" rx="3" fill="{TVA_RUST}" fill-opacity="0.45" stroke="{TVA_ORANGE}" stroke-width="1"/>
+      <text x="65" y="155" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_SANS}" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
 
-      <text class="ids-tg-green" x="124" y="90" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-      <text x="124" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-      <text x="124" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-      <rect x="124" y="119" width="166" height="21" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.18" stroke="{LOKI_GLOW}" stroke-width="1"/>
-      <text x="207" y="133" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
-      <text x="124" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+      <text class="idl-tg-green" x="122" y="90" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text class="idl-tg-red" x="122" y="90" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text x="122" y="90" fill="{CREAM}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text x="122" y="109" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
+      <rect x="122" y="119" width="246" height="22" rx="3" fill="{LOKI_GREEN}" fill-opacity="0.18" stroke="{LOKI_GLOW}" stroke-width="1"/>
+      <text x="245" y="134" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
+      <text x="122" y="161" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
 
-      <line x1="24" y1="179" x2="{lw - 24}" y2="179" stroke="{BORDER_DIM}" stroke-width="1.2"/>
+      <line x1="22" y1="179" x2="{lw - 22}" y2="179" stroke="{BORDER_DIM}" stroke-width="1.2"/>
 
       {''.join(row_svg)}
       {''.join(barcode_svg)}
 
-      <g transform="translate(332, 314) rotate(-8)">
+      <g transform="translate(334, 314) rotate(-8)">
         <circle cx="0" cy="0" r="23" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{TVA_ORANGE}" stroke-width="1.6" stroke-dasharray="3 2"/>
         <circle cx="0" cy="0" r="18" fill="none" stroke="{TVA_GOLD}" stroke-width="1"/>
         <text x="0" y="-2" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="8.5" font-weight="900">TVA</text>
@@ -484,45 +423,45 @@ def build_id_and_stack() -> str:
       </g>
 
       <text x="{lw / 2:.0f}" y="348" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
-      {glitch_slices("ids", lw, h)}
+      {panel_overlay("idl", lw, h, rx=14)}
     </g>
-    {shutter_beams("ids", lw, h, mode="rtl", delay=0.14, dur=0.78)}
   </g>
 
   <!-- RIGHT PANEL: TEMPAD EQUIPMENT & CLEARANCE LOADOUT (Unfolds Left-to-Right from Seam) -->
   <g transform="translate({lw + gap}, 0)">
-    <g clip-path="url(#ids_r_reveal)">
-      {panel_backdrop("ids", rw, h, rx=14)}
+    <g class="idr-unfold">
+      {panel_backdrop("idr", rw, h, rx=14)}
       {corner_brackets(rw, h)}
 
-      <text x="28" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
-      <text x="{rw - 28}" y="40" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
-      <line x1="28" y1="54" x2="{rw - 28}" y2="54" stroke="{BORDER_DIM}" stroke-width="1"/>
+      <text x="26" y="40" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
+      <text x="{rw - 26}" y="40" text-anchor="end" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="11">FILE // L1130-TECH</text>
+      <line x1="26" y1="54" x2="{rw - 26}" y2="54" stroke="{BORDER_DIM}" stroke-width="1"/>
 
       {''.join(blocks)}
 
-      <rect x="672" y="74" width="96" height="154" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
-      <text x="720" y="93" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1">SYS.CORE</text>
-      <line x1="682" y1="101" x2="758" y2="101" stroke="{BORDER_DIM}" stroke-width="1"/>
-      <text x="720" y="122" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
-      <text x="720" y="138" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="12" font-weight="700">100%</text>
-      <text x="720" y="162" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
-      <text x="720" y="178" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12" font-weight="700">LVL-05</text>
-      <text x="720" y="202" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
-      <text x="720" y="218" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">ACTIVE</text>
+      <!-- Full-Height SYS.CORE Sidebar Aligned Flush with All 4 Rows (y=76..282) -->
+      <rect x="666" y="76" width="102" height="206" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}" stroke-width="1.2"/>
+      <text x="717" y="98" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">SYS.CORE</text>
+      <line x1="676" y1="108" x2="758" y2="108" stroke="{BORDER_DIM}" stroke-width="1"/>
+      <text x="717" y="132" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">RUNTIME</text>
+      <text x="717" y="150" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="13" font-weight="700">100%</text>
+      <text x="717" y="182" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">CLEARANCE</text>
+      <text x="717" y="200" text-anchor="middle" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="13" font-weight="700">LVL-05</text>
+      <text x="717" y="232" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9.5">UPLINK</text>
+      <rect x="680" y="242" width="74" height="24" rx="4" fill="{LOKI_GREEN}" fill-opacity="0.2" stroke="{LOKI_GLOW}"/>
+      <text x="717" y="258" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10" font-weight="700">ONLINE</text>
 
-      <line x1="28" y1="316" x2="{rw - 28}" y2="316" stroke="{BORDER_DIM}" stroke-width="1"/>
-      <text x="28" y="338" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
-      <text x="{rw - 28}" y="338" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
-      {glitch_slices("ids", rw, h)}
+      <line x1="26" y1="312" x2="{rw - 26}" y2="312" stroke="{BORDER_DIM}" stroke-width="1"/>
+      <text x="26" y="336" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
+      <text x="{rw - 26}" y="336" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
+      {panel_overlay("idr", rw, h, rx=14)}
     </g>
-    {shutter_beams("ids", rw, h, mode="ltr", delay=0.14, dur=0.84)}
   </g>
 </svg>"""
 
 
 def build_miss_minutes() -> str:
-    """Renders an animated Miss Minutes TVA retro clock mascot with sideways CRT unfold & glitch."""
+    """Renders an animated Miss Minutes TVA retro clock mascot with sideways unfold & glitch."""
     w, h = 1200, 156
     eq_bars = []
     eq_specs = [
@@ -549,7 +488,6 @@ def build_miss_minutes() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("mm")}
-  {reveal_clip("mm_reveal", w, h, mode="center", delay=0.22, dur=0.78)}
   <defs>
     <radialGradient id="mm_face" cx="42%" cy="38%" r="60%">
       <stop offset="0%" stop-color="#FFB347"/>
@@ -558,12 +496,12 @@ def build_miss_minutes() -> str:
     </radialGradient>
   </defs>
   <style>
-    .mm-blink {{ animation: mmBlink 2.4s steps(2, start) infinite; }}
+    .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    {glitch_css("mm", period=8.2, offset_delay=0.22)}
+    {tva_anim_css("mm", w, h, origin_x=w / 2, boot_delay=0.20, scan_period=6.4, glitch_period=5.8)}
   </style>
 
-  <g clip-path="url(#mm_reveal)">
+  <g class="mm-unfold">
     {panel_backdrop("mm", w, h, rx=12)}
     {corner_brackets(w, h, pad=8, length=14)}
 
@@ -640,22 +578,20 @@ def build_miss_minutes() -> str:
     <text x="1071" y="75" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9" letter-spacing="1">VOICE CADENCE</text>
     {''.join(eq_bars)}
 
-    {glitch_slices("mm", w, h)}
+    {panel_overlay("mm", w, h, rx=12)}
   </g>
-  {shutter_beams("mm", w, h, mode="center", delay=0.22, dur=0.78)}
 </svg>"""
 
 
 def build_project_card(proj: dict, idx: int) -> str:
-    """Renders a 600px half-width project card unfolding outward from the 2x2 center spine with glitch."""
+    """Renders a 600px half-width project card unfolding outward from the center seam with scan & glitch."""
     svg_w = 600
     card_w, card_h = 592, 220
     is_left = idx in (1, 3)
     x_off = 0 if is_left else 8
     svg_h = 228 if idx in (1, 2) else 220
-    mode = "rtl" if is_left else "ltr"
-    delay = 0.28 if idx in (1, 2) else 0.42
-    period = 6.6 + idx * 0.7
+    origin_x = card_w if is_left else 0
+    delay = 0.25 if idx in (1, 2) else 0.38
     prefix = f"p{idx}"
 
     tags_svg = []
@@ -670,13 +606,12 @@ def build_project_card(proj: dict, idx: int) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">
   {common_defs(prefix)}
-  {reveal_clip(f"{prefix}_reveal", card_w, card_h, mode=mode, delay=delay, dur=0.76)}
   <style>
-    {glitch_css(prefix, period=period, offset_delay=delay)}
+    {tva_anim_css(prefix, card_w, card_h, origin_x=origin_x, boot_delay=delay, scan_period=5.2 + idx * 0.5, glitch_period=4.6 + idx * 0.45)}
   </style>
 
   <g transform="translate({x_off}, 0)">
-    <g clip-path="url(#{prefix}_reveal)">
+    <g class="{prefix}-unfold">
       {panel_backdrop(prefix, card_w, card_h, rx=12)}
       {corner_brackets(card_w, card_h)}
 
@@ -692,7 +627,6 @@ def build_project_card(proj: dict, idx: int) -> str:
       <text x="507" y="121" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="9">{esc(proj["spec_k2"])}</text>
       <text x="507" y="137" text-anchor="middle" fill="{CREAM}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(proj["spec_v2"])}</text>
 
-      <!-- Project Title with Chromatic Temporal Glitch -->
       <text class="{prefix}-tg-green" x="26" y="88" fill="{LOKI_GLOW}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
       <text class="{prefix}-tg-red" x="26" y="88" fill="{REDLINE}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
       <text x="26" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="26" font-weight="800" letter-spacing="1.2">{esc(proj["title"])}</text>
@@ -700,9 +634,8 @@ def build_project_card(proj: dict, idx: int) -> str:
       <text x="26" y="140" fill="{MUTED}" font-family="{FONT_SANS}" font-size="14">{esc(proj["line2"])}</text>
 
       {''.join(tags_svg)}
-      {glitch_slices(prefix, card_w, card_h)}
+      {panel_overlay(prefix, card_w, card_h, rx=12)}
     </g>
-    {shutter_beams(prefix, card_w, card_h, mode=mode, delay=delay, dur=0.76)}
   </g>
 </svg>"""
 
@@ -797,9 +730,9 @@ def fetch_github_telemetry() -> dict:
 
 
 def build_telemetry_row(stats: dict) -> str:
-    """Combines Performance Log (592px) + Languages (592px), unfolding outward from center seam."""
-    total_w, h = 1200, 230
-    cw, gap = 592, 16
+    """Combines Performance Log (592px) + Authorized Languages (592px) into one exact 1200px row."""
+    total_w, h = 1200, 232
+    cw, gap = 592, 16  # 592 + 16 + 592 = 1200 exact
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
     metrics = [
@@ -809,7 +742,7 @@ def build_telemetry_row(stats: dict) -> str:
         ("PULL REQUESTS", stats["prs"]),
     ]
     stat_cards = []
-    coords = [(24, 68), (304, 68), (24, 136), (304, 136)]
+    coords = [(24, 66), (304, 66), (24, 134), (304, 134)]
     for (label, val), (x, y) in zip(metrics, coords):
         stat_cards.append(
             f'<rect x="{x}" y="{y}" width="264" height="54" rx="6" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
@@ -822,31 +755,33 @@ def build_telemetry_row(stats: dict) -> str:
     total_lang = sum(v for _, v in sorted_langs) or 1
     bar_colors = [TVA_ORANGE, TVA_GOLD, LOKI_GREEN, TVA_RUST, "#D97706"]
     lang_rows = []
-    ly = 74
+    n_langs = max(1, len(sorted_langs))
+    row_step = 26 if n_langs >= 5 else int(116 / n_langs)
+    ly = 70
     for idx, (name, val) in enumerate(sorted_langs):
         pct = (val / total_lang) * 100
-        bar_w = max(8, (pct / 100) * 330)
+        bar_w = max(8, (pct / 100) * 340)
         color = bar_colors[idx % len(bar_colors)]
         lang_rows.append(
-            f'<text x="26" y="{ly + 12}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700">{esc(name[:14])}</text>'
-            f'<rect x="160" y="{ly}" width="330" height="14" rx="3" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
-            f'<rect x="160" y="{ly}" width="{bar_w:.1f}" height="14" rx="3" fill="{color}"/>'
-            f'<text x="{cw - 24}" y="{ly + 12}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12">{pct:.1f}%</text>'
+            f'<text x="24" y="{ly + 11}" fill="{CREAM}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(name[:14])}</text>'
+            f'<rect x="154" y="{ly}" width="340" height="13" rx="3" fill="{PANEL_INSET}" fill-opacity="0.78" stroke="{BORDER_DIM}"/>'
+            f'<rect x="154" y="{ly}" width="{bar_w:.1f}" height="13" rx="3" fill="{color}"/>'
+            f'<text x="{cw - 24}" y="{ly + 11}" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11.5">{pct:.1f}%</text>'
         )
-        ly += 28
+        ly += row_step
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {h}" width="{total_w}" height="{h}">
-  {common_defs("tel")}
-  {reveal_clip("tel_l_reveal", cw, h, mode="rtl", delay=0.35, dur=0.78)}
-  {reveal_clip("tel_r_reveal", cw, h, mode="ltr", delay=0.35, dur=0.78)}
+  {common_defs("tl")}
+  {common_defs("tr")}
   <style>
-    {glitch_css("tel", period=7.8, offset_delay=0.35)}
+    {tva_anim_css("tl", cw, h, origin_x=cw, boot_delay=0.32, scan_period=5.6, glitch_period=5.2)}
+    {tva_anim_css("tr", cw, h, origin_x=0, boot_delay=0.32, scan_period=6.1, glitch_period=5.6)}
   </style>
 
-  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
+  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG (592x232) -->
   <g transform="translate(0, 0)">
-    <g clip-path="url(#tel_l_reveal)">
-      {panel_backdrop("tel", cw, h, rx=12)}
+    <g class="tl-unfold">
+      {panel_backdrop("tl", cw, h, rx=12)}
       {corner_brackets(cw, h)}
 
       <text x="24" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
@@ -855,32 +790,32 @@ def build_telemetry_row(stats: dict) -> str:
 
       {''.join(stat_cards)}
 
-      <text x="24" y="212" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
-      {glitch_slices("tel", cw, h)}
+      <text x="24" y="213" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+      {panel_overlay("tl", cw, h, rx=12)}
     </g>
-    {shutter_beams("tel", cw, h, mode="rtl", delay=0.35, dur=0.78)}
   </g>
 
-  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES -->
+  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES (592x232) -->
   <g transform="translate({cw + gap}, 0)">
-    <g clip-path="url(#tel_r_reveal)">
-      {panel_backdrop("tel", cw, h, rx=12)}
+    <g class="tr-unfold">
+      {panel_backdrop("tr", cw, h, rx=12)}
       {corner_brackets(cw, h)}
 
-      <text x="26" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+      <text x="24" y="36" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
       <text x="{cw - 24}" y="36" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">TOP 5 SIGNATURES</text>
-      <line x1="26" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
+      <line x1="24" y1="48" x2="{cw - 24}" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
 
       {''.join(lang_rows)}
-      {glitch_slices("tel", cw, h)}
+
+      <text x="24" y="213" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">LANGUAGE CLEARANCE: VERIFIED  //  SACRED REPO SCAN</text>
+      {panel_overlay("tr", cw, h, rx=12)}
     </g>
-    {shutter_beams("tel", cw, h, mode="ltr", delay=0.35, dur=0.78)}
   </g>
 </svg>"""
 
 
 def build_chrono_pruner_snake() -> str:
-    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, with sideways boot & glitch."""
+    """Renders a TVA Chrono-Pruner snake pruning the board to spell AYUSH, with sideways unfold & scan."""
     w, h = 1200, 240
     cols, rows = 39, 7
     cell, gap = 18, 5
@@ -980,12 +915,11 @@ def build_chrono_pruner_snake() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("snk")}
-  {reveal_clip("snk_reveal", w, h, mode="center", delay=0.40, dur=0.80)}
   <style>
-    {glitch_css("snk", period=8.8, offset_delay=0.40)}
+    {tva_anim_css("snk", w, h, origin_x=w / 2, boot_delay=0.38, scan_period=6.8, glitch_period=6.0)}
   </style>
 
-  <g clip-path="url(#snk_reveal)">
+  <g class="snk-unfold">
     {panel_backdrop("snk", w, h, rx=12)}
     {corner_brackets(w, h, pad=8, length=14)}
 
@@ -1024,9 +958,8 @@ def build_chrono_pruner_snake() -> str:
     <text x="204" y="224" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="10.5">SACRED IDENTITY LOCKED</text>
     <text x="{w - 30}" y="224" text-anchor="end" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5">AYUSH.EXE // TVA TEMPORAL GRAPH</text>
 
-    {glitch_slices("snk", w, h)}
+    {panel_overlay("snk", w, h, rx=12)}
   </g>
-  {shutter_beams("snk", w, h, mode="center", delay=0.40, dur=0.80)}
 </svg>"""
 
 
@@ -1034,22 +967,21 @@ def build_footer() -> str:
     w, h = 1200, 96
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {common_defs("ftr")}
-  {reveal_clip("ftr_reveal", w, h, mode="center", delay=0.46, dur=0.72)}
   <style>
-    {glitch_css("ftr", period=9.0, offset_delay=0.46)}
+    {tva_anim_css("ftr", w, h, origin_x=w / 2, boot_delay=0.44, scan_period=6.2, glitch_period=5.4)}
   </style>
 
-  <g clip-path="url(#ftr_reveal)">
+  <g class="ftr-unfold">
     {panel_backdrop("ftr", w, h, rx=10)}
     {corner_brackets(w, h, pad=6, length=12)}
     <line x1="48" y1="48" x2="360" y2="48" stroke="{BORDER_DIM}" stroke-width="1" stroke-dasharray="6 4"/>
     <line x1="840" y1="48" x2="1152" y2="48" stroke="{BORDER_DIM}" stroke-width="1" stroke-dasharray="6 4"/>
     <text class="ftr-tg-green" x="600" y="44" text-anchor="middle" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+    <text class="ftr-tg-red" x="600" y="44" text-anchor="middle" fill="{REDLINE}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
     <text x="600" y="44" text-anchor="middle" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
     <text x="600" y="70" text-anchor="middle" fill="{MUTED}" font-family="{FONT_MONO}" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
-    {glitch_slices("ftr", w, h)}
+    {panel_overlay("ftr", w, h, rx=10)}
   </g>
-  {shutter_beams("ftr", w, h, mode="center", delay=0.46, dur=0.72)}
 </svg>"""
 
 

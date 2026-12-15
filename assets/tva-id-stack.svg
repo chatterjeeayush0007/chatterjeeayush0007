@@ -2,33 +2,34 @@
   
   <defs>
     <!-- Single Sparse 52px Orange Grid -->
-    <pattern id="ids_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+    <pattern id="idl_grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
       <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
-    <pattern id="ids_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="idl_scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
     </pattern>
     <!-- Dark Translucent Smoked-Glass Panel Fill -->
-    <linearGradient id="ids_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="idl_bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
     </linearGradient>
-    <linearGradient id="ids_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="idl_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#9A3412"/>
       <stop offset="35%" stop-color="#FF7A1A"/>
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="ids_beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5B027" stop-opacity="0.2"/>
-      <stop offset="25%" stop-color="#FF7A1A" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
-      <stop offset="75%" stop-color="#34D399" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#F5B027" stop-opacity="0.2"/>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="idl_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
     </linearGradient>
-    <filter id="ids_glow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="idl_glow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -38,163 +39,264 @@
   </defs>
   
   <defs>
-    <clipPath id="ids_l_reveal">
-      <rect x="388" y="0" width="0" height="360">
-        <animate attributeName="x" values="388;388;0" keyTimes="0;0.152;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="0.92s" fill="freeze"/>
-        <animate attributeName="width" values="0;0;388" keyTimes="0;0.152;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="0.92s" fill="freeze"/>
-      </rect>
-    </clipPath>
-  </defs>
-  
-  <defs>
-    <clipPath id="ids_r_reveal">
-      <rect x="0" y="0" width="0" height="360">
-        
-        <animate attributeName="width" values="0;0;796" keyTimes="0;0.143;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="0.98s" fill="freeze"/>
-      </rect>
-    </clipPath>
+    <!-- Single Sparse 52px Orange Grid -->
+    <pattern id="idr_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
+      <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
+    </pattern>
+    <!-- Subtle CRT Scanlines -->
+    <pattern id="idr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <!-- Dark Translucent Smoked-Glass Panel Fill -->
+    <linearGradient id="idr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="idr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="35%" stop-color="#FF7A1A"/>
+      <stop offset="70%" stop-color="#F5B027"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <!-- Sideways TVA Holographic Scanner Sweep Gradient -->
+    <linearGradient id="idr_sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.14"/>
+      <stop offset="86%" stop-color="#F5B027" stop-opacity="0.45"/>
+      <stop offset="96%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="idr_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
   <style>
     
-    .ids-g1 { opacity: 0; animation: idsTearA 7.6s steps(1, end) 0.1s infinite; }
-    .ids-g2 { opacity: 0; animation: idsTearB 7.6s steps(1, end) 0.2s infinite; }
-    .ids-g3 { opacity: 0; animation: idsTearC 9.0s steps(1, end) 1.3s infinite; }
-    .ids-tg-green { opacity: 0; animation: idsTextG 7.6s steps(1, end) 0.1s infinite; }
-    .ids-tg-red { opacity: 0; animation: idsTextR 7.6s steps(1, end) 0.1s infinite; }
-    .ids-boot { opacity: 0; animation: idsBootFlash 0.95s ease-out 0.14s 1 forwards; }
-    @keyframes idsTearA {
-      0%, 91%, 94.5%, 100% { opacity: 0; transform: translateX(0px); }
-      91.4% { opacity: 0.72; transform: translateX(-14px); }
-      92.3% { opacity: 0.45; transform: translateX(18px); }
-      93.4% { opacity: 0.65; transform: translateX(-8px); }
+    .idl-unfold {
+      transform-origin: 390.0px 180.0px;
+      animation: idlSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
     }
-    @keyframes idsTearB {
-      0%, 91.5%, 94.8%, 100% { opacity: 0; transform: translateX(0px); }
-      92.0% { opacity: 0.68; transform: translateX(16px); }
-      93.0% { opacity: 0.50; transform: translateX(-12px); }
+    @keyframes idlSideOpen {
+      0% { transform: scaleX(0.02); opacity: 0.15; }
+      35% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
     }
-    @keyframes idsTearC {
-      0%, 93%, 95.8%, 100% { opacity: 0; transform: translateX(0px); }
-      93.6% { opacity: 0.55; transform: translateX(-18px); }
-      94.5% { opacity: 0.35; transform: translateX(10px); }
+    .idl-scan {
+      animation: idlScanSweep 5.8s ease-in-out 0.52s infinite;
     }
-    @keyframes idsTextG {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.78; transform: translate(-4px, -1px); }
-      92.6% { opacity: 0.55; transform: translate(5px, 1px); }
-      93.5% { opacity: 0.72; transform: translate(-2px, 0px); }
+    @keyframes idlScanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      8% { opacity: 0.95; }
+      34% { transform: translateX(450px); opacity: 0.95; }
+      38%, 100% { transform: translateX(450px); opacity: 0; }
     }
-    @keyframes idsTextR {
-      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
-      91.5% { opacity: 0.68; transform: translate(4px, 1px); }
-      92.6% { opacity: 0.48; transform: translate(-5px, -1px); }
-      93.5% { opacity: 0.62; transform: translate(2px, 0px); }
+    .idl-g1 { opacity: 0; animation: idlTearA 5.0s steps(1, end) 0.12s infinite; }
+    .idl-g2 { opacity: 0; animation: idlTearB 5.0s steps(1, end) 0.20s infinite; }
+    .idl-g3 { opacity: 0; animation: idlTearC 6.1s steps(1, end) 0.72s infinite; }
+    .idl-tg-green { opacity: 0; animation: idlTextG 5.0s steps(1, end) 0.12s infinite; }
+    .idl-tg-red { opacity: 0; animation: idlTextR 5.0s steps(1, end) 0.12s infinite; }
+    @keyframes idlTearA {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
+      85% { opacity: 0.85; transform: translateX(-16px); }
+      87% { opacity: 0.60; transform: translateX(22px); }
+      89% { opacity: 0.80; transform: translateX(-10px); }
+      91% { opacity: 0.45; transform: translateX(14px); }
     }
-    @keyframes idsBootFlash {
-      0%, 72% { opacity: 0; }
-      82% { opacity: 0.22; }
-      100% { opacity: 0; }
+    @keyframes idlTearB {
+      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+      86% { opacity: 0.82; transform: translateX(18px); }
+      88.5% { opacity: 0.55; transform: translateX(-14px); }
+      91.5% { opacity: 0.72; transform: translateX(10px); }
+    }
+    @keyframes idlTearC {
+      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
+      88% { opacity: 0.70; transform: translateX(-20px); }
+      90.5% { opacity: 0.45; transform: translateX(14px); }
+      93% { opacity: 0.65; transform: translateX(-8px); }
+    }
+    @keyframes idlTextG {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.85; transform: translate(-5px, -1px); }
+      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
+      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+    }
+    @keyframes idlTextR {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.78; transform: translate(5px, 1px); }
+      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
+      90% { opacity: 0.72; transform: translate(3px, 0px); }
+    }
+    
+    .idr-unfold {
+      transform-origin: 0.0px 180.0px;
+      animation: idrSideOpen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+    @keyframes idrSideOpen {
+      0% { transform: scaleX(0.02); opacity: 0.15; }
+      35% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .idr-scan {
+      animation: idrScanSweep 6.0s ease-in-out 0.52s infinite;
+    }
+    @keyframes idrScanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      8% { opacity: 0.95; }
+      34% { transform: translateX(854px); opacity: 0.95; }
+      38%, 100% { transform: translateX(854px); opacity: 0; }
+    }
+    .idr-g1 { opacity: 0; animation: idrTearA 5.4s steps(1, end) 0.12s infinite; }
+    .idr-g2 { opacity: 0; animation: idrTearB 5.4s steps(1, end) 0.20s infinite; }
+    .idr-g3 { opacity: 0; animation: idrTearC 6.5s steps(1, end) 0.72s infinite; }
+    .idr-tg-green { opacity: 0; animation: idrTextG 5.4s steps(1, end) 0.12s infinite; }
+    .idr-tg-red { opacity: 0; animation: idrTextR 5.4s steps(1, end) 0.12s infinite; }
+    @keyframes idrTearA {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translateX(0px); }
+      85% { opacity: 0.85; transform: translateX(-16px); }
+      87% { opacity: 0.60; transform: translateX(22px); }
+      89% { opacity: 0.80; transform: translateX(-10px); }
+      91% { opacity: 0.45; transform: translateX(14px); }
+    }
+    @keyframes idrTearB {
+      0%, 85%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+      86% { opacity: 0.82; transform: translateX(18px); }
+      88.5% { opacity: 0.55; transform: translateX(-14px); }
+      91.5% { opacity: 0.72; transform: translateX(10px); }
+    }
+    @keyframes idrTearC {
+      0%, 87%, 95%, 100% { opacity: 0; transform: translateX(0px); }
+      88% { opacity: 0.70; transform: translateX(-20px); }
+      90.5% { opacity: 0.45; transform: translateX(14px); }
+      93% { opacity: 0.65; transform: translateX(-8px); }
+    }
+    @keyframes idrTextG {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.85; transform: translate(-5px, -1px); }
+      87.5% { opacity: 0.65; transform: translate(6px, 1px); }
+      90% { opacity: 0.80; transform: translate(-3px, 0px); }
+    }
+    @keyframes idrTextR {
+      0%, 84%, 93%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      85% { opacity: 0.78; transform: translate(5px, 1px); }
+      87.5% { opacity: 0.58; transform: translate(-6px, -1px); }
+      90% { opacity: 0.72; transform: translate(3px, 0px); }
     }
   </style>
 
   <!-- LEFT PANEL: OFFICIAL TVA EMPLOYEE ID CARD (Unfolds Right-to-Left from Seam) -->
   <g transform="translate(0, 0)">
-    <g clip-path="url(#ids_l_reveal)">
+    <g class="idl-unfold">
       
-  <rect x="1" y="1" width="386" height="358" rx="14" fill="url(#ids_bg)" stroke="#FF7A1A" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect x="1" y="1" width="386" height="358" rx="14" fill="url(#ids_grid)"/>
-  <rect x="1" y="1" width="386" height="358" rx="14" fill="url(#ids_scan)"/>
+  <rect x="1" y="1" width="388" height="358" rx="14" fill="url(#idl_bg)" stroke="#FF7A1A" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="388" height="358" rx="14" fill="url(#idl_grid)"/>
+  <rect x="1" y="1" width="388" height="358" rx="14" fill="url(#idl_scan)"/>
 
-      <rect x="152" y="12" width="84" height="12" rx="6" fill="#050505" stroke="#E86A17" stroke-width="1.5"/>
+      <rect x="153" y="12" width="84" height="12" rx="6" fill="#050505" stroke="#E86A17" stroke-width="1.5"/>
 
-      <rect x="20" y="34" width="348" height="28" rx="4" fill="#110C08" fill-opacity="0.82" stroke="#FF7A1A" stroke-width="1.2"/>
-      <text x="194" y="52" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
+      <rect x="20" y="34" width="350" height="28" rx="4" fill="#110C08" fill-opacity="0.82" stroke="#FF7A1A" stroke-width="1.2"/>
+      <text x="195" y="52" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
-      <rect x="24" y="72" width="86" height="98" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#10B981" stroke-width="1.5"/>
-      <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="#F5B027"/>
-      <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="#F5B027"/>
-      <circle cx="67" cy="116" r="12" fill="#10B981" fill-opacity="0.28" stroke="#34D399" stroke-width="1.3"/>
-      <text x="67" y="120" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="10" font-weight="700">L1130</text>
-      <rect x="31" y="142" width="72" height="20" rx="3" fill="#9A3412" fill-opacity="0.45" stroke="#FF7A1A" stroke-width="1"/>
-      <text x="67" y="155" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
+      <rect x="22" y="72" width="86" height="98" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#10B981" stroke-width="1.5"/>
+      <path d="M 46 112 C 38 94, 41 79, 52 78 C 47 88, 50 100, 57 108 Z" fill="#F5B027"/>
+      <path d="M 84 112 C 92 94, 89 79, 78 78 C 83 88, 80 100, 73 108 Z" fill="#F5B027"/>
+      <circle cx="65" cy="116" r="12" fill="#10B981" fill-opacity="0.28" stroke="#34D399" stroke-width="1.3"/>
+      <text x="65" y="120" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="10" font-weight="700">L1130</text>
+      <rect x="29" y="142" width="72" height="20" rx="3" fill="#9A3412" fill-opacity="0.45" stroke="#FF7A1A" stroke-width="1"/>
+      <text x="65" y="155" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="900" letter-spacing="1.5">TVA</text>
 
-      <text class="ids-tg-green" x="124" y="90" fill="#34D399" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-      <text x="124" y="90" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-      <text x="124" y="109" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-      <rect x="124" y="119" width="166" height="21" rx="3" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="1"/>
-      <text x="207" y="133" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
-      <text x="124" y="161" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
+      <text class="idl-tg-green" x="122" y="90" fill="#34D399" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text class="idl-tg-red" x="122" y="90" fill="#EF4444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text x="122" y="90" fill="#F4E8D4" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
+      <text x="122" y="109" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
+      <rect x="122" y="119" width="246" height="22" rx="3" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="1"/>
+      <text x="245" y="134" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
+      <text x="122" y="161" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
 
-      <line x1="24" y1="179" x2="364" y2="179" stroke="#543B24" stroke-width="1.2"/>
+      <line x1="22" y1="179" x2="368" y2="179" stroke="#543B24" stroke-width="1.2"/>
 
-      <text x="26" y="198" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">EMPLOYEE NO.</text><text x="362" y="198" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">TVA-0007-IND</text><line x1="26" y1="206" x2="362" y2="206" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="26" y="223" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">DIVISION</text><text x="362" y="223" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">AI/ML &amp; BACKEND</text><line x1="26" y1="231" x2="362" y2="231" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="26" y="248" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">TIMELINE</text><text x="362" y="248" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">EARTH-616 // KOLKATA</text><line x1="26" y1="256" x2="362" y2="256" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="26" y="273" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">HANDLE</text><text x="362" y="273" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">@chatterjeeayush0007</text><line x1="26" y1="281" x2="362" y2="281" stroke="#543B24" stroke-width="1" opacity="0.65"/>
-      <rect x="28" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="40" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="56" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="66" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="78" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="88" y="302" width="8" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="104" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="114" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="126" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="136" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="150" y="302" width="8" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="164" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/>
+      <text x="22" y="198" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">EMPLOYEE NO.</text><text x="368" y="198" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">TVA-0007-IND</text><line x1="22" y1="206" x2="368" y2="206" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="22" y="223" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">DIVISION</text><text x="368" y="223" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">AI/ML &amp; BACKEND</text><line x1="22" y1="231" x2="368" y2="231" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="22" y="248" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">TIMELINE</text><text x="368" y="248" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">EARTH-616 // KOLKATA</text><line x1="22" y1="256" x2="368" y2="256" stroke="#543B24" stroke-width="1" opacity="0.65"/><text x="22" y="273" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1">HANDLE</text><text x="368" y="273" text-anchor="end" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">@chatterjeeayush0007</text><line x1="22" y1="281" x2="368" y2="281" stroke="#543B24" stroke-width="1" opacity="0.65"/>
+      <rect x="24" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="36" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="52" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="62" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="74" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="84" y="302" width="8" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="100" y="302" width="2" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="110" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="122" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="132" y="302" width="6" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="146" y="302" width="8" height="24" fill="#F4E8D4" opacity="0.88"/><rect x="160" y="302" width="4" height="24" fill="#F4E8D4" opacity="0.88"/>
 
-      <g transform="translate(332, 314) rotate(-8)">
+      <g transform="translate(334, 314) rotate(-8)">
         <circle cx="0" cy="0" r="23" fill="#110C08" fill-opacity="0.78" stroke="#FF7A1A" stroke-width="1.6" stroke-dasharray="3 2"/>
         <circle cx="0" cy="0" r="18" fill="none" stroke="#F5B027" stroke-width="1"/>
         <text x="0" y="-2" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="8.5" font-weight="900">TVA</text>
         <text x="0" y="8" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="6.5" font-weight="700">VERIFIED</text>
       </g>
 
-      <text x="194" y="348" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
+      <text x="195" y="348" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
       
-  <g pointer-events="none">
-    <rect class="ids-boot" x="2" y="2" width="384" height="356" rx="12" fill="#FF7A1A"/>
-    <rect class="ids-g1" x="18" y="100" width="170" height="2.6" fill="#34D399"/>
-    <rect class="ids-g1" x="225" y="105" width="108" height="1.8" fill="#FF7A1A"/>
-    <rect class="ids-g2" x="85" y="219" width="201" height="2.4" fill="#F5B027"/>
-    <rect class="ids-g2" x="28" y="225" width="93" height="1.8" fill="#EF4444"/>
-    <rect class="ids-g3" x="131" y="280" width="186" height="2.2" fill="#34D399"/>
+  <defs>
+    <clipPath id="idl_boxclip_390_360">
+      <rect x="2" y="2" width="386" height="356" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#idl_boxclip_390_360)" pointer-events="none">
+    <rect class="idl-scan" x="0" y="0" width="110" height="360" fill="url(#idl_sweep)"/>
+    <rect class="idl-g1" x="18" y="97" width="179" height="3" fill="#34D399"/>
+    <rect class="idl-g1" x="218" y="103" width="117" height="2" fill="#FF7A1A"/>
+    <rect class="idl-g2" x="78" y="212" width="210" height="2.6" fill="#F5B027"/>
+    <rect class="idl-g2" x="26" y="218" width="101" height="2" fill="#EF4444"/>
+    <rect class="idl-g3" x="124" y="280" width="187" height="2.4" fill="#34D399"/>
   </g>
     </g>
-    <g filter="url(#ids_glow)"><rect x="383" y="2" width="5" height="356" rx="2" fill="url(#ids_beam)" opacity="0"><animate attributeName="x" values="383;383;0;0" keyTimes="0;0.132;0.868;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.06s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.127;0.132;0.868;1" dur="1.06s" fill="freeze"/></rect></g>
   </g>
 
   <!-- RIGHT PANEL: TEMPAD EQUIPMENT & CLEARANCE LOADOUT (Unfolds Left-to-Right from Seam) -->
-  <g transform="translate(404, 0)">
-    <g clip-path="url(#ids_r_reveal)">
+  <g transform="translate(406, 0)">
+    <g class="idr-unfold">
       
-  <rect x="1" y="1" width="794" height="358" rx="14" fill="url(#ids_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
-  <rect x="1" y="1" width="794" height="358" rx="14" fill="url(#ids_grid)"/>
-  <rect x="1" y="1" width="794" height="358" rx="14" fill="url(#ids_scan)"/>
+  <rect x="1" y="1" width="792" height="358" rx="14" fill="url(#idr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
+  <rect x="1" y="1" width="792" height="358" rx="14" fill="url(#idr_grid)"/>
+  <rect x="1" y="1" width="792" height="358" rx="14" fill="url(#idr_scan)"/>
       
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
-    <path d="M 771 9 L 787 9 L 787 25"/>
+    <path d="M 769 9 L 785 9 L 785 25"/>
     <path d="M 9 335 L 9 351 L 25 351"/>
-    <path d="M 771 351 L 787 351 L 787 335"/>
+    <path d="M 769 351 L 785 351 L 785 335"/>
   </g>
 
-      <text x="28" y="40" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
+      <text x="26" y="40" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="2">TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT</text>
       <text x="768" y="40" text-anchor="end" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="11">FILE // L1130-TECH</text>
-      <line x1="28" y1="54" x2="768" y2="54" stroke="#543B24" stroke-width="1"/>
+      <line x1="26" y1="54" x2="768" y2="54" stroke="#543B24" stroke-width="1"/>
 
-      <rect x="28" y="74" width="146" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="34" y="83" width="6" height="14" rx="1" fill="#FF7A1A"/><text x="48" y="94" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">AI / ML CORE</text><rect x="188" y="74" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="230.0" y="94" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Python</text><rect x="282" y="74" width="125" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="344.4" y="94" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Scikit-learn</text><rect x="416.8" y="74" width="91" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="462.4" y="94" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">NetworkX</text><rect x="518.0" y="74" width="133" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="584.6" y="94" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">AI Extraction</text><rect x="28" y="135" width="146" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="34" y="144" width="6" height="14" rx="1" fill="#FF7A1A"/><text x="48" y="155" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">BACKEND</text><rect x="188" y="135" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="230.0" y="155" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">FastAPI</text><rect x="282" y="135" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="324.0" y="155" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Uvicorn</text><rect x="376" y="135" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="418.0" y="155" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Node.js</text><rect x="470" y="135" width="100" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="519.8" y="155" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Socket.IO</text><rect x="28" y="196" width="146" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="34" y="205" width="6" height="14" rx="1" fill="#FF7A1A"/><text x="48" y="216" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">FRONTEND &amp; DJ</text><rect x="188" y="196" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="230.0" y="216" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">React</text><rect x="282" y="196" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="324.0" y="216" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Vite</text><rect x="376" y="196" width="108" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="430.0" y="216" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">JavaScript</text><rect x="494.0" y="196" width="133" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="560.6" y="216" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Web Audio API</text><rect x="28" y="257" width="146" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="34" y="266" width="6" height="14" rx="1" fill="#FF7A1A"/><text x="48" y="277" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">DATA &amp; MEDIA</text><rect x="188" y="257" width="108" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="242.0" y="277" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">PostgreSQL</text><rect x="306.0" y="257" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="348.0" y="277" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Redis</text><rect x="400.0" y="257" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="442.0" y="277" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">MongoDB</text><rect x="494.0" y="257" width="91" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="539.6" y="277" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">Firebase</text><rect x="595.2" y="257" width="84" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="637.2" y="277" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12">FFmpeg</text>
+      <rect x="26" y="76" width="136" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="32" y="85" width="5" height="14" rx="1" fill="#FF7A1A"/><text x="44" y="96" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">AI / ML CORE</text><rect x="174.0" y="76" width="84.6" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="216.3" y="96" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Python</text><rect x="266.6" y="76" width="138.0" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="335.6" y="96" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Scikit-learn</text><rect x="412.6" y="76" width="102.4" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="463.8" y="96" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">NetworkX</text><rect x="523.0" y="76" width="129.0" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="587.5" y="96" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Prompt Eng.</text><rect x="26" y="134" width="136" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="32" y="143" width="5" height="14" rx="1" fill="#FF7A1A"/><text x="44" y="154" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">BACKEND</text><rect x="174.0" y="134" width="108.3" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="228.2" y="154" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">FastAPI</text><rect x="290.3" y="134" width="108.3" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="344.4" y="154" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Uvicorn</text><rect x="406.6" y="134" width="108.3" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="460.8" y="154" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Node.js</text><rect x="522.9" y="134" width="129.1" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="587.5" y="154" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Socket.IO</text><rect x="26" y="192" width="136" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="32" y="201" width="5" height="14" rx="1" fill="#FF7A1A"/><text x="44" y="212" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">FRONTEND &amp; DJ</text><rect x="174.0" y="192" width="83.9" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="215.9" y="212" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">React</text><rect x="265.9" y="192" width="74.0" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="302.9" y="212" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Vite</text><rect x="347.9" y="192" width="133.2" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="414.5" y="212" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">JavaScript</text><rect x="489.1" y="192" width="162.9" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="570.5" y="212" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Web Audio API</text><rect x="26" y="250" width="136" height="32" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="32" y="259" width="5" height="14" rx="1" fill="#FF7A1A"/><text x="44" y="270" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">DATA &amp; MEDIA</text><rect x="174.0" y="250" width="112.5" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="230.2" y="270" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">PostgreSQL</text><rect x="294.5" y="250" width="70.9" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="329.9" y="270" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Redis</text><rect x="373.4" y="250" width="87.5" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="417.1" y="270" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">MongoDB</text><rect x="468.9" y="250" width="95.9" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="516.9" y="270" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">Firebase</text><rect x="572.8" y="250" width="79.2" height="32" rx="5" fill="#110C08" fill-opacity="0.74" stroke="#FF7A1A" stroke-opacity="0.75" stroke-width="1.1"/><text x="612.4" y="270" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">FFmpeg</text>
 
-      <rect x="672" y="74" width="96" height="154" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24" stroke-width="1.2"/>
-      <text x="720" y="93" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="1">SYS.CORE</text>
-      <line x1="682" y1="101" x2="758" y2="101" stroke="#543B24" stroke-width="1"/>
-      <text x="720" y="122" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">RUNTIME</text>
-      <text x="720" y="138" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">100%</text>
-      <text x="720" y="162" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">CLEARANCE</text>
-      <text x="720" y="178" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">LVL-05</text>
-      <text x="720" y="202" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">UPLINK</text>
-      <text x="720" y="218" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">ACTIVE</text>
+      <!-- Full-Height SYS.CORE Sidebar Aligned Flush with All 4 Rows (y=76..282) -->
+      <rect x="666" y="76" width="102" height="206" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24" stroke-width="1.2"/>
+      <text x="717" y="98" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SYS.CORE</text>
+      <line x1="676" y1="108" x2="758" y2="108" stroke="#543B24" stroke-width="1"/>
+      <text x="717" y="132" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">RUNTIME</text>
+      <text x="717" y="150" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700">100%</text>
+      <text x="717" y="182" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">CLEARANCE</text>
+      <text x="717" y="200" text-anchor="middle" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700">LVL-05</text>
+      <text x="717" y="232" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="9.5">UPLINK</text>
+      <rect x="680" y="242" width="74" height="24" rx="4" fill="#10B981" fill-opacity="0.2" stroke="#34D399"/>
+      <text x="717" y="258" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10" font-weight="700">ONLINE</text>
 
-      <line x1="28" y1="316" x2="768" y2="316" stroke="#543B24" stroke-width="1"/>
-      <text x="28" y="338" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
-      <text x="768" y="338" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">TEMPORAL AURA: NOMINAL</text>
+      <line x1="26" y1="312" x2="768" y2="312" stroke="#543B24" stroke-width="1"/>
+      <text x="26" y="336" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
+      <text x="768" y="336" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11">TEMPORAL AURA: NOMINAL</text>
       
-  <g pointer-events="none">
-    <rect class="ids-boot" x="2" y="2" width="792" height="356" rx="12" fill="#FF7A1A"/>
-    <rect class="ids-g1" x="18" y="100" width="350" height="2.6" fill="#34D399"/>
-    <rect class="ids-g1" x="461" y="105" width="222" height="1.8" fill="#FF7A1A"/>
-    <rect class="ids-g2" x="175" y="219" width="413" height="2.4" fill="#F5B027"/>
-    <rect class="ids-g2" x="28" y="225" width="191" height="1.8" fill="#EF4444"/>
-    <rect class="ids-g3" x="270" y="280" width="382" height="2.2" fill="#34D399"/>
+  <defs>
+    <clipPath id="idr_boxclip_794_360">
+      <rect x="2" y="2" width="790" height="356" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#idr_boxclip_794_360)" pointer-events="none">
+    <rect class="idr-scan" x="0" y="0" width="110" height="360" fill="url(#idr_sweep)"/>
+    <rect class="idr-g1" x="18" y="97" width="365" height="3" fill="#34D399"/>
+    <rect class="idr-g1" x="444" y="103" width="238" height="2" fill="#FF7A1A"/>
+    <rect class="idr-g2" x="158" y="212" width="428" height="2.6" fill="#F5B027"/>
+    <rect class="idr-g2" x="26" y="218" width="206" height="2" fill="#EF4444"/>
+    <rect class="idr-g3" x="254" y="280" width="381" height="2.4" fill="#34D399"/>
   </g>
     </g>
-    <g filter="url(#ids_glow)"><rect x="0" y="2" width="5" height="356" rx="2" fill="url(#ids_beam)" opacity="0"><animate attributeName="x" values="0;0;791;791" keyTimes="0;0.125;0.875;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.12s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.120;0.125;0.875;1" dur="1.12s" fill="freeze"/></rect></g>
   </g>
 </svg>
