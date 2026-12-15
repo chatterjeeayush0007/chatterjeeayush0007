@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%">
+  
+  <defs>
+    <pattern id="bnr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.28"/>
+    </pattern>
+    <linearGradient id="bnr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14100C"/>
+      <stop offset="100%" stop-color="#0B0907"/>
+    </linearGradient>
+    <linearGradient id="bnr_amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D95D24"/>
+      <stop offset="50%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <filter id="bnr_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .pulse { stroke-dasharray: 14 8; animation: flow 10s linear infinite; }
+    .blink { animation: blinkAnim 2.2s steps(2, start) infinite; }
+    @keyframes flow { to { stroke-dashoffset: -220; } }
+    @keyframes blinkAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  </style>
+
+  <rect width="1200" height="240" rx="12" fill="url(#bnr_bg)" stroke="#4A3520" stroke-width="2"/>
+  <rect width="1200" height="240" rx="12" fill="url(#bnr_scan)"/>
+  
+  <g stroke="#FF9F1C" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M 8 24 L 8 8 L 24 8"/>
+    <path d="M 1176 8 L 1192 8 L 1192 24"/>
+    <path d="M 8 216 L 8 232 L 24 232"/>
+    <path d="M 1176 232 L 1192 232 L 1192 216"/>
+  </g>
+
+  <!-- Top Telemetry Bar -->
+  <text x="34" y="36" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="13" letter-spacing="2">TIME VARIANCE AUTHORITY // SACRED TIMELINE MONITOR</text>
+  <rect x="945" y="20" width="220" height="22" rx="3" fill="#1C1610" stroke="#4A3520"/>
+  <circle cx="963" cy="31" r="4.5" fill="#EF4444" class="blink"/>
+  <text x="976" y="35" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">NEXUS STATUS: ACTIVE</text>
+  <line x1="34" y1="50" x2="1166" y2="50" stroke="#4A3520" stroke-width="1"/>
+
+  <!-- Animated Sacred Timeline Wave & Redline Branch -->
+  <line x1="34" y1="184" x2="1166" y2="184" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <text x="1045" y="177" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10" opacity="0.85">REDLINE THRESHOLD</text>
+  <path d="M 34 155 Q 240 155, 360 155 T 690 155 T 1166 155" fill="none" stroke="url(#bnr_amber)" stroke-width="3" filter="url(#bnr_glow)"/>
+  <path d="M 34 155 Q 240 155, 360 155 T 690 155 T 1166 155" fill="none" stroke="#FCD34D" stroke-width="1.5" class="pulse"/>
+  <path d="M 460 155 C 530 155, 575 126, 665 112" fill="none" stroke="#FF9F1C" stroke-width="2" opacity="0.85" class="pulse"/>
+  <path d="M 735 155 C 805 155, 850 198, 955 206" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.85" class="pulse"/>
+
+  <!-- Main Identity -->
+  <text x="38" y="106" fill="#F3E5D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
+  <text x="40" y="135" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="16" letter-spacing="1.5">AI/ML ENGINEER  ·  FULL-STACK DEVELOPER  ·  WEB GAME BUILDER</text>
+
+  <!-- Footer Strip -->
+  <text x="38" y="216" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="1.5">TEMPAD UNIT: KOLKATA-IN  //  B.TECH AI &amp; ML</text>
+  <text x="1162" y="216" text-anchor="end" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">FOR ALL TIME. ALWAYS.</text>
+</svg>

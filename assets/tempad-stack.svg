@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="100%">
+  
+  <defs>
+    <pattern id="stk_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.28"/>
+    </pattern>
+    <linearGradient id="stk_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14100C"/>
+      <stop offset="100%" stop-color="#0B0907"/>
+    </linearGradient>
+    <linearGradient id="stk_amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D95D24"/>
+      <stop offset="50%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <filter id="stk_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="780" height="340" rx="12" fill="url(#stk_bg)" stroke="#4A3520" stroke-width="2"/>
+  <rect width="780" height="340" rx="12" fill="url(#stk_scan)"/>
+  
+  <g stroke="#FF9F1C" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M 8 24 L 8 8 L 24 8"/>
+    <path d="M 756 8 L 772 8 L 772 24"/>
+    <path d="M 8 316 L 8 332 L 24 332"/>
+    <path d="M 756 332 L 772 332 L 772 316"/>
+  </g>
+
+  <text x="28" y="38" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="2">TEMPAD TECH LOADOUT // ACTIVE MODULES</text>
+  <text x="752" y="38" text-anchor="end" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11">SYS.REV 4.2</text>
+  <line x1="28" y1="50" x2="752" y2="50" stroke="#4A3520" stroke-width="1"/>
+
+  <rect x="28" y="68" width="142" height="30" rx="4" fill="#1C1610" stroke="#4A3520"/><rect x="34" y="77" width="6" height="12" rx="1" fill="#FF9F1C"/><text x="48" y="87" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">AI / ML CORE</text><rect x="186" y="68" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="228.0" y="87" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Python</text><rect x="280" y="68" width="125" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="342.4" y="87" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Scikit-learn</text><rect x="414.8" y="68" width="91" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="460.4" y="87" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">NetworkX</text><rect x="516.0" y="68" width="133" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="582.6" y="87" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">AI Extraction</text><rect x="28" y="126" width="142" height="30" rx="4" fill="#1C1610" stroke="#4A3520"/><rect x="34" y="135" width="6" height="12" rx="1" fill="#FF9F1C"/><text x="48" y="145" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">BACKEND</text><rect x="186" y="126" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="228.0" y="145" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">FastAPI</text><rect x="280" y="126" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="322.0" y="145" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Uvicorn</text><rect x="374" y="126" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="416.0" y="145" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Node.js</text><rect x="468" y="126" width="100" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="517.8" y="145" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Socket.IO</text><rect x="28" y="184" width="142" height="30" rx="4" fill="#1C1610" stroke="#4A3520"/><rect x="34" y="193" width="6" height="12" rx="1" fill="#FF9F1C"/><text x="48" y="203" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">FRONTEND</text><rect x="186" y="184" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="228.0" y="203" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">React</text><rect x="280" y="184" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="322.0" y="203" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Vite</text><rect x="374" y="184" width="108" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="428.0" y="203" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">JavaScript</text><rect x="492.0" y="184" width="133" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="558.6" y="203" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Web Audio API</text><rect x="28" y="242" width="142" height="30" rx="4" fill="#1C1610" stroke="#4A3520"/><rect x="34" y="251" width="6" height="12" rx="1" fill="#FF9F1C"/><text x="48" y="261" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700">DATA &amp; INFRA</text><rect x="186" y="242" width="108" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="240.0" y="261" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">PostgreSQL</text><rect x="304.0" y="242" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="346.0" y="261" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Redis</text><rect x="398.0" y="242" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="440.0" y="261" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">MongoDB</text><rect x="492.0" y="242" width="91" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="537.6" y="261" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">Firebase</text><rect x="593.2" y="242" width="84" height="30" rx="5" fill="#1C1610" stroke="#FF9F1C" stroke-opacity="0.65" stroke-width="1.1"/><text x="635.2" y="261" text-anchor="middle" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12">FFmpeg</text>
+
+  <!-- Bottom Diagnostic Bar -->
+  <line x1="28" y1="300" x2="752" y2="300" stroke="#4A3520" stroke-width="1"/>
+  <text x="28" y="320" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11">WORKSTATION: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
+  <text x="752" y="320" text-anchor="end" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="11">ALL SYSTEMS NOMINAL</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 340" width="100%">
+  
+  <defs>
+    <pattern id="dos_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.28"/>
+    </pattern>
+    <linearGradient id="dos_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14100C"/>
+      <stop offset="100%" stop-color="#0B0907"/>
+    </linearGradient>
+    <linearGradient id="dos_amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D95D24"/>
+      <stop offset="50%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <filter id="dos_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="380" height="340" rx="12" fill="url(#dos_bg)" stroke="#4A3520" stroke-width="2"/>
+  <rect width="380" height="340" rx="12" fill="url(#dos_scan)"/>
+  
+  <g stroke="#FF9F1C" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M 8 24 L 8 8 L 24 8"/>
+    <path d="M 356 8 L 372 8 L 372 24"/>
+    <path d="M 8 316 L 8 332 L 24 332"/>
+    <path d="M 356 332 L 372 332 L 372 316"/>
+  </g>
+
+  <!-- Header Badge -->
+  <rect x="24" y="22" width="332" height="32" rx="4" fill="#1C1610" stroke="#FF9F1C" stroke-width="1.2"/>
+  <text x="190" y="42" text-anchor="middle" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2.2">TVA ACCESS PASS</text>
+
+  <!-- Retro TVA Crest Block -->
+  <rect x="24" y="68" width="58" height="52" rx="6" fill="#1C1610" stroke="#FF9F1C" stroke-width="1.5"/>
+  <text x="53" y="101" text-anchor="middle" fill="#FCD34D" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="1">TVA</text>
+  <text x="98" y="88" fill="#F3E5D0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800">AYUSH CHATTERJEE</text>
+  <text x="98" y="109" fill="#FF9F1C" font-family="'Consolas', 'Courier New', monospace" font-size="11.5">SACRED TIMELINE BUILDER</text>
+
+  <text x="26" y="148" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11" letter-spacing="1">VARIANT ID</text><text x="354" y="148" text-anchor="end" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">L1130-AC</text><line x1="26" y1="158" x2="354" y2="158" stroke="#4A3520" stroke-width="1" opacity="0.55"/><text x="26" y="180" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11" letter-spacing="1">HANDLE</text><text x="354" y="180" text-anchor="end" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">@chatterjeeayush0007</text><line x1="26" y1="190" x2="354" y2="190" stroke="#4A3520" stroke-width="1" opacity="0.55"/><text x="26" y="212" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11" letter-spacing="1">DIVISION</text><text x="354" y="212" text-anchor="end" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">AI/ML &amp; BACKEND</text><line x1="26" y1="222" x2="354" y2="222" stroke="#4A3520" stroke-width="1" opacity="0.55"/><text x="26" y="244" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11" letter-spacing="1">LOCATION</text><text x="354" y="244" text-anchor="end" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">KOLKATA, INDIA</text><line x1="26" y1="254" x2="354" y2="254" stroke="#4A3520" stroke-width="1" opacity="0.55"/><text x="26" y="276" fill="#A8957E" font-family="'Consolas', 'Courier New', monospace" font-size="11" letter-spacing="1">CLEARANCE</text><text x="354" y="276" text-anchor="end" fill="#F3E5D0" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700">LEVEL 05 // CREATOR</text><line x1="26" y1="286" x2="354" y2="286" stroke="#4A3520" stroke-width="1" opacity="0.55"/>
+
+  <!-- Bottom Stamp -->
+  <rect x="24" y="302" width="332" height="22" rx="3" fill="#D95D24" fill-opacity="0.22" stroke="#D95D24" stroke-width="1"/>
+  <text x="190" y="317" text-anchor="middle" fill="#FCD34D" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" letter-spacing="1.6">VERIFIED TEMPAD CREDENTIAL // 2026</text>
+</svg>
