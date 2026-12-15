@@ -3,23 +3,23 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="p4_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.65" stroke-opacity="0.24"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="p4_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#p4_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="0.95" stroke-opacity="0.28"/>
-      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.42"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="p4_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.12"/>
     </pattern>
-    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
+    <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="p4_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.72"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.78"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
     </linearGradient>
     <linearGradient id="p4_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -48,12 +48,12 @@
   </g>
 
   <text x="26" y="34" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">CASE FILE // TVA-04</text>
-  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1A0802" fill-opacity="0.76" stroke="#FCA5A5" stroke-width="1.1"/>
+  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1A0802" fill-opacity="0.62" stroke="#FCA5A5" stroke-width="1.1"/>
   <text x="488" y="33" text-anchor="middle" fill="#FCA5A5" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">DEPLOYED</text>
   <line x1="26" y1="48" x2="554" y2="48" stroke="#FB923C" stroke-width="1" opacity="0.7"/>
 
   <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C" stroke-width="1.1"/>
+  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C" stroke-width="1.1"/>
   <text x="496" y="77" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="9">TRIGGER</text>
   <text x="496" y="93" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">0-TOUCH</text>
   <line x1="448" y1="104" x2="544" y2="104" stroke="#9A3412" stroke-width="1"/>
@@ -64,5 +64,5 @@
   <text x="26" y="118" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Zero-touch transit distress web app with</text>
   <text x="26" y="140" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">Web Audio detection &amp; ERSS 112 decoy UI.</text>
 
-  <rect x="26" y="166" width="123" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="87.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Web Audio API</text><rect x="158.39999999999998" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="194.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text><rect x="239.39999999999998" y="166" width="77" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="277.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Netlify</text><rect x="325.0" y="166" width="100" height="26" rx="4" fill="#1A0802" fill-opacity="0.68" stroke="#FB923C"/><text x="375.0" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Zero-Touch</text>
+  <rect x="26" y="166" width="123" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="87.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Web Audio API</text><rect x="158.39999999999998" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="194.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text><rect x="239.39999999999998" y="166" width="77" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="277.7" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Netlify</text><rect x="325.0" y="166" width="100" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="375.0" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Zero-Touch</text>
 </svg>

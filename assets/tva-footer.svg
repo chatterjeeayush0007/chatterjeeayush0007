@@ -3,23 +3,23 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="ftr_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.65" stroke-opacity="0.24"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="ftr_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#ftr_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="0.95" stroke-opacity="0.28"/>
-      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.42"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.12"/>
     </pattern>
-    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
+    <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="ftr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.72"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.78"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
     </linearGradient>
     <linearGradient id="ftr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>

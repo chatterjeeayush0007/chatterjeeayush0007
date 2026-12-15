@@ -3,23 +3,23 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="dos_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.65" stroke-opacity="0.24"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="dos_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#dos_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="0.95" stroke-opacity="0.28"/>
-      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.42"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="dos_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.14"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.12"/>
     </pattern>
-    <!-- Semi-Transparent Tangerine-to-Burnt-Amber Glass Gradient -->
+    <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="dos_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.72"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.78"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
     </linearGradient>
     <linearGradient id="dos_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -41,14 +41,14 @@
   <rect width="380" height="360" rx="14" fill="url(#dos_scan)"/>
 
   <!-- Lanyard Punch-Hole Slot -->
-  <rect x="148" y="12" width="84" height="12" rx="6" fill="#0D0A07" fill-opacity="0.85" stroke="#FB923C" stroke-width="1.5"/>
+  <rect x="148" y="12" width="84" height="12" rx="6" fill="#0D0A07" fill-opacity="0.82" stroke="#FB923C" stroke-width="1.5"/>
 
   <!-- Official TVA ID Card Header Band -->
-  <rect x="20" y="34" width="340" height="28" rx="4" fill="#1A0802" fill-opacity="0.78"/>
+  <rect x="20" y="34" width="340" height="28" rx="4" fill="#1A0802" fill-opacity="0.62"/>
   <text x="190" y="52" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="900" letter-spacing="1.8">TIME VARIANCE AUTHORITY · ID</text>
 
   <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
-  <rect x="24" y="72" width="86" height="98" rx="6" fill="#1A0802" fill-opacity="0.72" stroke="#34D399" stroke-width="1.6"/>
+  <rect x="24" y="72" width="86" height="98" rx="6" fill="#1A0802" fill-opacity="0.62" stroke="#34D399" stroke-width="1.6"/>
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="#FDE047"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="#FDE047"/>
   <circle cx="67" cy="116" r="12" fill="#10B981" fill-opacity="0.3" stroke="#34D399" stroke-width="1.4"/>
@@ -59,7 +59,7 @@
   <!-- Right Employee Credentials -->
   <text x="124" y="90" fill="#FFF8EE" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
   <text x="124" y="109" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">TEMPORAL SYSTEMS ENG.</text>
-  <rect x="124" y="119" width="166" height="21" rx="3" fill="#1A0802" fill-opacity="0.74" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="124" y="119" width="166" height="21" rx="3" fill="#1A0802" fill-opacity="0.62" stroke="#34D399" stroke-width="1.1"/>
   <text x="207" y="133" text-anchor="middle" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
   <text x="124" y="161" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
 
