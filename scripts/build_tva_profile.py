@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates 1200px TVA -> Loki Green (with subtle Asgardian gold) one-shot glitch takeover SVGs."""
+"""Generates 1200px TVA (Miss Minutes, 6s hold) -> Hyper-Glitch -> Loki Green + Gold (Loki Crown) SVGs."""
 
 import html
 import json
@@ -13,7 +13,7 @@ TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
 # Single-Shot Takeover Clock (0.00s delay across all panels & badges, no scanner)
-TAKEOVER_DUR = 4.20  # 0-2.75s TVA Orange -> 2.75-4.15s Hyper Glitch -> Permanent Loki Green + Gold
+TAKEOVER_DUR = 7.50  # 0.00-6.00s TVA Orange (Miss Minutes) -> 6.00-7.44s Hyper Glitch -> Permanent Loki Green + Gold
 
 FONT_MONO = "'Consolas', 'Courier New', monospace"
 FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -66,11 +66,11 @@ TVA_THEME = {
     "stack_title": "TEMPAD EQUIPMENT &amp; CLEARANCE LOADOUT",
     "stack_file": "FILE // L1130-TECH",
     "stack_aura": "TEMPORAL AURA: NOMINAL",
-    "broadcast_header": "TVA TEMPORAL ALERT  //  VARIANT L1130 SIGNAL DETECTED",
-    "broadcast_status": "TIMELINE MONITOR: ACTIVE",
-    "broadcast_quote": "&quot;ATTENTION VARIANT L1130-AC: MAINTAIN SACRED TIMELINE PROTOCOL.&quot;",
-    "broadcast_sub": "ALL ASSIGNED CASE FILES VERIFIED  ·  AWAITING TVA CLEARANCE LOCK...",
-    "broadcast_eq_label": "SIGNAL TRACE",
+    "broadcast_header": "MISS MINUTES  //  TVA TEMPORAL ADVISORY AI",
+    "broadcast_status": "ADVISORY FEED: ONLINE",
+    "broadcast_quote": "&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;",
+    "broadcast_sub": "ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!",
+    "broadcast_eq_label": "VOICE CADENCE",
     "proj_case_prefix": "CASE FILE // TVA-0",
     "stats_title": "EMPLOYEE PERFORMANCE LOG",
     "stats_footer": "TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS",
@@ -272,7 +272,7 @@ def dual_defs(prefix: str) -> str:
 
 
 def takeover_css(prefix: str, w: int, h: int, origin_x: float, include_unfold: bool = True) -> str:
-    """One-shot TVA Orange -> Hyper-Aggressive Glitch -> Permanent Loki Green + Gold CSS keyframes."""
+    """One-shot 6.00s TVA Hold -> 1.44s Hyper-Aggressive Glitch (80-99.2%) -> Permanent Loki Green + Gold."""
     oy = h / 2
     cx = w / 2
     d = f"{TAKEOVER_DUR:.2f}s"
@@ -296,55 +296,55 @@ def takeover_css(prefix: str, w: int, h: int, origin_x: float, include_unfold: b
       animation: {prefix}HyperJolt {d} steps(1, end) 0.00s 1 forwards;
     }}
     @keyframes {prefix}HyperJolt {{
-      0%, 65.0%, 98.8%, 100% {{ transform: translate(0px, 0px) skewX(0deg) scale(1, 1); }}
-      65.5% {{ transform: translate(-24px, 4px) skewX(-9deg) scale(1.03, 0.96); }}
-      67.5% {{ transform: translate(28px, -5px) skewX(10deg) scale(0.97, 1.04); }}
-      69.5% {{ transform: translate(-18px, -3px) skewX(-6deg) scale(1.04, 0.93); }}
-      71.5% {{ transform: translate(22px, 6px) skewX(11deg) scale(0.98, 1.03); }}
-      73.5% {{ transform: translate(-30px, -2px) skewX(-12deg) scale(1.05, 0.92); }}
-      76.0% {{ transform: translate(16px, 4px) skewX(7deg) scale(1.02, 0.98); }}
-      78.5% {{ transform: translate(-26px, -6px) skewX(-10deg) scale(0.96, 1.05); }}
-      81.0% {{ transform: translate(32px, 3px) skewX(12deg) scale(1.04, 0.94); }}
-      83.5% {{ transform: translate(-20px, 5px) skewX(-8deg) scale(0.98, 1.03); }}
-      86.0% {{ transform: translate(24px, -4px) skewX(9deg) scale(1.03, 0.96); }}
-      88.5% {{ transform: translate(-15px, 2px) skewX(-6deg) scale(1.01, 0.98); }}
-      91.0% {{ transform: translate(18px, -3px) skewX(7deg) scale(0.99, 1.02); }}
-      93.5% {{ transform: translate(-10px, 2px) skewX(-4deg) scale(1.01, 0.99); }}
-      96.0% {{ transform: translate(6px, -1px) skewX(2deg) scale(1, 1); }}
+      0%, 80.0%, 99.2%, 100% {{ transform: translate(0px, 0px) skewX(0deg) scale(1, 1); }}
+      80.4% {{ transform: translate(-24px, 4px) skewX(-9deg) scale(1.03, 0.96); }}
+      81.6% {{ transform: translate(28px, -5px) skewX(10deg) scale(0.97, 1.04); }}
+      82.8% {{ transform: translate(-18px, -3px) skewX(-6deg) scale(1.04, 0.93); }}
+      84.0% {{ transform: translate(22px, 6px) skewX(11deg) scale(0.98, 1.03); }}
+      85.2% {{ transform: translate(-30px, -2px) skewX(-12deg) scale(1.05, 0.92); }}
+      86.6% {{ transform: translate(16px, 4px) skewX(7deg) scale(1.02, 0.98); }}
+      88.0% {{ transform: translate(-26px, -6px) skewX(-10deg) scale(0.96, 1.05); }}
+      89.4% {{ transform: translate(32px, 3px) skewX(12deg) scale(1.04, 0.94); }}
+      90.8% {{ transform: translate(-20px, 5px) skewX(-8deg) scale(0.98, 1.03); }}
+      92.2% {{ transform: translate(24px, -4px) skewX(9deg) scale(1.03, 0.96); }}
+      93.6% {{ transform: translate(-15px, 2px) skewX(-6deg) scale(1.01, 0.98); }}
+      95.0% {{ transform: translate(18px, -3px) skewX(7deg) scale(0.99, 1.02); }}
+      96.4% {{ transform: translate(-10px, 2px) skewX(-4deg) scale(1.01, 0.99); }}
+      97.8% {{ transform: translate(6px, -1px) skewX(2deg) scale(1, 1); }}
     }}
     .{prefix}-tva {{
       opacity: 1;
       animation: {prefix}TvaDie {d} steps(1, end) 0.00s 1 forwards;
     }}
     @keyframes {prefix}TvaDie {{
-      0%, 65.5% {{ opacity: 1; }}
-      66.5% {{ opacity: 0; }}
-      68.8% {{ opacity: 1; }}
-      71.2% {{ opacity: 0; }}
-      74.0% {{ opacity: 0.9; }}
-      76.5% {{ opacity: 0; }}
-      79.5% {{ opacity: 0.75; }}
-      82.0% {{ opacity: 0; }}
-      85.5% {{ opacity: 0.5; }}
-      88.0%, 100% {{ opacity: 0; }}
+      0%, 80.3% {{ opacity: 1; }}
+      81.0% {{ opacity: 0; }}
+      82.3% {{ opacity: 1; }}
+      83.7% {{ opacity: 0; }}
+      85.3% {{ opacity: 0.9; }}
+      86.7% {{ opacity: 0; }}
+      88.4% {{ opacity: 0.75; }}
+      89.8% {{ opacity: 0; }}
+      91.8% {{ opacity: 0.5; }}
+      93.2%, 100% {{ opacity: 0; }}
     }}
     .{prefix}-loki {{
       opacity: 0;
       animation: {prefix}LokiRise {d} steps(1, end) 0.00s 1 forwards;
     }}
     @keyframes {prefix}LokiRise {{
-      0%, 66.4% {{ opacity: 0; }}
-      66.5% {{ opacity: 1; }}
-      68.8% {{ opacity: 0; }}
-      71.2% {{ opacity: 1; }}
-      73.5% {{ opacity: 0; }}
-      76.5% {{ opacity: 1; }}
-      79.5% {{ opacity: 0.25; }}
-      82.0% {{ opacity: 1; }}
-      84.5% {{ opacity: 0; }}
-      87.2% {{ opacity: 1; }}
-      90.2% {{ opacity: 0.35; }}
-      92.5%, 100% {{ opacity: 1; }}
+      0%, 80.9% {{ opacity: 0; }}
+      81.0% {{ opacity: 1; }}
+      82.3% {{ opacity: 0; }}
+      83.7% {{ opacity: 1; }}
+      85.0% {{ opacity: 0; }}
+      86.7% {{ opacity: 1; }}
+      88.4% {{ opacity: 0.25; }}
+      89.8% {{ opacity: 1; }}
+      91.2% {{ opacity: 0; }}
+      92.8% {{ opacity: 1; }}
+      94.5% {{ opacity: 0.35; }}
+      95.8%, 100% {{ opacity: 1; }}
     }}
     .{prefix}-g1 {{ opacity: 0; animation: {prefix}Tear1 {d} steps(1, end) 0.00s 1 forwards; }}
     .{prefix}-g2 {{ opacity: 0; animation: {prefix}Tear2 {d} steps(1, end) 0.00s 1 forwards; }}
@@ -357,92 +357,92 @@ def takeover_css(prefix: str, w: int, h: int, origin_x: float, include_unfold: b
     .{prefix}-tg-green {{ opacity: 0; animation: {prefix}TextG {d} steps(1, end) 0.00s 1 forwards; }}
     .{prefix}-tg-red {{ opacity: 0; animation: {prefix}TextR {d} steps(1, end) 0.00s 1 forwards; }}
     @keyframes {prefix}Tear1 {{
-      0%, 65.2%, 98.4%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      66.0% {{ opacity: 1; transform: translateX(-95px); }}
-      69.0% {{ opacity: 0.95; transform: translateX(110px); }}
-      72.5% {{ opacity: 1; transform: translateX(-75px); }}
-      76.0% {{ opacity: 0.9; transform: translateX(125px); }}
-      80.0% {{ opacity: 1; transform: translateX(-105px); }}
-      84.5% {{ opacity: 0.95; transform: translateX(85px); }}
-      89.5% {{ opacity: 0.85; transform: translateX(-60px); }}
-      94.5% {{ opacity: 0.6; transform: translateX(40px); }}
+      0%, 80.1%, 99.0%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      80.6% {{ opacity: 1; transform: translateX(-95px); }}
+      82.4% {{ opacity: 0.95; transform: translateX(110px); }}
+      84.4% {{ opacity: 1; transform: translateX(-75px); }}
+      86.4% {{ opacity: 0.9; transform: translateX(125px); }}
+      88.6% {{ opacity: 1; transform: translateX(-105px); }}
+      91.2% {{ opacity: 0.95; transform: translateX(85px); }}
+      94.0% {{ opacity: 0.85; transform: translateX(-60px); }}
+      96.8% {{ opacity: 0.6; transform: translateX(40px); }}
     }}
     @keyframes {prefix}Tear2 {{
-      0%, 65.8%, 98.6%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      66.8% {{ opacity: 1; transform: translateX(105px); }}
-      70.5% {{ opacity: 0.92; transform: translateX(-120px); }}
-      74.5% {{ opacity: 1; transform: translateX(90px); }}
-      78.5% {{ opacity: 0.95; transform: translateX(-85px); }}
-      83.0% {{ opacity: 1; transform: translateX(115px); }}
-      88.0% {{ opacity: 0.88; transform: translateX(-70px); }}
-      93.5% {{ opacity: 0.65; transform: translateX(35px); }}
+      0%, 80.5%, 99.1%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      81.1% {{ opacity: 1; transform: translateX(105px); }}
+      83.2% {{ opacity: 0.92; transform: translateX(-120px); }}
+      85.5% {{ opacity: 1; transform: translateX(90px); }}
+      87.8% {{ opacity: 0.95; transform: translateX(-85px); }}
+      90.4% {{ opacity: 1; transform: translateX(115px); }}
+      93.2% {{ opacity: 0.88; transform: translateX(-70px); }}
+      96.3% {{ opacity: 0.65; transform: translateX(35px); }}
     }}
     @keyframes {prefix}Tear3 {{
-      0%, 66.2%, 98.2%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      67.5% {{ opacity: 0.98; transform: translateX(-115px); }}
-      71.8% {{ opacity: 1; transform: translateX(95px); }}
-      76.8% {{ opacity: 0.94; transform: translateX(-130px); }}
-      81.5% {{ opacity: 1; transform: translateX(80px); }}
-      86.5% {{ opacity: 0.9; transform: translateX(-90px); }}
-      92.0% {{ opacity: 0.7; transform: translateX(50px); }}
+      0%, 80.7%, 98.9%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      81.5% {{ opacity: 0.98; transform: translateX(-115px); }}
+      84.0% {{ opacity: 1; transform: translateX(95px); }}
+      86.8% {{ opacity: 0.94; transform: translateX(-130px); }}
+      89.5% {{ opacity: 1; transform: translateX(80px); }}
+      92.4% {{ opacity: 0.9; transform: translateX(-90px); }}
+      95.4% {{ opacity: 0.7; transform: translateX(50px); }}
     }}
     @keyframes {prefix}Tear4 {{
-      0%, 66.0%, 98.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      68.0% {{ opacity: 0.96; transform: translateX(88px); }}
-      73.0% {{ opacity: 1; transform: translateX(-98px); }}
-      77.8% {{ opacity: 0.9; transform: translateX(112px); }}
-      82.8% {{ opacity: 0.98; transform: translateX(-76px); }}
-      88.8% {{ opacity: 0.82; transform: translateX(64px); }}
+      0%, 80.6%, 99.0%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      81.8% {{ opacity: 0.96; transform: translateX(88px); }}
+      84.6% {{ opacity: 1; transform: translateX(-98px); }}
+      87.4% {{ opacity: 0.9; transform: translateX(112px); }}
+      90.2% {{ opacity: 0.98; transform: translateX(-76px); }}
+      93.6% {{ opacity: 0.82; transform: translateX(64px); }}
     }}
     @keyframes {prefix}Tear5 {{
-      0%, 67.0%, 97.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
-      69.5% {{ opacity: 0.92; transform: translateX(-65px); }}
-      75.0% {{ opacity: 0.96; transform: translateX(75px); }}
-      80.5% {{ opacity: 0.90; transform: translateX(-85px); }}
-      86.0% {{ opacity: 0.94; transform: translateX(55px); }}
-      91.5% {{ opacity: 0.72; transform: translateX(-35px); }}
+      0%, 81.2%, 98.5%, 100% {{ opacity: 0; transform: translateX(0px); }}
+      82.6% {{ opacity: 0.92; transform: translateX(-65px); }}
+      85.8% {{ opacity: 0.96; transform: translateX(75px); }}
+      89.0% {{ opacity: 0.90; transform: translateX(-85px); }}
+      92.1% {{ opacity: 0.94; transform: translateX(55px); }}
+      95.2% {{ opacity: 0.72; transform: translateX(-35px); }}
     }}
     @keyframes {prefix}StrobeG {{
-      0%, 66.4%, 69.2%, 75.8%, 78.2%, 82.0%, 84.8%, 90.0%, 93.2%, 100% {{ opacity: 0; }}
-      66.6% {{ opacity: 0.42; }}
-      76.2% {{ opacity: 0.52; }}
-      82.4% {{ opacity: 0.48; }}
-      90.4% {{ opacity: 0.36; }}
+      0%, 80.9%, 82.5%, 86.2%, 87.6%, 89.8%, 91.4%, 94.4%, 96.2%, 100% {{ opacity: 0; }}
+      81.0% {{ opacity: 0.42; }}
+      86.5% {{ opacity: 0.52; }}
+      90.0% {{ opacity: 0.48; }}
+      94.6% {{ opacity: 0.36; }}
     }}
     @keyframes {prefix}StrobeO {{
-      0%, 65.4%, 67.8%, 73.2%, 75.2%, 100% {{ opacity: 0; }}
-      65.6% {{ opacity: 0.38; }}
-      73.6% {{ opacity: 0.32; }}
+      0%, 80.2%, 81.7%, 84.8%, 86.0%, 100% {{ opacity: 0; }}
+      80.4% {{ opacity: 0.38; }}
+      85.0% {{ opacity: 0.32; }}
     }}
     @keyframes {prefix}StrobeB {{
-      0%, 70.6%, 72.2%, 84.4%, 86.2%, 100% {{ opacity: 0; }}
-      70.8% {{ opacity: 0.82; }}
-      84.6% {{ opacity: 0.76; }}
+      0%, 83.3%, 84.3%, 91.2%, 92.2%, 100% {{ opacity: 0; }}
+      83.5% {{ opacity: 0.82; }}
+      91.3% {{ opacity: 0.76; }}
     }}
     @keyframes {prefix}TextG {{
-      0%, 65.2%, 98.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      66.0% {{ opacity: 1; transform: translate(-30px, -5px); }}
-      69.5% {{ opacity: 0.95; transform: translate(34px, 5px); }}
-      73.5% {{ opacity: 1; transform: translate(-26px, 4px); }}
-      78.0% {{ opacity: 0.95; transform: translate(32px, -6px); }}
-      83.0% {{ opacity: 1; transform: translate(-22px, 3px); }}
-      88.0% {{ opacity: 0.9; transform: translate(18px, -3px); }}
-      93.0% {{ opacity: 0.75; transform: translate(-10px, 2px); }}
+      0%, 80.1%, 99.0%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      80.6% {{ opacity: 1; transform: translate(-30px, -5px); }}
+      82.6% {{ opacity: 0.95; transform: translate(34px, 5px); }}
+      85.0% {{ opacity: 1; transform: translate(-26px, 4px); }}
+      87.5% {{ opacity: 0.95; transform: translate(32px, -6px); }}
+      90.4% {{ opacity: 1; transform: translate(-22px, 3px); }}
+      93.2% {{ opacity: 0.9; transform: translate(18px, -3px); }}
+      96.0% {{ opacity: 0.75; transform: translate(-10px, 2px); }}
     }}
     @keyframes {prefix}TextR {{
-      0%, 65.2%, 98.5%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
-      66.0% {{ opacity: 0.95; transform: translate(30px, 5px); }}
-      69.5% {{ opacity: 0.9; transform: translate(-34px, -5px); }}
-      73.5% {{ opacity: 0.95; transform: translate(26px, -4px); }}
-      78.0% {{ opacity: 0.9; transform: translate(-32px, 6px); }}
-      83.0% {{ opacity: 0.92; transform: translate(22px, -3px); }}
-      88.0% {{ opacity: 0.82; transform: translate(-18px, 3px); }}
-      93.0% {{ opacity: 0.65; transform: translate(10px, -2px); }}
+      0%, 80.1%, 99.0%, 100% {{ opacity: 0; transform: translate(0px, 0px); }}
+      80.6% {{ opacity: 0.95; transform: translate(30px, 5px); }}
+      82.6% {{ opacity: 0.9; transform: translate(-34px, -5px); }}
+      85.0% {{ opacity: 0.95; transform: translate(26px, -4px); }}
+      87.5% {{ opacity: 0.9; transform: translate(-32px, 6px); }}
+      90.4% {{ opacity: 0.92; transform: translate(22px, -3px); }}
+      93.2% {{ opacity: 0.82; transform: translate(-18px, 3px); }}
+      96.0% {{ opacity: 0.65; transform: translate(10px, -2px); }}
     }}"""
 
 
 def hyper_glitch_overlay(prefix: str, w: int, h: int, rx: int = 12) -> str:
-    """Single-shot hyper-aggressive Loki takeover glitch tears, shards, and strobes (clears at 98.6%)."""
+    """Single-shot hyper-aggressive Loki takeover glitch tears, shards, and strobes (clears at 99.2%)."""
     clip_id = f"{prefix}_gclip_{w}_{h}"
     y1 = int(h * 0.10)
     y2 = int(h * 0.27)
@@ -484,7 +484,6 @@ def panel_backdrop(p: str, theme: dict, w: int, h: int, rx: int = 12, stroke_key
 
 
 def corner_brackets(theme: dict, w: int, h: int, pad: int = 9, length: int = 16) -> str:
-    """Corner brackets: orange in TVA mode, emerald green with subtle Asgardian gold corner dots in Loki mode."""
     dot_col = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
     return f"""
   <g stroke="{theme['primary']}" stroke-width="2" fill="none" opacity="0.94">
@@ -516,6 +515,8 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
         )
     badge_stroke = theme["gold"] if theme["mode"] == "loki" else theme["highlight_dim"]
     motto_col = theme["gold"] if theme["mode"] == "loki" else theme["accent"]
+    nexus_val = "INFINITE" if theme["mode"] == "loki" else "0 DETECTED"
+    unit_lbl = "REALM UNIT" if theme["mode"] == "loki" else "TEMPAD UNIT"
     return f"""
       {panel_backdrop(p, theme, w, h, rx=12)}
       <rect x="2" y="2" width="{w - 4}" height="5" rx="2.5" fill="url(#{p}_stripe)"/>
@@ -532,8 +533,8 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
       <text x="826" y="83" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">BRANCH STABILITY</text>
       <text x="1014" y="83" text-anchor="end" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">99.98%</text>
       <text x="826" y="104" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">NEXUS EVENTS</text>
-      <text x="1014" y="104" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="11" font-weight="700">INFINITE</text>
-      <text x="826" y="125" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">REALM UNIT</text>
+      <text x="1014" y="104" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{nexus_val}</text>
+      <text x="826" y="125" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10">{unit_lbl}</text>
       <text x="1014" y="125" text-anchor="end" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">MK-IV // 616</text>
       <text x="1044" y="83" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">AURA SIGNAL</text>
       {''.join(bars)}
@@ -579,7 +580,7 @@ def build_banner() -> str:
 
 def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
     id_rows = [
-        ("VARIANT ID", "L1130-0007-IND" if theme["mode"] == "loki" else "TVA-0007-IND"),
+        ("VARIANT ID" if theme["mode"] == "loki" else "EMPLOYEE NO.", "L1130-0007-IND" if theme["mode"] == "loki" else "TVA-0007-IND"),
         ("DIVISION", "AI/ML &amp; BACKEND"),
         ("TIMELINE", "EARTH-616 // KOLKATA"),
         ("HANDLE", "@chatterjeeayush0007"),
@@ -733,42 +734,96 @@ def build_id_and_stack() -> str:
 </svg>"""
 
 
+def _miss_minutes_emblem(p: str, theme: dict) -> str:
+    """Renders the animated Miss Minutes TVA clock mascot during the initial 6.00s TVA phase."""
+    ink = "#0E0B08"
+    return f"""
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
+
+        <line x1="92" y1="116" x2="88" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="118" y1="116" x2="122" y2="132" stroke="{theme['primary']}" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="83" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
+        <ellipse cx="127" cy="134" rx="10" ry="5" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="1.2"/>
+
+        <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="59" cy="105" r="7.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
+
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
+          <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{theme['primary']}" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="168" cy="43" rx="8.5" ry="9.5" fill="{theme['text']}" stroke="{ink}" stroke-width="1.5"/>
+          <line x1="165" y1="40" x2="165" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="168" y1="39" x2="168" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="171" y1="40" x2="171" y2="45" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+
+        <circle cx="105" cy="76" r="44" fill="{theme['secondary']}" stroke="{theme['accent']}" stroke-width="2.2"/>
+        <circle cx="105" cy="76" r="39" fill="url(#{p}_mmface)"/>
+        <circle cx="105" cy="76" r="34" fill="none" stroke="{theme['text']}" stroke-width="1" stroke-dasharray="2 3" opacity="0.75"/>
+
+        <text x="105" y="49" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
+        <text x="135" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
+        <text x="105" y="110" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
+        <text x="75" y="80" text-anchor="middle" fill="{ink}" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
+
+        <ellipse cx="93" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
+        <ellipse cx="117" cy="65" rx="6" ry="8" fill="{theme['text']}" stroke="{ink}" stroke-width="1.4"/>
+        <circle cx="94.5" cy="65.5" r="3.2" fill="{ink}"/>
+        <circle cx="118.5" cy="65.5" r="3.2" fill="{ink}"/>
+        <circle cx="95.5" cy="64" r="1.1" fill="{theme['text']}"/>
+        <circle cx="119.5" cy="64" r="1.1" fill="{theme['text']}"/>
+        <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>
+
+        <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{theme['primary']}">
+          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="117" cy="65" rx="6.2" ry="0" fill="{theme['primary']}">
+          <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <path d="M 90 85 Q 105 100 120 85 Z" fill="#2A1205" stroke="{ink}" stroke-width="1.4"/>
+        <path d="M 97 91 Q 105 97 113 91" fill="{theme['danger']}"/>
+
+        <line x1="105" y1="76" x2="105" y2="55" stroke="{ink}" stroke-width="2.4" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
+        </line>
+        <line x1="105" y1="76" x2="124" y2="76" stroke="{ink}" stroke-width="2" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0 105 76" to="360 105 76" dur="15s" repeatCount="indefinite"/>
+        </line>
+        <circle cx="105" cy="76" r="3.4" fill="{theme['accent']}" stroke="{ink}" stroke-width="1.4"/>
+      </g>"""
+
+
 def _loki_symbol_emblem(p: str, theme: dict) -> str:
-    """Renders an Asgardian Loki Horned Crown & Yggdrasil Aura symbol (completely replacing Miss Minutes)."""
+    """Renders the Asgardian Loki Horned Crown & rotating Yggdrasil rune ring after the glitch."""
     ticks = []
     for deg in range(0, 360, 30):
         col = theme["gold"] if deg % 90 == 0 else theme["primary"]
         ticks.append(
             f'<line x1="0" y1="-54" x2="0" y2="-47" stroke="{col}" stroke-width="1.6" transform="rotate({deg})"/>'
         )
-    gem_col = theme["highlight"] if theme["mode"] == "loki" else theme["accent"]
-    rune_stroke = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
     return f"""
-      <!-- Rotating Asgardian Portal Ring -->
       <g transform="translate(105, 78)">
         <circle cx="0" cy="0" r="56" fill="{theme['inset']}" fill-opacity="0.88" stroke="{theme['primary']}" stroke-width="1.6"/>
         <g>
           <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="36s" repeatCount="indefinite"/>
-          <circle cx="0" cy="0" r="50" fill="none" stroke="{rune_stroke}" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.85"/>
+          <circle cx="0" cy="0" r="50" fill="none" stroke="{theme['gold']}" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.85"/>
           {''.join(ticks)}
         </g>
         <circle cx="0" cy="0" r="40" fill="{theme['secondary']}" fill-opacity="0.28" stroke="{theme['highlight_dim']}" stroke-width="1"/>
       </g>
 
-      <!-- Floating Iconic Loki Horned Crown Symbol -->
       <g filter="url(#{p}_glow)">
         <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.4s" repeatCount="indefinite"/>
-        <!-- Sweeping Left Asgardian Horn -->
         <path d="M 92 92 C 74 86, 63 63, 73 36 C 78 24, 88 21, 93 26 C 83 36, 83 56, 94 74 C 97 79, 98 86, 96 92 Z"
               fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.2"/>
-        <!-- Sweeping Right Asgardian Horn -->
         <path d="M 118 92 C 136 86, 147 63, 137 36 C 132 24, 122 21, 117 26 C 127 36, 127 56, 116 74 C 113 79, 112 86, 114 92 Z"
               fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.2"/>
-        <!-- Crown Brow Plate & Nose Guard -->
         <path d="M 79 90 Q 105 78 131 90 L 126 104 Q 112 97 105 112 Q 98 97 84 104 Z"
               fill="url(#{p}_horn)" stroke="{theme['gold']}" stroke-width="1.3"/>
-        <!-- Subtle Emerald Seidr Crown Gem & Branch Filigree -->
-        <polygon points="105,83 111,92 105,101 99,92" fill="{gem_col}" stroke="{theme['inset']}" stroke-width="1.2"/>
+        <polygon points="105,83 111,92 105,101 99,92" fill="{theme['highlight']}" stroke="{theme['inset']}" stroke-width="1.2"/>
         <circle cx="105" cy="120" r="2.2" fill="{theme['gold']}"/>
       </g>"""
 
@@ -798,11 +853,12 @@ def _broadcast_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
             f'</rect>'
         )
     sub_col = theme["gold"] if theme["mode"] == "loki" else theme["accent"]
+    emblem = _miss_minutes_emblem(p, theme) if theme["mode"] == "tva" else _loki_symbol_emblem(p, theme)
     return f"""
       {panel_backdrop(p, theme, w, h, rx=12)}
       {corner_brackets(theme, w, h, pad=8, length=14)}
 
-      {_loki_symbol_emblem(p, theme)}
+      {emblem}
 
       <polygon points="184,78 202,66 202,90" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['primary']}" stroke-width="1.5"/>
       <rect x="200" y="20" width="972" height="116" rx="8" fill="{theme['inset']}" fill-opacity="0.8" stroke="{theme['primary']}" stroke-width="1.5"/>
@@ -827,6 +883,13 @@ def build_loki_broadcast() -> str:
     w, h = 1200, 156
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   {dual_defs("lb")}
+  <defs>
+    <radialGradient id="lb_tva_mmface" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="65%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </radialGradient>
+  </defs>
   <style>
     .mm-blink {{ animation: mmBlink 2.2s steps(2, start) infinite; }}
     @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
@@ -844,7 +907,7 @@ def build_loki_broadcast() -> str:
 
 
 def build_uplink_badge(prefix: str, w: int, tva_label: str, loki_label: str, icon_type: str) -> str:
-    """Clickable uplink button SVG that glitches from TVA Orange to Loki Green + subtle Asgardian Gold."""
+    """Clickable uplink button SVG that holds TVA Orange for 6s then glitches to Loki Green + Gold."""
     h = 38
 
     def icon_svg(theme: dict) -> str:
@@ -863,7 +926,7 @@ def build_uplink_badge(prefix: str, w: int, tva_label: str, loki_label: str, ico
             f'<path d="M 14 13.5 L 22 20 L 30 13.5" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
         )
 
-    def body(p: str, theme: dict, label: str) -> str:
+    def body(theme: dict, label: str) -> str:
         trim = theme["gold"] if theme["mode"] == "loki" else theme["primary"]
         return f"""
         <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="6" fill="{theme['inset']}" stroke="{theme['border']}" stroke-width="1.6"/>
@@ -877,15 +940,15 @@ def build_uplink_badge(prefix: str, w: int, tva_label: str, loki_label: str, ico
     {takeover_css(prefix, w, h, origin_x=w / 2, include_unfold=False)}
   </style>
   <g class="{prefix}-jolt">
-    <g class="{prefix}-tva">{body(f"{prefix}_tva", TVA_THEME, tva_label)}</g>
-    <g class="{prefix}-loki">{body(f"{prefix}_loki", LOKI_THEME, loki_label)}</g>
+    <g class="{prefix}-tva">{body(TVA_THEME, tva_label)}</g>
+    <g class="{prefix}-loki">{body(LOKI_THEME, loki_label)}</g>
     {hyper_glitch_overlay(prefix, w, h, rx=6)}
   </g>
 </svg>"""
 
 
 def build_section_header(prefix: str, tva_left: str, tva_right: str, loki_left: str, loki_right: str) -> str:
-    """Full-width 1200px section header strip that glitches from TVA Orange to Loki Green + subtle Gold."""
+    """Full-width 1200px section header strip that holds TVA Orange for 6s then glitches to Loki Green + Gold."""
     w, h = 1200, 44
 
     def body(theme: dict, left_txt: str, right_txt: str) -> str:
