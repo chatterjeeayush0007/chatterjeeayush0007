@@ -1,24 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 245" width="100%">
   
   <defs>
-    <!-- Fine 20px Orange Grid Lines -->
-    <pattern id="bnr_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E86A17" stroke-width="0.7" stroke-opacity="0.28"/>
-    </pattern>
-    <!-- Major 80px Orange Grid Lines + Node Dots -->
-    <pattern id="bnr_grid" width="80" height="80" patternUnits="userSpaceOnUse">
-      <rect width="80" height="80" fill="url(#bnr_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FF7A1A" stroke-width="1.15" stroke-opacity="0.48"/>
-      <circle cx="0" cy="0" r="1.5" fill="#FF7A1A" fill-opacity="0.7"/>
+    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <pattern id="bnr_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
+      <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="bnr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
     </pattern>
-    <!-- Dark Translucent Obsidian Glass Fill (Not Solid Orange) -->
+    <!-- Dark Translucent Smoked-Glass Panel Fill -->
     <linearGradient id="bnr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#120E0A" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#070605" stop-opacity="0.86"/>
+      <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
     </linearGradient>
     <linearGradient id="bnr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#9A3412"/>
@@ -56,14 +51,14 @@
 
   <!-- Top Bureaucratic Registry Bar -->
   <text x="36" y="38" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="2">TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY</text>
-  <rect x="915" y="21" width="248" height="23" rx="4" fill="#0E0B08" fill-opacity="0.72" stroke="#10B981" stroke-width="1"/>
+  <rect x="915" y="21" width="248" height="23" rx="4" fill="#110C08" fill-opacity="0.78" stroke="#10B981" stroke-width="1"/>
   <circle cx="933" cy="32.5" r="4.5" fill="#34D399" class="blink"/>
   <text x="946" y="36.5" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" letter-spacing="1.2">VARIANT L1130: AUTHORIZED</text>
-  <line x1="36" y1="52" x2="1164" y2="52" stroke="#5C3818" stroke-width="1"/>
+  <line x1="36" y1="52" x2="1164" y2="52" stroke="#543B24" stroke-width="1"/>
 
   <!-- Right-Side Temporal Telemetry Box -->
-  <rect x="812" y="64" width="351" height="74" rx="6" fill="#0E0B08" fill-opacity="0.72" stroke="#5C3818" stroke-width="1.2"/>
-  <line x1="1028" y1="72" x2="1028" y2="130" stroke="#5C3818" stroke-width="1"/>
+  <rect x="812" y="64" width="351" height="74" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24" stroke-width="1.2"/>
+  <line x1="1028" y1="72" x2="1028" y2="130" stroke="#543B24" stroke-width="1"/>
   <text x="826" y="83" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">BRANCH STABILITY</text>
   <text x="1014" y="83" text-anchor="end" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">99.98%</text>
   <text x="826" y="104" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10">NEXUS EVENTS</text>

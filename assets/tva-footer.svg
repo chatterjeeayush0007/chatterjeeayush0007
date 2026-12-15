@@ -1,24 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="100%">
   
   <defs>
-    <!-- Fine 20px Orange Grid Lines -->
-    <pattern id="ftr_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E86A17" stroke-width="0.7" stroke-opacity="0.28"/>
-    </pattern>
-    <!-- Major 80px Orange Grid Lines + Node Dots -->
-    <pattern id="ftr_grid" width="80" height="80" patternUnits="userSpaceOnUse">
-      <rect width="80" height="80" fill="url(#ftr_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FF7A1A" stroke-width="1.15" stroke-opacity="0.48"/>
-      <circle cx="0" cy="0" r="1.5" fill="#FF7A1A" fill-opacity="0.7"/>
+    <!-- Single Sparse 52px Orange Grid (Clean & Minimal) -->
+    <pattern id="ftr_grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#E86A17" stroke-width="0.85" stroke-opacity="0.34"/>
+      <circle cx="0" cy="0" r="1.2" fill="#FF7A1A" fill-opacity="0.52"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.18"/>
     </pattern>
-    <!-- Dark Translucent Obsidian Glass Fill (Not Solid Orange) -->
+    <!-- Dark Translucent Smoked-Glass Panel Fill -->
     <linearGradient id="ftr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#120E0A" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#070605" stop-opacity="0.86"/>
+      <stop offset="0%" stop-color="#140F0B" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0.88"/>
     </linearGradient>
     <linearGradient id="ftr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#9A3412"/>
@@ -45,8 +40,8 @@
     <path d="M 6 78 L 6 90 L 18 90"/>
     <path d="M 1182 90 L 1194 90 L 1194 78"/>
   </g>
-  <line x1="48" y1="48" x2="360" y2="48" stroke="#5C3818" stroke-width="1" stroke-dasharray="6 4"/>
-  <line x1="840" y1="48" x2="1152" y2="48" stroke="#5C3818" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="48" y1="48" x2="360" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="840" y1="48" x2="1152" y2="48" stroke="#543B24" stroke-width="1" stroke-dasharray="6 4"/>
   <text x="600" y="44" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
   <text x="600" y="70" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
 </svg>
