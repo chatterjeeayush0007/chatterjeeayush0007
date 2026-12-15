@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates translucent or deep orange-gridded TVA Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs."""
+"""Generates deep burnt-amber orange-gridded TVA Employee Card, Loki, Miss Minutes & AYUSH Snake SVGs."""
 
 import html
 import json
@@ -12,8 +12,8 @@ USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-# Switch between "translucent" (more transparent glass) and "deep" (deeper burnt amber)
-PANEL_MODE = "translucent"
+# Switch between "deep" (deeper burnt amber) and "translucent" (lighter smoked glass)
+PANEL_MODE = "deep"
 
 OPACITY_PRESETS = {
     "translucent": {
@@ -35,7 +35,7 @@ OPACITY_PRESETS = {
 }
 OP = OPACITY_PRESETS[PANEL_MODE]
 
-# Translucent Tangerine-Orange Grid & Loki Emerald Palette
+# Deep Burnt-Amber Grid & Loki Emerald Palette
 PANEL_TOP = "#EA580C"
 PANEL_MID = "#B43E09"
 PANEL_BOT = "#451604"
@@ -248,7 +248,7 @@ def build_banner() -> str:
 
 
 def build_dossier() -> str:
-    """Renders a translucent or deep orange-gridded TVA Employee ID Card with Loki Variant crest."""
+    """Renders a deep burnt-amber orange-gridded TVA Employee ID Card with Loki Variant crest."""
     w, h = 380, 360
     rows = [
         ("EMPLOYEE NO.", "TVA-0007-IND"),

@@ -3,12 +3,12 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="lg_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.24"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="lg_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#lg_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.28"/>
       <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
@@ -17,9 +17,9 @@
     </pattern>
     <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="lg_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.86"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.92"/>
     </linearGradient>
     <linearGradient id="lg_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -51,5 +51,5 @@
   <text x="554" y="36" text-anchor="end" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
   <line x1="26" y1="48" x2="554" y2="48" stroke="#FB923C" stroke-width="1" opacity="0.7"/>
 
-  <text x="26" y="86" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="320" height="14" rx="3" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><rect x="160" y="74" width="192.0" height="14" rx="3" fill="#FDE047"/><text x="554" y="86" text-anchor="end" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="320" height="14" rx="3" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><rect x="160" y="102" width="128.0" height="14" rx="3" fill="#FFF8EE"/><text x="554" y="114" text-anchor="end" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
+  <text x="26" y="86" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="320" height="14" rx="3" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><rect x="160" y="74" width="192.0" height="14" rx="3" fill="#FDE047"/><text x="554" y="86" text-anchor="end" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="320" height="14" rx="3" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><rect x="160" y="102" width="128.0" height="14" rx="3" fill="#FFF8EE"/><text x="554" y="114" text-anchor="end" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
 </svg>

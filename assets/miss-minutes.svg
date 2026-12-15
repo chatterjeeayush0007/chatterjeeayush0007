@@ -3,12 +3,12 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="mm_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.24"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="mm_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#mm_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.28"/>
       <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
@@ -17,9 +17,9 @@
     </pattern>
     <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="mm_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.86"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.92"/>
     </linearGradient>
     <linearGradient id="mm_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -60,7 +60,7 @@
   </g>
 
   <!-- Smoked-Glass Aura Behind Miss Minutes -->
-  <circle cx="105" cy="80" r="62" fill="#1A0802" fill-opacity="0.62" stroke="#FDE047" stroke-width="1.5"/>
+  <circle cx="105" cy="80" r="62" fill="#1A0802" fill-opacity="0.80" stroke="#FDE047" stroke-width="1.5"/>
 
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
@@ -119,8 +119,8 @@
     <circle cx="105" cy="76" r="3.4" fill="#FDE047" stroke="#18120C" stroke-width="1.4"/>
   </g>
 
-  <polygon points="184,78 202,66 202,90" fill="#1A0802" fill-opacity="0.62" stroke="#FDE047" stroke-width="1.5"/>
-  <rect x="200" y="20" width="972" height="116" rx="8" fill="#1A0802" fill-opacity="0.62" stroke="#FDE047" stroke-width="1.5"/>
+  <polygon points="184,78 202,66 202,90" fill="#1A0802" fill-opacity="0.80" stroke="#FDE047" stroke-width="1.5"/>
+  <rect x="200" y="20" width="972" height="116" rx="8" fill="#1A0802" fill-opacity="0.80" stroke="#FDE047" stroke-width="1.5"/>
 
   <text x="222" y="45" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
   <rect x="938" y="29" width="214" height="22" rx="4" fill="#120501" fill-opacity="0.78" stroke="#34D399" stroke-width="1"/>

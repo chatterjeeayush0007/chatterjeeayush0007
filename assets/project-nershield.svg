@@ -3,12 +3,12 @@
   <defs>
     <!-- Fine 20px Orange Blueprint Sub-Grid -->
     <pattern id="p1_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.34"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.24"/>
     </pattern>
     <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
     <pattern id="p1_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#p1_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.38"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.28"/>
       <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
@@ -17,9 +17,9 @@
     </pattern>
     <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
     <linearGradient id="p1_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.86"/>
+      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#451604" stop-opacity="0.92"/>
     </linearGradient>
     <linearGradient id="p1_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FDBA74"/>
@@ -48,12 +48,12 @@
   </g>
 
   <text x="26" y="34" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">CASE FILE // TVA-01</text>
-  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1A0802" fill-opacity="0.62" stroke="#FDE047" stroke-width="1.1"/>
+  <rect x="422" y="18" width="132" height="22" rx="3" fill="#1A0802" fill-opacity="0.80" stroke="#FDE047" stroke-width="1.1"/>
   <text x="488" y="33" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">SACRED BUILD</text>
   <line x1="26" y1="48" x2="554" y2="48" stroke="#FB923C" stroke-width="1" opacity="0.7"/>
 
   <!-- Right-Hand Case Spec Box -->
-  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C" stroke-width="1.1"/>
+  <rect x="438" y="60" width="116" height="92" rx="6" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C" stroke-width="1.1"/>
   <text x="496" y="77" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="9">ENGINE</text>
   <text x="496" y="93" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11" font-weight="700">RF + GRAPH</text>
   <line x1="448" y1="104" x2="544" y2="104" stroke="#9A3412" stroke-width="1"/>
@@ -64,5 +64,5 @@
   <text x="26" y="118" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">AI landslide risk prediction &amp; road-network</text>
   <text x="26" y="140" fill="#FED7AA" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14">bypass routing for India&#x27;s North East.</text>
 
-  <rect x="26" y="166" width="77" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="64.3" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">FastAPI</text><rect x="111.6" y="166" width="123" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="173.3" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Random Forest</text><rect x="243.99999999999997" y="166" width="84" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="286.2" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">NetworkX</text><rect x="337.4" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.62" stroke="#FB923C"/><text x="373.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text>
+  <rect x="26" y="166" width="77" height="26" rx="4" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><text x="64.3" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">FastAPI</text><rect x="111.6" y="166" width="123" height="26" rx="4" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><text x="173.3" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">Random Forest</text><rect x="243.99999999999997" y="166" width="84" height="26" rx="4" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><text x="286.2" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">NetworkX</text><rect x="337.4" y="166" width="72" height="26" rx="4" fill="#1A0802" fill-opacity="0.80" stroke="#FB923C"/><text x="373.4" y="183" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="11">React</text>
 </svg>
