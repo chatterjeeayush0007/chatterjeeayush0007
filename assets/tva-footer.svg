@@ -1,30 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="100%">
   
   <defs>
-    <!-- Fine 20px Orange Blueprint Sub-Grid -->
+    <!-- Fine 20px Orange Grid Lines -->
     <pattern id="ftr_subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FDBA74" stroke-width="0.7" stroke-opacity="0.24"/>
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E86A17" stroke-width="0.7" stroke-opacity="0.28"/>
     </pattern>
-    <!-- Major 80px TVA Coordinate Grid + Crosshair Dots -->
+    <!-- Major 80px Orange Grid Lines + Node Dots -->
     <pattern id="ftr_grid" width="80" height="80" patternUnits="userSpaceOnUse">
       <rect width="80" height="80" fill="url(#ftr_subgrid)"/>
-      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.28"/>
-      <circle cx="0" cy="0" r="1.4" fill="#FDE047" fill-opacity="0.48"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#FF7A1A" stroke-width="1.15" stroke-opacity="0.48"/>
+      <circle cx="0" cy="0" r="1.5" fill="#FF7A1A" fill-opacity="0.7"/>
     </pattern>
     <!-- Subtle CRT Scanlines -->
     <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.12"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
     </pattern>
-    <!-- Configurable Tangerine-to-Burnt-Amber Glass Gradient -->
+    <!-- Dark Translucent Obsidian Glass Fill (Not Solid Orange) -->
     <linearGradient id="ftr_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.86"/>
-      <stop offset="52%" stop-color="#B43E09" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#451604" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#120E0A" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#070605" stop-opacity="0.86"/>
     </linearGradient>
     <linearGradient id="ftr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FDBA74"/>
-      <stop offset="45%" stop-color="#FDE047"/>
-      <stop offset="80%" stop-color="#FFF8EE"/>
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="35%" stop-color="#FF7A1A"/>
+      <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
     <filter id="ftr_glow" x="-20%" y="-20%" width="140%" height="140%">
@@ -36,18 +35,18 @@
     </filter>
   </defs>
   
-  <rect width="1200" height="96" rx="10" fill="url(#ftr_bg)" stroke="#FB923C" stroke-width="2"/>
+  <rect width="1200" height="96" rx="10" fill="url(#ftr_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect width="1200" height="96" rx="10" fill="url(#ftr_grid)"/>
   <rect width="1200" height="96" rx="10" fill="url(#ftr_scan)"/>
   
-  <g stroke="#FDE047" stroke-width="2" fill="none" opacity="0.92">
+  <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 6 18 L 6 6 L 18 6"/>
     <path d="M 1182 6 L 1194 6 L 1194 18"/>
     <path d="M 6 78 L 6 90 L 18 90"/>
     <path d="M 1182 90 L 1194 90 L 1194 78"/>
   </g>
-  <line x1="48" y1="48" x2="360" y2="48" stroke="#FB923C" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
-  <line x1="840" y1="48" x2="1152" y2="48" stroke="#FB923C" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
-  <text x="600" y="44" text-anchor="middle" fill="#FDE047" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-  <text x="600" y="70" text-anchor="middle" fill="#FED7AA" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
+  <line x1="48" y1="48" x2="360" y2="48" stroke="#5C3818" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="840" y1="48" x2="1152" y2="48" stroke="#5C3818" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="600" y="44" text-anchor="middle" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
+  <text x="600" y="70" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
 </svg>
