@@ -17,7 +17,13 @@
   <img src="https://komarev.com/ghpvc/?username=chatterjeeayush0007&color=E86A17&labelColor=18120C&style=for-the-badge&label=TIMELINE+VISITS" alt="Timeline Visits">
 </div>
 
-<!-- ═══════════════════════ 4. ASSIGNED CASE FILES (2x2 GRID) ═══════════════════════ -->
+<!-- ═══════════════════════ 4. MISS MINUTES TEMPORAL ADVISORY ═══════════════════════ -->
+<div align="center">
+  <br>
+  <img src="./assets/miss-minutes.svg?v=1" width="100%" alt="Miss Minutes — TVA Temporal Advisory AI">
+</div>
+
+<!-- ═══════════════════════ 5. ASSIGNED CASE FILES (2x2 GRID) ═══════════════════════ -->
 <div align="center">
   <br>
   <img src="https://img.shields.io/badge/TVA_ARCHIVES-ASSIGNED_CASE_FILES-E86A17?style=for-the-badge&labelColor=18120C" alt="Assigned Case Files">
@@ -34,7 +40,7 @@
 </tr>
 </table>
 
-<!-- ═══════════ 5. EMPLOYEE PERFORMANCE RECORD (auto-refreshed daily) ═══════════ -->
+<!-- ═══════════ 6. EMPLOYEE PERFORMANCE RECORD (auto-refreshed daily) ═══════════ -->
 <table width="100%">
 <tr>
 <td width="50%"><img src="./assets/tva-stats.svg?v=2" width="100%" alt="TVA Employee Performance Telemetry"></td>
@@ -42,15 +48,15 @@
 </tr>
 </table>
 
-<!-- ═══════════ 6. CHRONO-PRUNER (CONTRIBUTION SNAKE) ═══════════ -->
+<!-- ═══════════ 7. CHRONO-PRUNER (CONTRIBUTION SNAKE) ═══════════ -->
 <div align="center">
   <br>
   <img src="https://img.shields.io/badge/CHRONO_PRUNER-TEMPORAL_ACTIVITY-E86A17?style=for-the-badge&labelColor=18120C" alt="Chrono-Pruner Temporal Activity">
   <br><br>
-  <img src="./assets/tva-snake.svg?v=2" width="100%" alt="Contribution graph pruned by a TVA sunset-orange snake">
+  <img src="./assets/tva-snake.svg" width="100%" alt="Contribution graph pruned by a TVA sunset-orange snake">
 </div>
 
-<!-- ═══════════════════════ 7. TVA EMPLOYEE DOSSIER FOOTER ═══════════════════════ -->
+<!-- ═══════════════════════ 8. TVA EMPLOYEE DOSSIER FOOTER ═══════════════════════ -->
 <div align="center">
   <br>
   <img src="./assets/tva-footer.svg?v=2" width="100%" alt="Time Variance Authority — For All Time. Always. — Ayush Chatterjee">

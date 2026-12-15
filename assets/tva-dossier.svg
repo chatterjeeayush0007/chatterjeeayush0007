@@ -34,7 +34,6 @@
 
   <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
   <rect x="24" y="72" width="86" height="98" rx="6" fill="#221911" stroke="#2D9B6E" stroke-width="1.5"/>
-  <!-- Stylized Loki Horns SVG Silhouette -->
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="#F5B027"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="#F5B027"/>
   <circle cx="67" cy="116" r="12" fill="#2D9B6E" fill-opacity="0.28" stroke="#34D399" stroke-width="1.3"/>

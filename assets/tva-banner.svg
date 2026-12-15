@@ -31,7 +31,6 @@
 
   <rect width="1200" height="245" rx="12" fill="url(#bnr_bg)" stroke="#543B24" stroke-width="2"/>
   <rect width="1200" height="245" rx="12" fill="url(#bnr_scan)"/>
-  <!-- Classic TVA Tri-Color Header Ribbon -->
   <rect x="2" y="2" width="1196" height="6" rx="3" fill="url(#bnr_stripe)"/>
   
   <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">

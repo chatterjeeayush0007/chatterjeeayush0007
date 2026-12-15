@@ -29,12 +29,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_tva_profile.py
 
-      - name: Generate TVA Amber Chrono-Pruner Snake
+      - name: Generate TVA Sunset-Orange Chrono-Pruner Snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: chatterjeeayush0007
           outputs: |
-            assets/tva-snake.svg?palette=github-dark&color_snake=#FF9F1C&color_dots=#16110C,#4A2C11,#8C4A15,#D97706,#FCD34D
+            assets/tva-snake.svg?palette=github-dark&color_snake=#E86A17&color_dots=#18120C,#4A2C11,#8C4A15,#D97706,#F5B027
 
       - name: Commit updated TVA SVGs
         run: |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates TVA Employee Card & Loki-themed SVG assets with live GitHub telemetry."""
+"""Generates TVA Employee Card, Loki & Miss Minutes SVG assets with live GitHub telemetry."""
 
 import html
 import json
@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 USERNAME = os.getenv("GH_USERNAME", "chatterjeeayush0007")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
 # TVA Employee Card & Loki Dark Palette
 BG = "#0D0A07"
@@ -133,7 +133,6 @@ def build_banner() -> str:
 
   <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_bg)" stroke="{BORDER}" stroke-width="2"/>
   <rect width="{w}" height="{h}" rx="12" fill="url(#bnr_scan)"/>
-  <!-- Classic TVA Tri-Color Header Ribbon -->
   <rect x="2" y="2" width="{w - 4}" height="6" rx="3" fill="url(#bnr_stripe)"/>
   {corner_brackets(w, h, pad=10)}
 
@@ -184,7 +183,6 @@ def build_dossier() -> str:
         )
         y += 25
 
-    # Vector security barcode bars
     bar_widths = [3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 2, 3, 1, 2, 1, 3, 2, 4, 1, 2]
     barcode_svg = []
     bx = 28
@@ -209,7 +207,6 @@ def build_dossier() -> str:
 
   <!-- Left Portrait Frame: Loki Horned Crown + TVA Crest -->
   <rect x="24" y="72" width="86" height="98" rx="6" fill="{PANEL_ALT}" stroke="{LOKI_GREEN}" stroke-width="1.5"/>
-  <!-- Stylized Loki Horns SVG Silhouette -->
   <path d="M 48 112 C 40 94, 43 79, 54 78 C 49 88, 52 100, 59 108 Z" fill="{TVA_GOLD}"/>
   <path d="M 86 112 C 94 94, 91 79, 80 78 C 85 88, 82 100, 75 108 Z" fill="{TVA_GOLD}"/>
   <circle cx="67" cy="116" r="12" fill="{LOKI_GREEN}" fill-opacity="0.28" stroke="{LOKI_GLOW}" stroke-width="1.3"/>
@@ -276,6 +273,114 @@ def build_tech_stack() -> str:
   <line x1="28" y1="316" x2="{w - 28}" y2="316" stroke="{BORDER}" stroke-width="1"/>
   <text x="28" y="338" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11">TERMINAL: WINDOWS · VS CODE · POWERSHELL · GIT/GITHUB</text>
   <text x="{w - 28}" y="338" text-anchor="end" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="11">TEMPORAL AURA: NOMINAL</text>
+</svg>"""
+
+
+def build_miss_minutes() -> str:
+    """Renders an animated Miss Minutes TVA retro clock mascot & CRT advisory strip."""
+    w, h = 1200, 156
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+  {common_defs("mm")}
+  <defs>
+    <radialGradient id="mm_face" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="65%" stop-color="{TVA_ORANGE}"/>
+      <stop offset="100%" stop-color="{TVA_RUST}"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .mm-blink {{ animation: mmBlink 2.4s steps(2, start) infinite; }}
+    @keyframes mmBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+  </style>
+
+  <!-- Outer Dark CRT Frame -->
+  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_bg)" stroke="{BORDER}" stroke-width="2"/>
+  <rect width="{w}" height="{h}" rx="12" fill="url(#mm_scan)"/>
+  {corner_brackets(w, h, pad=8, length=14)}
+
+  <!-- Animated Miss Minutes Mascot (Left Panel) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 1; 0 -3; 0 1" dur="3.2s" repeatCount="indefinite"/>
+
+    <!-- Retro Boots & Legs -->
+    <line x1="92" y1="116" x2="88" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="118" y1="116" x2="122" y2="132" stroke="{TVA_ORANGE}" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="83" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
+    <ellipse cx="127" cy="134" rx="10" ry="5" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="1.2"/>
+
+    <!-- Left Arm on Hip + White Cartoon Glove -->
+    <path d="M 63 82 Q 44 90 57 104" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="59" cy="105" r="7.5" fill="{CREAM}" stroke="#18120C" stroke-width="1.5"/>
+
+    <!-- Right Arm Waving -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-12 146 78; 16 146 78; -12 146 78" dur="1.6s" repeatCount="indefinite"/>
+      <path d="M 146 78 Q 165 66 167 48" fill="none" stroke="{TVA_ORANGE}" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="168" cy="43" rx="8.5" ry="9.5" fill="{CREAM}" stroke="#18120C" stroke-width="1.5"/>
+      <line x1="165" y1="40" x2="165" y2="45" stroke="#18120C" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="168" y1="39" x2="168" y2="45" stroke="#18120C" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="171" y1="40" x2="171" y2="45" stroke="#18120C" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Clock Outer Bezel & Dial -->
+    <circle cx="105" cy="76" r="45" fill="{TVA_RUST}" stroke="{TVA_GOLD}" stroke-width="2.2"/>
+    <circle cx="105" cy="76" r="40" fill="url(#mm_face)"/>
+    <circle cx="105" cy="76" r="35" fill="none" stroke="{CREAM}" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+
+    <!-- Retro Clock Numerals -->
+    <text x="105" y="49" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">12</text>
+    <text x="135" y="80" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">3</text>
+    <text x="105" y="110" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">6</text>
+    <text x="75" y="80" text-anchor="middle" fill="#18120C" font-family="{FONT_SANS}" font-size="10" font-weight="900">9</text>
+
+    <!-- Expressive Mid-Century Cartoon Eyes -->
+    <ellipse cx="93" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#18120C" stroke-width="1.4"/>
+    <ellipse cx="117" cy="65" rx="6" ry="8" fill="{CREAM}" stroke="#18120C" stroke-width="1.4"/>
+    <circle cx="94.5" cy="65.5" r="3.2" fill="#18120C"/>
+    <circle cx="118.5" cy="65.5" r="3.2" fill="#18120C"/>
+    <circle cx="95.5" cy="64" r="1.1" fill="{CREAM}"/>
+    <circle cx="119.5" cy="64" r="1.1" fill="{CREAM}"/>
+    <path d="M 86 56 Q 93 52 99 56" fill="none" stroke="#18120C" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 111 56 Q 117 52 124 56" fill="none" stroke="#18120C" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Animated Blinking Lids -->
+    <ellipse cx="93" cy="65" rx="6.2" ry="0" fill="{TVA_ORANGE}">
+      <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="117" cy="65" rx="6.2" ry="0" fill="{TVA_ORANGE}">
+      <animate attributeName="ry" values="0;0;8;0;0" keyTimes="0;0.47;0.5;0.53;1" dur="4.2s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Cheerful Cartoon Smile -->
+    <path d="M 90 85 Q 105 100 120 85 Z" fill="#2A1205" stroke="#18120C" stroke-width="1.4"/>
+    <path d="M 97 91 Q 105 97 113 91" fill="{REDLINE}"/>
+
+    <!-- Sweeping Clock Hands -->
+    <line x1="105" y1="76" x2="105" y2="55" stroke="#18120C" stroke-width="2.4" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="35 105 76" to="395 105 76" dur="90s" repeatCount="indefinite"/>
+    </line>
+    <line x1="105" y1="76" x2="124" y2="76" stroke="#18120C" stroke-width="2" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0 105 76" to="360 105 76" dur="15s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="105" cy="76" r="3.4" fill="{TVA_GOLD}" stroke="#18120C" stroke-width="1.4"/>
+  </g>
+
+  <!-- CRT Speech Dialogue Box (Right Panel) -->
+  <polygon points="184,78 202,66 202,90" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
+  <rect x="200" y="20" width="972" height="116" rx="8" fill="{PANEL_ALT}" stroke="{TVA_ORANGE}" stroke-width="1.5"/>
+  <line x1="201" y1="78" x2="201" y2="67" stroke="{PANEL_ALT}" stroke-width="2.5"/>
+  <line x1="201" y1="78" x2="201" y2="89" stroke="{PANEL_ALT}" stroke-width="2.5"/>
+
+  <!-- Dialogue Top Metadata Bar -->
+  <text x="222" y="45" fill="{TVA_ORANGE}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.8">MISS MINUTES  //  TVA TEMPORAL ADVISORY AI</text>
+  <rect x="938" y="29" width="214" height="22" rx="4" fill="{BG}" stroke="{LOKI_GREEN}" stroke-width="1"/>
+  <circle cx="954" cy="40" r="4" fill="{LOKI_GLOW}" class="mm-blink"/>
+  <text x="966" y="44" fill="{LOKI_GLOW}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">ADVISORY FEED: ONLINE</text>
+  <line x1="222" y1="56" x2="1152" y2="56" stroke="{BORDER}" stroke-width="1"/>
+
+  <!-- Miss Minutes Greeting Copy -->
+  <text x="222" y="88" fill="{CREAM}" font-family="{FONT_SANS}" font-size="20" font-weight="800" letter-spacing="0.6">&quot;HEY Y&#39;ALL! WELCOME TO VARIANT L1130-AC&#39;S TEMPAD TERMINAL.&quot;</text>
+  <text x="222" y="116" fill="{TVA_GOLD}" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1">ALL ASSIGNED CASE FILES VERIFIED  ·  KEEP YOUR EYES ON THE SACRED TIMELINE!</text>
 </svg>"""
 
 
@@ -492,7 +597,6 @@ def write_svg(filename: str, content: str) -> None:
 
 
 def main() -> None:
-    # Clean up replaced project SVG if present
     old_aether = os.path.join(OUT_DIR, "project-aethershift.svg")
     if os.path.exists(old_aether):
         os.remove(old_aether)
@@ -500,6 +604,7 @@ def main() -> None:
     write_svg("tva-banner.svg", build_banner())
     write_svg("tva-dossier.svg", build_dossier())
     write_svg("tempad-stack.svg", build_tech_stack())
+    write_svg("miss-minutes.svg", build_miss_minutes())
     for idx, proj in enumerate(PROJECTS, start=1):
         write_svg(proj["file"], build_project_card(proj, idx))
 
