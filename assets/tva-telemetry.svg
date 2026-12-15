@@ -21,22 +21,90 @@
       <stop offset="70%" stop-color="#F5B027"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <filter id="tel_glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+    <linearGradient id="tel_beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5B027" stop-opacity="0.2"/>
+      <stop offset="25%" stop-color="#FF7A1A" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#34D399" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F5B027" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="tel_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
+  
+  <defs>
+    <clipPath id="tel_l_reveal">
+      <rect x="592" y="0" width="0" height="230">
+        <animate attributeName="x" values="592;592;0" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
+        <animate attributeName="width" values="0;0;592" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  
+  <defs>
+    <clipPath id="tel_r_reveal">
+      <rect x="0" y="0" width="0" height="230">
+        
+        <animate attributeName="width" values="0;0;592" keyTimes="0;0.310;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1" dur="1.13s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <style>
+    
+    .tel-g1 { opacity: 0; animation: telTearA 7.8s steps(1, end) 0.3s infinite; }
+    .tel-g2 { opacity: 0; animation: telTearB 7.8s steps(1, end) 0.4s infinite; }
+    .tel-g3 { opacity: 0; animation: telTearC 9.2s steps(1, end) 1.5s infinite; }
+    .tel-tg-green { opacity: 0; animation: telTextG 7.8s steps(1, end) 0.3s infinite; }
+    .tel-tg-red { opacity: 0; animation: telTextR 7.8s steps(1, end) 0.3s infinite; }
+    .tel-boot { opacity: 0; animation: telBootFlash 0.95s ease-out 0.35s 1 forwards; }
+    @keyframes telTearA {
+      0%, 91%, 94.5%, 100% { opacity: 0; transform: translateX(0px); }
+      91.4% { opacity: 0.72; transform: translateX(-14px); }
+      92.3% { opacity: 0.45; transform: translateX(18px); }
+      93.4% { opacity: 0.65; transform: translateX(-8px); }
+    }
+    @keyframes telTearB {
+      0%, 91.5%, 94.8%, 100% { opacity: 0; transform: translateX(0px); }
+      92.0% { opacity: 0.68; transform: translateX(16px); }
+      93.0% { opacity: 0.50; transform: translateX(-12px); }
+    }
+    @keyframes telTearC {
+      0%, 93%, 95.8%, 100% { opacity: 0; transform: translateX(0px); }
+      93.6% { opacity: 0.55; transform: translateX(-18px); }
+      94.5% { opacity: 0.35; transform: translateX(10px); }
+    }
+    @keyframes telTextG {
+      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      91.5% { opacity: 0.78; transform: translate(-4px, -1px); }
+      92.6% { opacity: 0.55; transform: translate(5px, 1px); }
+      93.5% { opacity: 0.72; transform: translate(-2px, 0px); }
+    }
+    @keyframes telTextR {
+      0%, 91%, 94.2%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      91.5% { opacity: 0.68; transform: translate(4px, 1px); }
+      92.6% { opacity: 0.48; transform: translate(-5px, -1px); }
+      93.5% { opacity: 0.62; transform: translate(2px, 0px); }
+    }
+    @keyframes telBootFlash {
+      0%, 72% { opacity: 0; }
+      82% { opacity: 0.22; }
+      100% { opacity: 0; }
+    }
+  </style>
 
-  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG (592x230) -->
+  <!-- LEFT PANEL: EMPLOYEE PERFORMANCE LOG -->
   <g transform="translate(0, 0)">
-    
+    <g clip-path="url(#tel_l_reveal)">
+      
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_grid)"/>
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_scan)"/>
-    
+      
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
@@ -44,22 +112,34 @@
     <path d="M 567 221 L 583 221 L 583 205"/>
   </g>
 
-    <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
-    <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
-    <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
+      <text x="24" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">EMPLOYEE PERFORMANCE LOG</text>
+      <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">SYNC: 2026-12-15 UTC</text>
+      <line x1="24" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-    <rect x="24" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
+      <rect x="24" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">COMMITS (1Y)</text><text x="272" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text><rect x="304" y="68" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="68" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="90" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">OWN REPOS</text><text x="552" y="106" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">5</text><rect x="24" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="24" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="40" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">TOTAL STARS</text><text x="272" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">2</text><rect x="304" y="136" width="264" height="54" rx="6" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="304" y="136" width="4" height="54" rx="2" fill="#FF7A1A"/><text x="320" y="158" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="11">PULL REQUESTS</text><text x="552" y="174" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="22" font-weight="700">SYNC*</text>
 
-    <text x="24" y="212" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+      <text x="24" y="212" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TIMELINE VARIANCE: 0.02%  //  AUTO-SYNCED VIA TVA ACTIONS</text>
+      
+  <g pointer-events="none">
+    <rect class="tel-boot" x="2" y="2" width="588" height="226" rx="12" fill="#FF7A1A"/>
+    <rect class="tel-g1" x="18" y="64" width="260" height="2.6" fill="#34D399"/>
+    <rect class="tel-g1" x="343" y="69" width="165" height="1.8" fill="#FF7A1A"/>
+    <rect class="tel-g2" x="130" y="140" width="307" height="2.4" fill="#F5B027"/>
+    <rect class="tel-g2" x="28" y="146" width="142" height="1.8" fill="#EF4444"/>
+    <rect class="tel-g3" x="201" y="179" width="284" height="2.2" fill="#34D399"/>
+  </g>
+    </g>
+    <g filter="url(#tel_glow)"><rect x="587" y="2" width="5" height="226" rx="2" fill="url(#tel_beam)" opacity="0"><animate attributeName="x" values="587;587;0;0" keyTimes="0;0.276;0.890;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.27s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.271;0.276;0.890;1" dur="1.27s" fill="freeze"/></rect></g>
   </g>
 
-  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES (592x230) -->
+  <!-- RIGHT PANEL: AUTHORIZED LANGUAGES -->
   <g transform="translate(608, 0)">
-    
+    <g clip-path="url(#tel_r_reveal)">
+      
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_bg)" stroke="#E86A17" stroke-opacity="0.85" stroke-width="1.8"/>
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_grid)"/>
   <rect x="1" y="1" width="590" height="228" rx="12" fill="url(#tel_scan)"/>
-    
+      
   <g stroke="#FF7A1A" stroke-width="2" fill="none" opacity="0.92">
     <path d="M 9 25 L 9 9 L 25 9"/>
     <path d="M 567 9 L 583 9 L 583 25"/>
@@ -67,10 +147,21 @@
     <path d="M 567 221 L 583 221 L 583 205"/>
   </g>
 
-    <text x="26" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
-    <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
-    <line x1="26" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
+      <text x="26" y="36" fill="#FF7A1A" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.8">AUTHORIZED LANGUAGES</text>
+      <text x="568" y="36" text-anchor="end" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="10.5">TOP 5 SIGNATURES</text>
+      <line x1="26" y1="48" x2="568" y2="48" stroke="#543B24" stroke-width="1"/>
 
-    <text x="26" y="86" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="74" width="198.0" height="14" rx="3" fill="#FF7A1A"/><text x="568" y="86" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="102" width="132.0" height="14" rx="3" fill="#F5B027"/><text x="568" y="114" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
+      <text x="26" y="86" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">JavaScript</text><rect x="160" y="74" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="74" width="198.0" height="14" rx="3" fill="#FF7A1A"/><text x="568" y="86" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">60.0%</text><text x="26" y="114" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="12.5" font-weight="700">Python</text><rect x="160" y="102" width="330" height="14" rx="3" fill="#110C08" fill-opacity="0.78" stroke="#543B24"/><rect x="160" y="102" width="132.0" height="14" rx="3" fill="#F5B027"/><text x="568" y="114" text-anchor="end" fill="#F5B027" font-family="'Consolas', 'Courier New', monospace" font-size="12">40.0%</text>
+      
+  <g pointer-events="none">
+    <rect class="tel-boot" x="2" y="2" width="588" height="226" rx="12" fill="#FF7A1A"/>
+    <rect class="tel-g1" x="18" y="64" width="260" height="2.6" fill="#34D399"/>
+    <rect class="tel-g1" x="343" y="69" width="165" height="1.8" fill="#FF7A1A"/>
+    <rect class="tel-g2" x="130" y="140" width="307" height="2.4" fill="#F5B027"/>
+    <rect class="tel-g2" x="28" y="146" width="142" height="1.8" fill="#EF4444"/>
+    <rect class="tel-g3" x="201" y="179" width="284" height="2.2" fill="#34D399"/>
+  </g>
+    </g>
+    <g filter="url(#tel_glow)"><rect x="0" y="2" width="5" height="226" rx="2" fill="url(#tel_beam)" opacity="0"><animate attributeName="x" values="0;0;587;587" keyTimes="0;0.276;0.890;1" calcMode="spline" keySplines="0 0 1 1; 0.16 1 0.3 1; 0 0 1 1" dur="1.27s" fill="freeze"/><animate attributeName="opacity" values="0;0;1;0.95;0" keyTimes="0;0.271;0.276;0.890;1" dur="1.27s" fill="freeze"/></rect></g>
   </g>
 </svg>
