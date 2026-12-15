@@ -4,6 +4,7 @@
 import html
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -125,13 +126,13 @@ LOKI_THEME = {
     "horn_mid": "#D4AF37",
     "horn_bot": "#8A6D14",
     "banner_top": "THRONE AT THE END OF TIME  //  LOKI VARIANT DOMAIN",
-    "banner_role": "GOD OF PROMPTS  ·  BACKEND ENGINEER  ·  AI/ML  ·  FULL-STACK",
+    "banner_role": "LOKI PROMPT ARCHITECT  ·  BACKEND ENGINEER  ·  AI/ML  ·  FULL-STACK",
     "banner_status": "GLORIOUS PURPOSE: ACTIVE",
     "banner_div": "REALM: YGGDRASIL NEXUS  //  KOLKATA-616",
     "banner_motto": "BURDENED WITH GLORIOUS PURPOSE.",
     "redline_label": "YGGDRASIL BRANCH LOCK",
     "id_header": "GOD OF STORIES · VARIANT ID",
-    "id_role": "GOD OF PROMPTS &amp; BACKEND ENGINEER",
+    "id_role": "PROMPT ARCHITECT &amp; BACKEND ENGINEER",
     "id_crest": "LOKI",
     "id_stamp_top": "LOKI",
     "id_stamp_bot": "SOVEREIGN",
@@ -555,9 +556,9 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
       <text class="{gp}-tg-red" x="38" y="106" fill="#EF4444" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text x="38" y="106" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
 
-      <text class="{gp}-tg-green" x="40" y="136" fill="#34D399" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
-      <text class="{gp}-tg-red" x="40" y="136" fill="#EF4444" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
-      <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
+      <text class="{gp}-tg-green" x="40" y="136" fill="#34D399" font-family="{FONT_MONO}" font-size="13.8" font-weight="700" letter-spacing="1.0">{theme['banner_role']}</text>
+      <text class="{gp}-tg-red" x="40" y="136" fill="#EF4444" font-family="{FONT_MONO}" font-size="13.8" font-weight="700" letter-spacing="1.0">{theme['banner_role']}</text>
+      <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="13.8" font-weight="700" letter-spacing="1.0">{theme['banner_role']}</text>
 
       <text x="38" y="222" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">{theme['banner_div']}</text>
       <text x="{w - 38}" y="222" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">{theme['banner_motto']}</text>"""
@@ -613,6 +614,7 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
         bx += bw * 2 + 2
 
     gold_accent = theme["gold"]
+    role_sz = "9.5" if theme["mode"] == "loki" else "10.2"
     return f"""
         {panel_backdrop(p, theme, lw, h, rx=14, stroke_key="primary")}
 
@@ -633,9 +635,9 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
         <text class="{gp}-tg-red" x="122" y="90" fill="#EF4444" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
         <text x="122" y="90" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
 
-        <text class="{gp}-tg-green" x="122" y="109" fill="#34D399" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
-        <text class="{gp}-tg-red" x="122" y="109" fill="#EF4444" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
-        <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
+        <text class="{gp}-tg-green" x="122" y="109" fill="#34D399" font-family="{FONT_MONO}" font-size="{role_sz}" font-weight="700">{theme['id_role']}</text>
+        <text class="{gp}-tg-red" x="122" y="109" fill="#EF4444" font-family="{FONT_MONO}" font-size="{role_sz}" font-weight="700">{theme['id_role']}</text>
+        <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="{role_sz}" font-weight="700">{theme['id_role']}</text>
 
         <rect x="122" y="119" width="246" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.2" stroke="{theme['highlight']}" stroke-width="1"/>
         <text x="245" y="134" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
@@ -954,6 +956,51 @@ def build_uplink_badge(prefix: str, w: int, tva_label: str, loki_label: str, ico
     <g class="{prefix}-tva">{body(TVA_THEME, tva_label)}</g>
     <g class="{prefix}-loki">{body(LOKI_THEME, loki_label)}</g>
     {hyper_glitch_overlay(prefix, w, h, rx=6)}
+  </g>
+</svg>"""
+
+
+def fetch_visit_count() -> str:
+    """Fetches the current profile visit count from Komarev's SVG endpoint."""
+    url = f"https://komarev.com/ghpvc/?username={USERNAME}&style=for-the-badge"
+    req = urllib.request.Request(url, headers={"User-Agent": "tva-profile-builder"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            svg_body = resp.read().decode("utf-8", errors="ignore")
+        matches = re.findall(r">(\d[\d,]*)<", svg_body)
+        if matches:
+            return matches[-1]
+    except urllib.error.URLError:
+        pass
+    return "LIVE"
+
+
+def build_visits_badge(count: str) -> str:
+    """Dual-state visitor counter SVG: Orange 'TIMELINE VISITED' -> Glitch -> Loki Green 'REALM VISITED'."""
+    w, h = 256, 38
+    split_x = 186
+
+    def body(theme: dict, label: str) -> str:
+        is_loki = theme["mode"] == "loki"
+        count_bg = theme["secondary"] if is_loki else "#C2410C"
+        count_fg = theme["gold"] if is_loki else "#FFF8EE"
+        label_fg = theme["text"]
+        return f"""
+        <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="6" fill="{theme['inset']}" stroke="{theme['border']}" stroke-width="1.6"/>
+        <rect x="{split_x}" y="2" width="{w - split_x - 2}" height="{h - 4}" rx="4" fill="{count_bg}" fill-opacity="0.88"/>
+        <line x1="{split_x}" y1="2" x2="{split_x}" y2="{h - 2}" stroke="{theme['border']}" stroke-width="1.2"/>
+        <circle cx="15" cy="19" r="3.5" fill="{theme['primary']}"/>
+        <text x="{18 + (split_x - 20) / 2:.1f}" y="23.5" text-anchor="middle" fill="{label_fg}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" letter-spacing="1.2">{esc(label)}</text>
+        <text x="{split_x + (w - split_x - 2) / 2:.1f}" y="23.5" text-anchor="middle" fill="{count_fg}" font-family="{FONT_MONO}" font-size="13" font-weight="900" letter-spacing="1">{esc(count)}</text>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <style>
+    {takeover_css("bvs", w, h, origin_x=w / 2, include_unfold=False)}
+  </style>
+  <g class="bvs-jolt">
+    <g class="bvs-tva">{body(TVA_THEME, "TIMELINE VISITED")}</g>
+    <g class="bvs-loki">{body(LOKI_THEME, "REALM VISITED")}</g>
+    {hyper_glitch_overlay("bvs", w, h, rx=6)}
   </g>
 </svg>"""
 
@@ -1450,6 +1497,7 @@ def main() -> None:
     write_svg("badge-github.svg", build_uplink_badge("bgh", 172, "GITHUB", "GITHUB", "github"))
     write_svg("badge-linkedin.svg", build_uplink_badge("bli", 184, "LINKEDIN", "LINKEDIN", "linkedin"))
     write_svg("badge-mail.svg", build_uplink_badge("bml", 196, "TEMPAD MAIL", "LOKI MAIL", "mail"))
+    write_svg("badge-visits.svg", build_visits_badge(fetch_visit_count()))
     write_svg(
         "header-archives.svg",
         build_section_header(

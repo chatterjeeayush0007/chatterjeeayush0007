@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 38" width="256" height="38">
+  <style>
+    .bvs-unfold { opacity: 1; }
+    .bvs-jolt {
+      transform-origin: 128.0px 19.0px;
+      animation: bvsHyperJolt 7.50s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bvsHyperJolt {
+      0%, 80.0%, 99.2%, 100% { transform: translate(0px, 0px) skewX(0deg) scale(1, 1); }
+      80.4% { transform: translate(-24px, 4px) skewX(-9deg) scale(1.03, 0.96); }
+      81.6% { transform: translate(28px, -5px) skewX(10deg) scale(0.97, 1.04); }
+      82.8% { transform: translate(-18px, -3px) skewX(-6deg) scale(1.04, 0.93); }
+      84.0% { transform: translate(22px, 6px) skewX(11deg) scale(0.98, 1.03); }
+      85.2% { transform: translate(-30px, -2px) skewX(-12deg) scale(1.05, 0.92); }
+      86.6% { transform: translate(16px, 4px) skewX(7deg) scale(1.02, 0.98); }
+      88.0% { transform: translate(-26px, -6px) skewX(-10deg) scale(0.96, 1.05); }
+      89.4% { transform: translate(32px, 3px) skewX(12deg) scale(1.04, 0.94); }
+      90.8% { transform: translate(-20px, 5px) skewX(-8deg) scale(0.98, 1.03); }
+      92.2% { transform: translate(24px, -4px) skewX(9deg) scale(1.03, 0.96); }
+      93.6% { transform: translate(-15px, 2px) skewX(-6deg) scale(1.01, 0.98); }
+      95.0% { transform: translate(18px, -3px) skewX(7deg) scale(0.99, 1.02); }
+      96.4% { transform: translate(-10px, 2px) skewX(-4deg) scale(1.01, 0.99); }
+      97.8% { transform: translate(6px, -1px) skewX(2deg) scale(1, 1); }
+    }
+    .bvs-tva {
+      opacity: 1;
+      animation: bvsTvaDie 7.50s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bvsTvaDie {
+      0%, 80.3% { opacity: 1; }
+      81.0% { opacity: 0; }
+      82.3% { opacity: 1; }
+      83.7% { opacity: 0; }
+      85.3% { opacity: 0.9; }
+      86.7% { opacity: 0; }
+      88.4% { opacity: 0.75; }
+      89.8% { opacity: 0; }
+      91.8% { opacity: 0.5; }
+      93.2%, 100% { opacity: 0; }
+    }
+    .bvs-loki {
+      opacity: 0;
+      animation: bvsLokiRise 7.50s steps(1, end) 0.00s 1 forwards;
+    }
+    @keyframes bvsLokiRise {
+      0%, 80.9% { opacity: 0; }
+      81.0% { opacity: 1; }
+      82.3% { opacity: 0; }
+      83.7% { opacity: 1; }
+      85.0% { opacity: 0; }
+      86.7% { opacity: 1; }
+      88.4% { opacity: 0.25; }
+      89.8% { opacity: 1; }
+      91.2% { opacity: 0; }
+      92.8% { opacity: 1; }
+      94.5% { opacity: 0.35; }
+      95.8%, 100% { opacity: 1; }
+    }
+    .bvs-g1 { opacity: 0; animation: bvsTear1 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-g2 { opacity: 0; animation: bvsTear2 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-g3 { opacity: 0; animation: bvsTear3 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-g4 { opacity: 0; animation: bvsTear4 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-g5 { opacity: 0; animation: bvsTear5 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-strobe-g { opacity: 0; animation: bvsStrobeG 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-strobe-o { opacity: 0; animation: bvsStrobeO 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-strobe-b { opacity: 0; animation: bvsStrobeB 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-tg-green { opacity: 0; animation: bvsTextG 7.50s steps(1, end) 0.00s 1 forwards; }
+    .bvs-tg-red { opacity: 0; animation: bvsTextR 7.50s steps(1, end) 0.00s 1 forwards; }
+    @keyframes bvsTear1 {
+      0%, 80.1%, 99.0%, 100% { opacity: 0; transform: translateX(0px); }
+      80.6% { opacity: 1; transform: translateX(-95px); }
+      82.4% { opacity: 0.95; transform: translateX(110px); }
+      84.4% { opacity: 1; transform: translateX(-75px); }
+      86.4% { opacity: 0.9; transform: translateX(125px); }
+      88.6% { opacity: 1; transform: translateX(-105px); }
+      91.2% { opacity: 0.95; transform: translateX(85px); }
+      94.0% { opacity: 0.85; transform: translateX(-60px); }
+      96.8% { opacity: 0.6; transform: translateX(40px); }
+    }
+    @keyframes bvsTear2 {
+      0%, 80.5%, 99.1%, 100% { opacity: 0; transform: translateX(0px); }
+      81.1% { opacity: 1; transform: translateX(105px); }
+      83.2% { opacity: 0.92; transform: translateX(-120px); }
+      85.5% { opacity: 1; transform: translateX(90px); }
+      87.8% { opacity: 0.95; transform: translateX(-85px); }
+      90.4% { opacity: 1; transform: translateX(115px); }
+      93.2% { opacity: 0.88; transform: translateX(-70px); }
+      96.3% { opacity: 0.65; transform: translateX(35px); }
+    }
+    @keyframes bvsTear3 {
+      0%, 80.7%, 98.9%, 100% { opacity: 0; transform: translateX(0px); }
+      81.5% { opacity: 0.98; transform: translateX(-115px); }
+      84.0% { opacity: 1; transform: translateX(95px); }
+      86.8% { opacity: 0.94; transform: translateX(-130px); }
+      89.5% { opacity: 1; transform: translateX(80px); }
+      92.4% { opacity: 0.9; transform: translateX(-90px); }
+      95.4% { opacity: 0.7; transform: translateX(50px); }
+    }
+    @keyframes bvsTear4 {
+      0%, 80.6%, 99.0%, 100% { opacity: 0; transform: translateX(0px); }
+      81.8% { opacity: 0.96; transform: translateX(88px); }
+      84.6% { opacity: 1; transform: translateX(-98px); }
+      87.4% { opacity: 0.9; transform: translateX(112px); }
+      90.2% { opacity: 0.98; transform: translateX(-76px); }
+      93.6% { opacity: 0.82; transform: translateX(64px); }
+    }
+    @keyframes bvsTear5 {
+      0%, 81.2%, 98.5%, 100% { opacity: 0; transform: translateX(0px); }
+      82.6% { opacity: 0.92; transform: translateX(-65px); }
+      85.8% { opacity: 0.96; transform: translateX(75px); }
+      89.0% { opacity: 0.90; transform: translateX(-85px); }
+      92.1% { opacity: 0.94; transform: translateX(55px); }
+      95.2% { opacity: 0.72; transform: translateX(-35px); }
+    }
+    @keyframes bvsStrobeG {
+      0%, 80.9%, 82.5%, 86.2%, 87.6%, 89.8%, 91.4%, 94.4%, 96.2%, 100% { opacity: 0; }
+      81.0% { opacity: 0.42; }
+      86.5% { opacity: 0.52; }
+      90.0% { opacity: 0.48; }
+      94.6% { opacity: 0.36; }
+    }
+    @keyframes bvsStrobeO {
+      0%, 80.2%, 81.7%, 84.8%, 86.0%, 100% { opacity: 0; }
+      80.4% { opacity: 0.38; }
+      85.0% { opacity: 0.32; }
+    }
+    @keyframes bvsStrobeB {
+      0%, 83.3%, 84.3%, 91.2%, 92.2%, 100% { opacity: 0; }
+      83.5% { opacity: 0.82; }
+      91.3% { opacity: 0.76; }
+    }
+    @keyframes bvsTextG {
+      0%, 80.1%, 99.0%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      80.6% { opacity: 1; transform: translate(-30px, -5px); }
+      82.6% { opacity: 0.95; transform: translate(34px, 5px); }
+      85.0% { opacity: 1; transform: translate(-26px, 4px); }
+      87.5% { opacity: 0.95; transform: translate(32px, -6px); }
+      90.4% { opacity: 1; transform: translate(-22px, 3px); }
+      93.2% { opacity: 0.9; transform: translate(18px, -3px); }
+      96.0% { opacity: 0.75; transform: translate(-10px, 2px); }
+    }
+    @keyframes bvsTextR {
+      0%, 80.1%, 99.0%, 100% { opacity: 0; transform: translate(0px, 0px); }
+      80.6% { opacity: 0.95; transform: translate(30px, 5px); }
+      82.6% { opacity: 0.9; transform: translate(-34px, -5px); }
+      85.0% { opacity: 0.95; transform: translate(26px, -4px); }
+      87.5% { opacity: 0.9; transform: translate(-32px, 6px); }
+      90.4% { opacity: 0.92; transform: translate(22px, -3px); }
+      93.2% { opacity: 0.82; transform: translate(-18px, 3px); }
+      96.0% { opacity: 0.65; transform: translate(10px, -2px); }
+    }
+  </style>
+  <g class="bvs-jolt">
+    <g class="bvs-tva">
+        <rect x="1" y="1" width="254" height="36" rx="6" fill="#110C08" stroke="#E86A17" stroke-width="1.6"/>
+        <rect x="186" y="2" width="68" height="34" rx="4" fill="#C2410C" fill-opacity="0.88"/>
+        <line x1="186" y1="2" x2="186" y2="36" stroke="#E86A17" stroke-width="1.2"/>
+        <circle cx="15" cy="19" r="3.5" fill="#FF7A1A"/>
+        <text x="101.0" y="23.5" text-anchor="middle" fill="#F4E8D4" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="800" letter-spacing="1.2">TIMELINE VISITED</text>
+        <text x="220.0" y="23.5" text-anchor="middle" fill="#FFF8EE" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="900" letter-spacing="1">42</text></g>
+    <g class="bvs-loki">
+        <rect x="1" y="1" width="254" height="36" rx="6" fill="#05140D" stroke="#22C55E" stroke-width="1.6"/>
+        <rect x="186" y="2" width="68" height="34" rx="4" fill="#065F46" fill-opacity="0.88"/>
+        <line x1="186" y1="2" x2="186" y2="36" stroke="#22C55E" stroke-width="1.2"/>
+        <circle cx="15" cy="19" r="3.5" fill="#34D399"/>
+        <text x="101.0" y="23.5" text-anchor="middle" fill="#ECFDF5" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="800" letter-spacing="1.2">REALM VISITED</text>
+        <text x="220.0" y="23.5" text-anchor="middle" fill="#D4AF37" font-family="'Consolas', 'Courier New', monospace" font-size="13" font-weight="900" letter-spacing="1">42</text></g>
+    
+  <defs>
+    <clipPath id="bvs_gclip_256_38">
+      <rect x="2" y="2" width="252" height="34" rx="6"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bvs_gclip_256_38)" pointer-events="none">
+    <rect class="bvs-strobe-o" x="0" y="0" width="256" height="38" fill="#FF7A1A"/>
+    <rect class="bvs-strobe-g" x="0" y="0" width="256" height="38" fill="#34D399"/>
+    <rect class="bvs-strobe-b" x="0" y="0" width="256" height="38" fill="#020604"/>
+
+    <rect class="bvs-g1" x="0" y="3" width="199" height="4" fill="#34D399"/>
+    <rect class="bvs-g1" x="92" y="9" width="158" height="4" fill="#D4AF37"/>
+    <rect class="bvs-g2" x="15" y="10" width="220" height="5" fill="#020805"/>
+    <rect class="bvs-g2" x="35" y="13" width="174" height="3" fill="#EF4444"/>
+    <rect class="bvs-g3" x="10" y="16" width="230" height="4" fill="#6EE7B7"/>
+    <rect class="bvs-g3" x="56" y="21" width="143" height="4" fill="#D4AF37"/>
+    <rect class="bvs-g4" x="0" y="23" width="209" height="5" fill="#030A07"/>
+    <rect class="bvs-g4" x="71" y="26" width="163" height="5" fill="#10B981"/>
+    <rect class="bvs-g5" x="30" y="29" width="189" height="4" fill="#34D399"/>
+    <rect class="bvs-g5" x="46" y="0" width="8" height="38" fill="#34D399" fill-opacity="0.42"/>
+    <rect class="bvs-g5" x="184" y="0" width="12" height="38" fill="#020805" fill-opacity="0.65"/>
+  </g>
+  </g>
+</svg>

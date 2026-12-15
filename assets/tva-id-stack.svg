@@ -514,9 +514,9 @@
         <text class="idl-tg-red" x="122" y="90" fill="#EF4444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
         <text x="122" y="90" fill="#ECFDF5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
 
-        <text class="idl-tg-green" x="122" y="109" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10.2" font-weight="700">GOD OF PROMPTS &amp; BACKEND ENGINEER</text>
-        <text class="idl-tg-red" x="122" y="109" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="10.2" font-weight="700">GOD OF PROMPTS &amp; BACKEND ENGINEER</text>
-        <text x="122" y="109" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="10.2" font-weight="700">GOD OF PROMPTS &amp; BACKEND ENGINEER</text>
+        <text class="idl-tg-green" x="122" y="109" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">PROMPT ARCHITECT &amp; BACKEND ENGINEER</text>
+        <text class="idl-tg-red" x="122" y="109" fill="#EF4444" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">PROMPT ARCHITECT &amp; BACKEND ENGINEER</text>
+        <text x="122" y="109" fill="#34D399" font-family="'Consolas', 'Courier New', monospace" font-size="9.5" font-weight="700">PROMPT ARCHITECT &amp; BACKEND ENGINEER</text>
 
         <rect x="122" y="119" width="246" height="22" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#A7F3D0" stroke-width="1"/>
         <text x="245" y="134" text-anchor="middle" fill="#A7F3D0" font-family="'Consolas', 'Courier New', monospace" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
