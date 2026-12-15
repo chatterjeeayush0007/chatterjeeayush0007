@@ -54,11 +54,13 @@ TVA_THEME = {
     "horn_mid": "#FF7A1A",
     "horn_bot": "#9A3412",
     "banner_top": "TIME VARIANCE AUTHORITY  //  EMPLOYEE &amp; VARIANT REGISTRY",
+    "banner_role": "TVA PROMPT ENGINEER  ·  BACKEND ENGINEER  ·  AI/ML  ·  FULL-STACK",
     "banner_status": "VARIANT L1130: AUTHORIZED",
     "banner_div": "DIVISION: SACRED TIMELINE R&amp;D  //  KOLKATA-616",
     "banner_motto": "FOR ALL TIME. ALWAYS.",
     "redline_label": "REDLINE THRESHOLD",
     "id_header": "TIME VARIANCE AUTHORITY · ID",
+    "id_role": "TVA PROMPT &amp; BACKEND ENGINEER",
     "id_crest": "TVA",
     "id_stamp_top": "TVA",
     "id_stamp_bot": "VERIFIED",
@@ -123,11 +125,13 @@ LOKI_THEME = {
     "horn_mid": "#D4AF37",
     "horn_bot": "#8A6D14",
     "banner_top": "THRONE AT THE END OF TIME  //  LOKI VARIANT DOMAIN",
+    "banner_role": "GOD OF PROMPTS  ·  BACKEND ENGINEER  ·  AI/ML  ·  FULL-STACK",
     "banner_status": "GLORIOUS PURPOSE: ACTIVE",
     "banner_div": "REALM: YGGDRASIL NEXUS  //  KOLKATA-616",
     "banner_motto": "BURDENED WITH GLORIOUS PURPOSE.",
     "redline_label": "YGGDRASIL BRANCH LOCK",
     "id_header": "GOD OF STORIES · VARIANT ID",
+    "id_role": "GOD OF PROMPTS &amp; BACKEND ENGINEER",
     "id_crest": "LOKI",
     "id_stamp_top": "LOKI",
     "id_stamp_bot": "SOVEREIGN",
@@ -550,7 +554,10 @@ def _banner_inner(p: str, gp: str, theme: dict, w: int, h: int) -> str:
       <text class="{gp}-tg-green" x="38" y="106" fill="#34D399" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text class="{gp}-tg-red" x="38" y="106" fill="#EF4444" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
       <text x="38" y="106" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="4">AYUSH CHATTERJEE</text>
-      <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="1.4">TVA PROMPT ENGINEER  ·  AI/ML  ·  FULL-STACK</text>
+
+      <text class="{gp}-tg-green" x="40" y="136" fill="#34D399" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
+      <text class="{gp}-tg-red" x="40" y="136" fill="#EF4444" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
+      <text x="40" y="136" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="14" font-weight="700" letter-spacing="1.1">{theme['banner_role']}</text>
 
       <text x="38" y="222" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5">{theme['banner_div']}</text>
       <text x="{w - 38}" y="222" text-anchor="end" fill="{motto_col}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="2.2">{theme['banner_motto']}</text>"""
@@ -625,7 +632,11 @@ def _id_card_inner(p: str, gp: str, theme: dict, lw: int, h: int) -> str:
         <text class="{gp}-tg-green" x="122" y="90" fill="#34D399" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
         <text class="{gp}-tg-red" x="122" y="90" fill="#EF4444" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
         <text x="122" y="90" fill="{theme['text']}" font-family="{FONT_SANS}" font-size="16" font-weight="800" letter-spacing="0.5">AYUSH CHATTERJEE</text>
-        <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">TVA PROMPT ENGINEER</text>
+
+        <text class="{gp}-tg-green" x="122" y="109" fill="#34D399" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
+        <text class="{gp}-tg-red" x="122" y="109" fill="#EF4444" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
+        <text x="122" y="109" fill="{theme['primary']}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{theme['id_role']}</text>
+
         <rect x="122" y="119" width="246" height="22" rx="3" fill="{theme['highlight_dim']}" fill-opacity="0.2" stroke="{theme['highlight']}" stroke-width="1"/>
         <text x="245" y="134" text-anchor="middle" fill="{theme['highlight']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">VARIANT // L1130-AC</text>
         <text x="122" y="161" fill="{gold_accent}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CLEARANCE: LEVEL 05</text>
