@@ -2,11 +2,11 @@
   
   <defs>
     <pattern id="ftr_scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.28"/>
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.22"/>
     </pattern>
     <radialGradient id="ftr_bg" cx="50%" cy="50%" r="75%">
-      <stop offset="0%" stop-color="#0A0908"/>
-      <stop offset="100%" stop-color="#050505"/>
+      <stop offset="0%" stop-color="#090807"/>
+      <stop offset="100%" stop-color="#040404"/>
     </radialGradient>
     <linearGradient id="ftr_stripe" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B84A14"/>
@@ -25,29 +25,29 @@
   
   <rect width="1200" height="96" rx="10" fill="url(#ftr_bg)" stroke="#3B2A1A" stroke-width="1.8"/>
   
-  <g transform="translate(600.0, 48.0) scale(0.420)" opacity="0.08">
+  <g transform="translate(600.0, 48.0) scale(0.450)" opacity="0.22">
     <!-- Outer Chronometer Rings -->
-    <circle cx="0" cy="0" r="108" fill="none" stroke="#E86A17" stroke-width="3"/>
-    <circle cx="0" cy="0" r="90" fill="none" stroke="#F5B027" stroke-width="1.4" stroke-dasharray="5 4"/>
-    <line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(0)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(15)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(30)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(45)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(60)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(75)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(90)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(105)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(120)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(135)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(150)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(165)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(180)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(195)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(210)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(225)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(240)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(255)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(270)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(285)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(300)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(315)"/><line x1="0" y1="-104" x2="0" y2="-92" stroke="#F5B027" stroke-width="2.2" transform="rotate(330)"/><line x1="0" y1="-100" x2="0" y2="-92" stroke="#F5B027" stroke-width="1.1" transform="rotate(345)"/>
-    <!-- Classic Rounded CRT Monitor Bezel -->
-    <rect x="-126" y="-56" width="252" height="112" rx="22" fill="#050505" stroke="#E86A17" stroke-width="4.5"/>
-    <rect x="-116" y="-46" width="232" height="92" rx="16" fill="none" stroke="#F5B027" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="112" fill="none" stroke="#E86A17" stroke-width="3.6"/>
+    <circle cx="0" cy="0" r="92" fill="none" stroke="#F5B027" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(0)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(15)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(30)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(45)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(60)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(75)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(90)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(105)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(120)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(135)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(150)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(165)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(180)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(195)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(210)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(225)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(240)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(255)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(270)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(285)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(300)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(315)"/><line x1="0" y1="-108" x2="0" y2="-93" stroke="#F5B027" stroke-width="2.6" transform="rotate(330)"/><line x1="0" y1="-102" x2="0" y2="-93" stroke="#F5B027" stroke-width="1.3" transform="rotate(345)"/>
+    <!-- Classic Rounded TVA CRT Monitor Bezel -->
+    <rect x="-132" y="-58" width="264" height="116" rx="24" fill="#1C1208" stroke="#E86A17" stroke-width="5"/>
+    <rect x="-120" y="-46" width="240" height="92" rx="16" fill="none" stroke="#F5B027" stroke-width="2.2"/>
     <!-- Horizontal TVA Speed Bars -->
-    <line x1="-104" y1="-28" x2="104" y2="-28" stroke="#E86A17" stroke-width="2"/>
-    <line x1="-104" y1="28" x2="104" y2="28" stroke="#E86A17" stroke-width="2"/>
+    <line x1="-106" y1="-29" x2="106" y2="-29" stroke="#E86A17" stroke-width="2.4"/>
+    <line x1="-106" y1="29" x2="106" y2="29" stroke="#E86A17" stroke-width="2.4"/>
     <!-- Bold TVA Monogram -->
-    <text x="0" y="18" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="8">TVA</text>
-    <text x="0" y="76" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="3">TIME VARIANCE AUTHORITY</text>
+    <text x="0" y="20" text-anchor="middle" fill="#F5B027" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="900" letter-spacing="8">TVA</text>
+    <text x="0" y="79" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="12" font-weight="700" letter-spacing="3">TIME VARIANCE AUTHORITY</text>
   </g>
   <rect width="1200" height="96" rx="10" fill="url(#ftr_scan)"/>
   
-  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.85">
+  <g stroke="#E86A17" stroke-width="2" fill="none" opacity="0.88">
     <path d="M 6 18 L 6 6 L 18 6"/>
     <path d="M 1182 6 L 1194 6 L 1194 18"/>
     <path d="M 6 78 L 6 90 L 18 90"/>
     <path d="M 1182 90 L 1194 90 L 1194 78"/>
   </g>
   <text x="600" y="44" text-anchor="middle" fill="#E86A17" font-family="'Consolas', 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="4">FOR ALL TIME. ALWAYS.</text>
-  <text x="600" y="70" text-anchor="middle" fill="#A6937C" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
+  <text x="600" y="70" text-anchor="middle" fill="#B09C84" font-family="'Consolas', 'Courier New', monospace" font-size="12" letter-spacing="2">TIME VARIANCE AUTHORITY  ·  EMPLOYEE FILE #L1130-AC  ·  AYUSH CHATTERJEE</text>
 </svg>
